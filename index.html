@@ -402,6 +402,8 @@ add({position:C.Cartesian3.fromDegrees(29.6, 26.6), label:label('EGYPT', {font:'
 // footprint, filled with its fate. One primitive holds all footprints, and
 // recoloring a footprint changes only its color attribute.
 var VILLAGES = ['khuraybah', 'sharma', 'gayal'];
+// A base layer: the dots keep the depth test, so the symbols that explain
+// the story (evictions, prisons), which skip it, always draw over them.
 var dots = scene.primitives.add(new C.PointPrimitiveCollection());
 var DOT_PX = 6;                                  // house dot size when far out
 var NEAR_DOT = new C.NearFarScalar(30000, 1.6, 300000, 1.0);   // bigger as you come closer
@@ -411,7 +413,7 @@ D.buildings.forEach(function(b, i){
   var n = b.p.length / 2, x = 0, y = 0;
   for(var k = 0; k < b.p.length; k += 2){ x += b.p[k]; y += b.p[k + 1]; }
   b.gt = b.gone ? day(b.gone) : Infinity;
-  b.dot = dots.add({position:C.Cartesian3.fromDegrees(x / n, y / n, 2), pixelSize:DOT_PX, scaleByDistance:NEAR_DOT, disableDepthTestDistance:Infinity, id:'b' + i});
+  b.dot = dots.add({position:C.Cartesian3.fromDegrees(x / n, y / n, 2), pixelSize:DOT_PX, scaleByDistance:NEAR_DOT, id:'b' + i});
   b.state = null;
   if(n < 3){ return; }
   shapes.push(new C.GeometryInstance({id:'b' + i, geometry:new C.PolygonGeometry({polygonHierarchy:new C.PolygonHierarchy(C.Cartesian3.fromDegreesArray(b.p)), vertexFormat:C.PerInstanceColorAppearance.VERTEX_FORMAT}),
@@ -963,7 +965,7 @@ function showInfo(ent){
   var a = /^b\d+$/.test(key) ? aboutBuilding(+key.slice(1)) : info[key];
   if(!a){ return; }
   lastPick = key;
-  $('detIn').innerHTML = '<h3>' + esc(a.title) + '</h3>' + (a.html || '<p>' + esc(typeof a.text === 'function' ? a.text() : a.text) + '</p>');
+  $('detIn').innerHTML = '<h3>' + esc(a.title) + '</h3>' + (a.html || '<p>' + esc(typeof a.text === 'function' ? a.text() : a.text) + '</p>') + (ent.placeId ? stepList(ent.placeId) : '');
 }
 var picker = new C.ScreenSpaceEventHandler(scene.canvas);
 function onPoint(ev){
@@ -993,8 +995,9 @@ events.forEach(function(e, i){
   });
 });
 function shortName(id){ return D.places[id].name.split(/,/)[0]; }
-function placeSteps(id){
-  return '<h3>' + esc(D.places[id].name) + '</h3><p class="lbl">' + byPlace[id].length + (byPlace[id].length > 1 ? ' steps' : ' step') + ' of the story. Pick one to go to it; Play goes back to the story.</p><ul class="evs">'
+function placeSteps(id){ return '<h3>' + esc(D.places[id].name) + '</h3>' + stepList(id); }
+function stepList(id){
+  return '<p class="lbl">' + byPlace[id].length + (byPlace[id].length > 1 ? ' steps' : ' step') + ' of the story. Pick one to go to it; Play goes back to the story.</p><ul class="evs">'
     + byPlace[id].map(function(i){ var e = events[i]; return '<li><button type="button" data-i="' + i + '" aria-current="' + (i === told) + '"><span class="lbl">' + esc(e.shown) + '</span>' + esc(e.title) + '</button></li>'; }).join('') + '</ul>';
 }
 function goPlace(id){
@@ -1009,7 +1012,7 @@ function goPlace(id){
 }
 // Back to the story: Details drops the place's steps.
 function leavePlace(){
-  if(!lastPick || lastPick.indexOf('place:') !== 0){ return; }
+  if(!$('detIn').querySelector('.evs')){ return; }
   lastPick = null;
   $('detIn').innerHTML = DET_HINT;
   if(!playing){ $('play').innerHTML = '&#9654; Play'; }
@@ -1038,6 +1041,20 @@ $('placesBtn').onclick = function(){
   $('placeList').hidden = !open;
   this.setAttribute('aria-expanded', open);
 };
+// Each symbol on the map belongs to the listed place nearest it, within
+// PLACE_NEAR_M (eviction marks stand beside their village): pointing at it
+// lists that place's steps under its details.
+var PLACE_NEAR_M = 3000, T0 = C.JulianDate.now();
+viewer.entities.values.forEach(function(ent){
+  if(!info[ent.id] || !ent.position || !ent.position.isConstant){ return; }
+  var pos = ent.position.getValue(T0), best = '', bestM = PLACE_NEAR_M;
+  if(!pos){ return; }
+  Object.keys(byPlace).forEach(function(id){
+    var m = C.Cartesian3.distance(pos, at(id, C.Cartographic.fromCartesian(pos).height));
+    if(m < bestM){ best = id; bestM = m; }
+  });
+  if(best){ ent.placeId = best; }
+});
 // On a phone the map is small: the list starts folded.
 if(phone()){ $('placesBtn').onclick.call($('placesBtn')); }
 
