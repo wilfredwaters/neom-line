@@ -78,6 +78,7 @@ a{color:#8fc1ff}
 .cats button{display:flex;gap:8px;align-items:center;padding:1px 0;border:0;background:none;font-size:12px;text-align:left}
 .cats button[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
 .sw{flex:none;width:18px;height:4px;border-radius:2px}
+.gash{flex:none;width:18px;height:6px;box-sizing:border-box;border:1px solid #ff6a00;border-radius:1px}
 .dot{flex:none;width:9px;height:9px;border-radius:50%;margin:0 4px 0 5px}
 /* Right panel: the story card, or the UN letters, and details. */
 #right{position:absolute;top:0;right:0;bottom:var(--panelH);width:380px;z-index:5;background:var(--bg);border-left:1px solid var(--line);box-sizing:border-box;display:flex;flex-direction:column}
@@ -239,7 +240,7 @@ var STEPS = 64, ARC_RISE = 0.18;
 // relocation site yellow star, the move itself a line to the star.
 var COL = {gone:'#ff3b30', stands:'#ffffff', unclear:'#8a8f96', arrest:'#d0a2ff', letter:'#6db3ff', reply:'#b0b0b0', ngo:'#f6bd60',
   plan:'#ffffff', cut:'#ff6a00', killed:'#ff3b30', zone:'#ffb703', money:'#ffb703',
-  threat:'#b388ff', evict:'#ff7a1a', resettle:'#ffd166', reloc:'#3dd6c6', prison:'#d0a2ff', court:'#e9d8a6', exec:'#c1121f', death:'#b8bcc2', tunnel:'#ff9e6b'};
+  threat:'#b388ff', evict:'#ff7a1a', resettle:'#ffd166', reloc:'#3dd6c6', prison:'#d0a2ff', court:'#e9d8a6', exec:'#c1121f', death:'#b8bcc2', tunnel:'#ff9e6b', stretch:'#7cf2ff'};
 var LINE_PLAN = [[34.664, 28.159], [36.39, 28.002]];                    // the 170 km city as planned
 var LINE_CUT = [[34.815, 28.1445], [34.907, 28.1381], [35.007, 28.1285]]; // dug: measured on Esri imagery
 var TRENCH_SHARE = 120 / 170;                    // WSJ: a 75-mile (120 km) trench along The Line; its exact path is not published
@@ -283,6 +284,16 @@ function grown(e){
   if(!playing && events[eventAt(s)] === e){ return 1; }
   return Math.min(1, (s - e.s) / (e.d * GROW_SHARE));
 }
+// The same, for a drawing made in part [a, b] of its event's slot: one event
+// can draw near things first and far things after the camera pulls back.
+function drawn(e, win){
+  if(!win){ return grown(e); }
+  if(s < e.s){ return 0; }
+  if(!playing && events[eventAt(s)] === e){ return 1; }
+  return Math.max(0, Math.min(1, ((s - e.s) / e.d - win[0]) / (win[1] - win[0])));
+}
+// An event with `then` changes view part way through its slot.
+function viewOf(e){ return e.then && events[eventAt(s)] === e && s - e.s >= e.d * e.then.at ? e.then.view : e.view; }
 function byId(id){ return events.filter(function(e){ return e.id === id; })[0]; }
 
 // --- Globe ----------------------------------------------------------
@@ -441,8 +452,11 @@ function paintDots(){
     a.show = C.ShowGeometryInstanceAttribute.toValue(shown, a.show);
   });
 }
-// Dots far away, footprints near: switch on camera height.
+// Dots far away, footprints near: switch on camera height. The place names
+// stop at zoom 10: lower down they would be stretched into a blur.
+var NAMES_MIN_M = 20000;
 scene.preRender.addEventListener(function(){
+  names.show = viewer.camera.positionCartographic.height > NAMES_MIN_M;
   var near = viewer.camera.positionCartographic.height < NEAR_POLY;
   polys.show = near;
   dots.show = viewer.camera.positionCartographic.height > NEAR_DOTS_OFF;
@@ -503,10 +517,10 @@ function arc(a, b, rise){
 function ll(id){ var p = D.places[id]; return [p.lon, p.lat]; }
 // An arrow along `pts`, drawn while event `e` is told and kept after it.
 // `about` is what pointing at it shows in Details.
-function arrow(e, pts, col, layer, width, about){
+function arrow(e, pts, col, layer, width, about, win){
   add({polyline:{width:width || 11, arcType:C.ArcType.NONE, material:new C.PolylineArrowMaterialProperty(C.Color.fromCssColorString(col)),
-    show:live(function(){ return layerOn(layer) && grown(e) > 0.04; }),
-    positions:live(function(){ return pts.slice(0, Math.max(2, Math.round(grown(e) * (pts.length - 1)) + 1)); })}}, about);
+    show:live(function(){ return layerOn(layer) && drawn(e, win) > 0.04; }),
+    positions:live(function(){ return pts.slice(0, Math.max(2, Math.round(drawn(e, win) * (pts.length - 1)) + 1)); })}}, about);
 }
 // A symbol that appears with event `e` and stays.
 function mark(e, pos, kind, name, layer, about, o){
@@ -539,7 +553,9 @@ Object.keys(EVICT_OFF).forEach(function(id){
 // Relocation waves, and the places people were moved to.
 var RESETTLE_ABOUT = {tabuk:'Most evicted Howeitat resettled between Tabuk and Duba, many in Tabuk’s poorer districts, as compensation fell short (ALQST). Maqna’s people were sent here in 2022.',
   duba:'Most evicted Howeitat resettled between Tabuk and Duba (UN, ALQST).', muwaylih:'One of the villages where evicted families resettled, now at risk of eviction again (ALQST).',
-  shuwaq:'One of the villages where evicted families resettled (ALQST).', haql:'Maqna’s people were moved here in July 2022 (UN).'};
+  shuwaq:'One of the villages where evicted families resettled (ALQST).',
+  disa:'One of the villages where evicted families resettled, now at risk of eviction again (ALQST).',
+  amud:'One of the villages where evicted families resettled, now at risk of eviction again (ALQST). Placed at Wadi al-Amud, about 25 km from Duba: the village’s exact spot is approximate.', haql:'Maqna’s people were moved here in July 2022 (UN).'};
 var firstMove = {};
 events.forEach(function(e){
   (e.relocate || []).forEach(function(m){
@@ -675,8 +691,10 @@ add({position:at('geneva'), point:{pixelSize:10, color:C.Color.fromCssColorStrin
   {title:'UN human rights experts', html:'<p>Independent experts appointed by the UN Human Rights Council. They wrote in 2020 and 2023.</p><ul>' + Object.keys(SAU_LETTERS).map(function(k){ return '<li>' + letterLink(SAU_LETTERS[k].g, SAU_LETTERS[k].t) + '</li>'; }).join('') + '</ul>'});
 
 // Rights groups' letters to NEOM's firms: gold arcs from ALQST's London office.
-// Every arc of one letter rises to the same height, even to a firm a few
-// streets away, so all its addressees read as one mailing.
+// Each arc rises in proportion to its own length: a few streets across London
+// stay low. With `then`, the near firms are drawn while the camera is close,
+// the `late` ones after it pulls back.
+var NEAR_DONE = 0.8;   // the near arcs finish by this share of the close-up
 var NGO_RISE = 0.12;   // peak height as a share of the longest arc's length
 function arcPeak(a, b, peak){
   var g = new C.EllipsoidGeodesic(C.Cartographic.fromDegrees(a[0], a[1]), C.Cartographic.fromDegrees(b[0], b[1])), pts = [];
@@ -695,13 +713,14 @@ add({position:ALQST_AT, point:{pixelSize:9, color:C.Color.fromCssColorString(COL
 events.forEach(function(e){
   var to = e.ngoletters || [], from = ll('alqst');
   if(!to.length){ return; }
-  var peak = NGO_RISE * Math.max.apply(null, to.map(function(x){ return geoDist(from, [x.lon, x.lat]); }));
+  var split = e.then ? e.then.at : 0;
   to.forEach(function(x){
+    var peak = NGO_RISE * geoDist(from, [x.lon, x.lat]), win = !split ? null : x.late ? [split, split + (1 - split) * GROW_SHARE] : [0, split * NEAR_DONE];
     var where = C.Cartesian3.fromDegrees(x.lon, x.lat), about = {title:x.to, html:'<p>' + esc(e.shown + ': ' + e.text) + '</p><p>' + [].concat(e.src).map(cite).join(' · ') + '</p>'};
-    var seen = live(function(){ return layerOn('letters') && grown(e) > 0 && facing(where); });
-    arrow(e, arcPeak(from, [x.lon, x.lat], peak), COL.ngo, 'letters', 8, about);
+    var seen = live(function(){ return layerOn('letters') && drawn(e, win) > 0 && facing(where); });
+    arrow(e, arcPeak(from, [x.lon, x.lat], peak), COL.ngo, 'letters', 8, about, win);
     add({position:where, point:{pixelSize:8, color:C.Color.fromCssColorString(COL.ngo), outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity, show:seen},
-      label:label(x.to, {font:'600 12px sans-serif', col:'#ffe3a3', plate:true, h:x.left ? C.HorizontalOrigin.RIGHT : C.HorizontalOrigin.LEFT, x:x.left ? -10 : 10, y:x.y || 0, v:C.VerticalOrigin.CENTER, near:new C.DistanceDisplayCondition(2e5, 6e7), show:live(function(){ return layerOn('letters') && events[eventAt(s)] === e && facing(where); })})}, about);
+      label:label(x.to, {font:'600 12px sans-serif', col:'#ffe3a3', plate:true, h:x.left ? C.HorizontalOrigin.RIGHT : C.HorizontalOrigin.LEFT, x:x.left ? -10 : 10, y:x.y || 0, v:C.VerticalOrigin.CENTER, near:new C.DistanceDisplayCondition(0, 6e7), show:live(function(){ return layerOn('letters') && events[eventAt(s)] === e && facing(where); })})}, about);
   });
 });
 
@@ -768,12 +787,26 @@ var trenchPts = arc(LINE_PLAN[0], along(TRENCH_SHARE), 0).map(function(p){ var c
 add({polyline:{positions:live(function(){ var f = grown(digE); return trenchPts.slice(0, Math.max(2, Math.round(f * (trenchPts.length - 1)) + 1)); }), width:6, arcType:C.ArcType.NONE,
   material:new C.PolylineOutlineMaterialProperty({color:C.Color.fromCssColorString(COL.cut).withAlpha(0.75), outlineColor:C.Color.BLACK, outlineWidth:1}), show:live(function(){ return layerOn('line') && grown(digE) > 0.02; })}},
   {title:'The trench', text:'Dug for The Line and the train beneath it: a gash over 60 miles long by November 2024, a 75-mile (120 km) trench by April 2026, sand now blowing into it (Wall Street Journal). Its exact path is not published, so it is drawn along the planned line from the coast.'});
+// The deepest cut: a wide black gash edged in the trench's orange, so it reads apart from it.
 var cutPts = flat(LINE_CUT, 40);
-add({polyline:{positions:live(function(){ var f = grown(digE); return f >= 1 ? cutPts : [cutPts[0], C.Cartesian3.lerp(cutPts[0], cutPts[cutPts.length - 1], Math.max(0.02, f), new C.Cartesian3())]; }), width:10, arcType:C.ArcType.NONE,
-  material:new C.PolylineOutlineMaterialProperty({color:C.Color.fromCssColorString(COL.cut), outlineColor:C.Color.BLACK, outlineWidth:2}), show:live(function(){ return layerOn('line') && grown(digE) > 0.02; })}},
+add({polyline:{positions:live(function(){ var f = grown(digE); return f >= 1 ? cutPts : [cutPts[0], C.Cartesian3.lerp(cutPts[0], cutPts[cutPts.length - 1], Math.max(0.02, f), new C.Cartesian3())]; }), width:16, arcType:C.ArcType.NONE,
+  material:new C.PolylineOutlineMaterialProperty({color:C.Color.BLACK, outlineColor:C.Color.fromCssColorString(COL.cut), outlineWidth:2}), show:live(function(){ return layerOn('line') && grown(digE) > 0.02; })}},
   {title:'The deepest cut', text:'The strip dug at The Line’s western end, about 20 km long, measured by us on Esri satellite pictures. By February 2024 over 90 million cubic meters had been moved (Wikipedia). Work stopped in September 2025.'});
 add({position:C.Cartesian3.fromDegrees(34.86, 28.105, 60), label:label('The cut: about 20 km dug deep', {col:'#ffb37a', plate:true, near:new C.DistanceDisplayCondition(5000, 160000), show:live(function(){ return layerOn('line') && grown(digE) >= 1; })})});
 add({position:C.Cartesian3.fromDegrees(along(TRENCH_SHARE)[0], along(TRENCH_SHARE)[1] - 0.04, 60), label:label('Trench: about 120 km', {col:'#ffb37a', plate:true, v:C.VerticalOrigin.TOP, near:new C.DistanceDisplayCondition(40000, 2e6), show:live(function(){ return layerOn('line') && grown(digE) >= 1; })})});
+// The 2.4 km of The Line expected by 2030 (WSJ, BBC, May 2024): "Hidden
+// Marina", its Red Sea end-section (Business Insider, GCR, Feb 2025). Drawn
+// from where the corridor meets the Gulf of Aqaba, east along it: both ends
+// measured by us on Esri Wayback, November 2026.
+var STRETCH_M = 2400, STRETCH_FROM = [34.6198, 28.1554], STRETCH_TOWARD = [34.6928, 28.1537], realityE = byId('reality');
+var stretchG = new C.EllipsoidGeodesic(C.Cartographic.fromDegrees(STRETCH_FROM[0], STRETCH_FROM[1]), C.Cartographic.fromDegrees(STRETCH_TOWARD[0], STRETCH_TOWARD[1]));
+var stretchEnd = stretchG.interpolateUsingSurfaceDistance(STRETCH_M);
+var stretchPts = [C.Cartesian3.fromDegrees(STRETCH_FROM[0], STRETCH_FROM[1], 60), C.Cartesian3.fromRadians(stretchEnd.longitude, stretchEnd.latitude, 60)];
+add({polyline:{positions:live(function(){ return [stretchPts[0], C.Cartesian3.lerp(stretchPts[0], stretchPts[1], Math.max(0.02, grown(realityE)), new C.Cartesian3())]; }), width:16, arcType:C.ArcType.NONE,
+  material:new C.PolylineOutlineMaterialProperty({color:C.Color.fromCssColorString(COL.stretch), outlineColor:C.Color.BLACK, outlineWidth:3}), show:live(function(){ return layerOn('line') && grown(realityE) > 0.02; })}},
+  {title:'Hidden Marina: 2.4 km by 2030', text:'In 2024 only 2.4 km of the 170 km city was expected by 2030 (WSJ, BBC). That first phase is "Hidden Marina", at The Line’s Red Sea end, a marina complex under the mirrored facade, estimated at $140 billion (Business Insider, Global Construction Review, Feb 2025). Drawn from where the dug corridor meets the Gulf of Aqaba; its exact extent is not published.'});
+add({position:C.Cartesian3.fromRadians(stretchEnd.longitude, stretchEnd.latitude, 60), label:label('Hidden Marina: 2.4 km, all expected by 2030', {col:COL.stretch, plate:true, h:C.HorizontalOrigin.LEFT, x:12, y:0, v:C.VerticalOrigin.CENTER,
+  near:new C.DistanceDisplayCondition(0, 160000), show:live(function(){ return layerOn('line') && grown(realityE) > 0.5; })})});
 // Rail tunnels: cancelled. Drawn as a dashed stretch; where they run is not published.
 var tunPts = arc(along(TUNNEL_SPAN[0]), along(TUNNEL_SPAN[1]), 0).map(function(p){ var c = C.Cartographic.fromCartesian(p); return C.Cartesian3.fromRadians(c.longitude, c.latitude, 60); });
 add({polyline:{positions:tunPts, width:5, arcType:C.ArcType.NONE, material:new C.PolylineDashMaterialProperty({color:C.Color.fromCssColorString(COL.tunnel), gapColor:C.Color.BLACK.withAlpha(0.6), dashLength:10}),
@@ -809,7 +842,7 @@ var LAYERS = [
   ['exec', 'Executions', [[null, 'Where executions are announced', 'exec', 'img'], [null, 'Likeliest place, if carried out', COL.exec, 'dot']]],
   ['deaths', 'Died building NEOM', [[null, 'Worker or staff death, place approximate', 'death', 'img']]],
   ['letters', 'Letters', [[null, 'Letter from UN experts', COL.letter, 'sw'], [null, 'Saudi reply', COL.reply, 'sw'], [null, 'Letter from rights groups', COL.ngo, 'sw']]],
-  ['line', 'NEOM and The Line', [[null, 'Trench, reported 120 km', COL.cut, 'sw'], [null, 'Rail tunnels, cancelled', COL.tunnel, 'sw'], [null, 'The Line, planned', COL.plan, 'sw'], [null, 'NEOM, approximate', COL.zone, 'sw']]],
+  ['line', 'NEOM and The Line', [[null, 'Trench, reported 120 km', COL.cut, 'sw'], [null, 'Deepest cut, about 20 km', '#000', 'gash'], [null, '2.4 km expected by 2030', COL.stretch, 'sw'], [null, 'Rail tunnels, cancelled', COL.tunnel, 'sw'], [null, 'The Line, planned', COL.plan, 'sw'], [null, 'NEOM, approximate', COL.zone, 'sw']]],
   ['places', 'Place names', []]];
 $('key').innerHTML = LAYERS.map(function(l){
   return '<label><input type="checkbox" data-layer="' + l[0] + '" checked> ' + l[1] + '</label><div class="cats">' + l[2].map(function(c){
@@ -847,7 +880,7 @@ function fly(name, secs){
 function setFollow(on){
   follow = on;
   $('follow').setAttribute('aria-pressed', on);
-  if(on && told >= 0){ fly(events[told].view, FLY_S); }
+  if(on && told >= 0){ fly(viewOf(events[told]), FLY_S); }
 }
 $('follow').onclick = function(){ setFollow(!follow); };
 // A hand on the map frees the camera.
@@ -877,7 +910,7 @@ function tell(i, instant){
   listPlaces();
   Array.from($('chapters').children).forEach(function(b){ b.setAttribute('aria-current', b.dataset.ch === e.chapter); });
   showPic(picFor(i), instant);
-  if(follow){ fly(e.view, instant ? 0 : FLY_S); }
+  if(follow){ fly(viewOf(e), instant ? 0 : FLY_S); }
   // A video plays where it happened: the story waits for it.
   if(e.video && playing){ setPlaying(false); say('Paused for the video. Press Play to go on.'); }
 }
@@ -886,6 +919,7 @@ function draw(instant){
   var i = eventAt(s);
   now = document.body.classList.contains('reading') ? events[i].t + 1 : timeAt(s);   // reading: the paragraph's own date
   if(i !== told){ tell(i, instant); }
+  else if(follow && viewNow !== viewOf(events[i])){ fly(viewOf(events[i]), FLY_S); }
   $('clock').textContent = events[i].id === 'end' ? 'December 2026' : MONTH.format(new Date(now));
   $('slider').value = Math.round(s / total * 1000);
   var bucket = Math.floor(now / 864e5);

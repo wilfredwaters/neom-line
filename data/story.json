@@ -48,6 +48,12 @@
    "km": 230,
    "pitch": -58
   },
+  "cut": {
+   "lat": 28.15,
+   "lon": 34.645,
+   "km": 12,
+   "pitch": -55
+  },
   "trench": {
    "lat": 28.02,
    "lon": 34.93,
@@ -89,6 +95,12 @@
    "lon": -30,
    "km": 7500,
    "pitch": -30
+  },
+  "london": {
+   "lat": 51.519,
+   "lon": -0.142,
+   "km": 4.5,
+   "pitch": -55
   }
  },
  "places": {
@@ -246,6 +258,18 @@
    "name": "Shuwaq",
    "lat": 27.4014,
    "lon": 36.4904,
+   "kind": "resettle"
+  },
+  "disa": {
+   "name": "al-Disah",
+   "lat": 27.6077,
+   "lon": 36.4282,
+   "kind": "resettle"
+  },
+  "amud": {
+   "name": "al-Amud",
+   "lat": 27.2497,
+   "lon": 35.9323,
    "kind": "resettle"
   },
   "london": {
@@ -824,7 +848,9 @@
     "tabuk",
     "duba",
     "muwaylih",
-    "shuwaq"
+    "shuwaq",
+    "disa",
+    "amud"
    ],
    "title": "Raids",
    "text": "Special Forces raid the homes of people who refuse, sometimes more than 40 armored vehicles at a time. At least 20 are arrested. Families start to leave. Asking to rebuild nearby is refused; most end up between Tabuk and Duba, many in Tabuk’s poorer districts.",
@@ -854,6 +880,14 @@
     [
      "three",
      "shuwaq"
+    ],
+    [
+     "three",
+     "disa"
+    ],
+    [
+     "three",
+     "amud"
     ]
    ],
    "link": {
@@ -980,7 +1014,7 @@
    "date": "2020-06-02",
    "shown": "June 2020",
    "chapter": "Eviction",
-   "view": "atlantic",
+   "view": "london",
    "kind": "ngo",
    "title": "Consultants asked to speak",
    "text": "Rights groups led by ALQST, based in London, write to NEOM’s consultants: Boston Consulting Group in Boston, and McKinsey and Oliver Wyman in London. Condemn the abuses, or step back. Only one firm replied, ALQST says, and none stepped back.",
@@ -993,7 +1027,8 @@
      "to": "Boston Consulting Group, Boston",
      "city": "Boston",
      "lat": 42.3519,
-     "lon": -71.0417
+     "lon": -71.0417,
+     "late": true
     },
     {
      "to": "Oliver Wyman, London",
@@ -1016,7 +1051,11 @@
    ],
    "hl": [
     "alqst"
-   ]
+   ],
+   "then": {
+    "view": "atlantic",
+    "at": 0.45
+   }
   },
   {
    "id": "letter1",
@@ -1413,7 +1452,7 @@
    "date": "2024-05-07",
    "shown": "May 2024",
    "chapter": "For nothing",
-   "view": "line",
+   "view": "cut",
    "kind": "press",
    "title": "A reality check",
    "text": "Only 2.4 km of the 170 km city is now expected by 2030, with fewer than 200,000 residents at first. The first 1.5 miles alone is estimated at over $100 billion.",
