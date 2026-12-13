@@ -650,15 +650,28 @@ add({position:at('geneva'), point:{pixelSize:10, color:C.Color.fromCssColorStrin
   {title:'UN human rights experts', html:'<p>Independent experts appointed by the UN Human Rights Council. They wrote in 2020 and 2023.</p><ul>' + Object.keys(SAU_LETTERS).map(function(k){ return '<li>' + letterLink(SAU_LETTERS[k].g, SAU_LETTERS[k].t) + '</li>'; }).join('') + '</ul>'});
 
 // Rights groups' letters to NEOM's firms: gold arcs from ALQST in London.
-// A firm in London itself gets a mark, not an arc.
-var NGO_NEAR = 50000;   // metres: closer than this, no arc
+// Every arc of one letter rises to the same height, even to a firm a few
+// streets away, so all its addressees read as one mailing.
+var NGO_RISE = 0.12;   // peak height as a share of the longest arc's length
+function arcPeak(a, b, peak){
+  var g = new C.EllipsoidGeodesic(C.Cartographic.fromDegrees(a[0], a[1]), C.Cartographic.fromDegrees(b[0], b[1])), pts = [];
+  for(var k = 0; k <= STEPS; k++){
+    var c = g.interpolateUsingFraction(k / STEPS);
+    pts.push(C.Cartesian3.fromRadians(c.longitude, c.latitude, peak * Math.sin(Math.PI * k / STEPS) + 500));
+  }
+  return pts;
+}
+function geoDist(a, b){ return new C.EllipsoidGeodesic(C.Cartographic.fromDegrees(a[0], a[1]), C.Cartographic.fromDegrees(b[0], b[1])).surfaceDistance; }
 events.forEach(function(e){
-  (e.ngoletters || []).forEach(function(x){
+  var to = e.ngoletters || [], from = ll('london');
+  if(!to.length){ return; }
+  var peak = NGO_RISE * Math.max.apply(null, to.map(function(x){ return geoDist(from, [x.lon, x.lat]); }));
+  to.forEach(function(x){
     var where = C.Cartesian3.fromDegrees(x.lon, x.lat), about = {title:x.to, html:'<p>' + esc(e.shown + ': ' + e.text) + '</p><p>' + [].concat(e.src).map(cite).join(' · ') + '</p>'};
     var seen = live(function(){ return layerOn('letters') && grown(e) > 0 && facing(where); });
-    if(C.Cartesian3.distance(where, at('london')) > NGO_NEAR){ arrow(e, arc(ll('london'), [x.lon, x.lat], 0.12), COL.ngo, 'letters', 8, about); }
+    arrow(e, arcPeak(from, [x.lon, x.lat], peak), COL.ngo, 'letters', 8, about);
     add({position:where, point:{pixelSize:8, color:C.Color.fromCssColorString(COL.ngo), outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity, show:seen},
-      label:label(x.to, {font:'600 12px sans-serif', col:'#ffe3a3', plate:true, near:new C.DistanceDisplayCondition(2e5, 6e7), show:live(function(){ return layerOn('letters') && events[eventAt(s)] === e && facing(where); })})}, about);
+      label:label(x.to, {font:'600 12px sans-serif', col:'#ffe3a3', plate:true, h:x.left ? C.HorizontalOrigin.RIGHT : C.HorizontalOrigin.LEFT, x:x.left ? -10 : 10, y:x.y || 0, v:C.VerticalOrigin.CENTER, near:new C.DistanceDisplayCondition(2e5, 6e7), show:live(function(){ return layerOn('letters') && events[eventAt(s)] === e && facing(where); })})}, about);
   });
 });
 

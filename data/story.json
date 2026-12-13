@@ -984,10 +984,19 @@
      "lon": -71.0417
     },
     {
-     "to": "McKinsey and Oliver Wyman, London (ALQST is here too)",
+     "to": "Oliver Wyman, London",
      "city": "London",
-     "lat": 51.5177,
-     "lon": -0.1411
+     "lat": 51.5194,
+     "lon": -0.1563,
+     "left": true,
+     "y": -10
+    },
+    {
+     "to": "McKinsey, London",
+     "city": "London",
+     "lat": 51.516,
+     "lon": -0.126,
+     "y": 10
     }
    ],
    "focus": [
