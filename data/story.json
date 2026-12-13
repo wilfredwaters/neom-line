@@ -83,6 +83,12 @@
    "lon": 35.9,
    "km": 330,
    "pitch": -65
+  },
+  "atlantic": {
+   "lat": 44,
+   "lon": -30,
+   "km": 7500,
+   "pitch": -30
   }
  },
  "places": {
@@ -968,7 +974,7 @@
    "date": "2020-06-02",
    "shown": "June 2020",
    "chapter": "Eviction",
-   "view": "globe",
+   "view": "atlantic",
    "kind": "ngo",
    "title": "Consultants asked to speak",
    "text": "Rights groups led by ALQST, based in London, write to NEOM’s consultants: Boston Consulting Group in Boston, and McKinsey and Oliver Wyman in London. Condemn the abuses, or step back. Only one firm replied, ALQST says, and none stepped back.",
