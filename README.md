@@ -18,12 +18,16 @@ Static page, CesiumJS from a CDN. Serve the folder (`python3 -m http.server`) an
 | `data/overture_villages.csv` | Overture buildings, release 2026-11-18.0 | `tools/fetch_buildings.sql` (DuckDB) |
 | `data/change.json`, `data/when.json` | each footprint against Esri Wayback pictures, 2020 to 2026 | `tools/change.py`, `tools/when.py` |
 | `data/buildings.json` | footprints with their fate | see `tools/` |
+| Maqna's buildings in `data/buildings.json` | the same test, Overture release 2026-11-18.0 | `tools/add_village.py maqna` |
 | `data.js` | all of the above for the page | `python3 tools/build.py` |
 
 How a building is judged gone: in each Wayback picture (zoom 17) we compare the footprint's
 mean color with a ring just outside it. A contrast above 28 means a building stands out. A
 footprint that stood out in the picture published 30 Jan 2020 and stops for good is gone from
 the first picture in which it stops. Automatic, and wrong for some single buildings.
+
+The tools need numpy and Pillow (`tools/requirements.txt`). Without installing them:
+`uv run --with numpy --with pillow python tools/add_village.py maqna`, from a folder holding `vill.csv`.
 
 Gayal is placed by us: a village by a salt lake on the line of The Line, gone from later pictures.
 

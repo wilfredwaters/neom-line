@@ -401,7 +401,10 @@ add({position:C.Cartesian3.fromDegrees(29.6, 26.6), label:label('EGYPT', {font:'
 // Far away each building is a dot; closer than NEAR_POLY it is its own
 // footprint, filled with its fate. One primitive holds all footprints, and
 // recoloring a footprint changes only its color attribute.
-var VILLAGES = ['khuraybah', 'sharma', 'gayal'];
+var THREE = ['khuraybah', 'sharma', 'gayal'], VILLAGES = THREE.concat('maqna');   // Maqna was emptied later, in July 2022
+// Maqna was emptied, not razed: most of its buildings stand, so its count is out of all of them.
+var OF_ALL = {maqna:1};
+var PEOPLE = {maqna:'A coastal village of the Howeitat, Bani Attia and Juhayna tribes (ALQST, UN). Its people were moved out in July 2022; most of its buildings still stand in later satellite pictures.'};
 // A base layer: the dots keep the depth test, so the symbols that explain
 // the story (evictions, prisons), which skip it, always draw over them.
 var dots = scene.primitives.add(new C.PointPrimitiveCollection());
@@ -462,20 +465,21 @@ function aboutBuilding(i){
 }
 function goneIn(v){
   var n = 0, all = 0;
-  D.buildings.forEach(function(b){ if(b.v === v && b.k === 'erased'){ all++; if(now >= b.gt){ n++; } } });
-  return {n:n, all:all};
+  var every = 0;
+  D.buildings.forEach(function(b){ if(b.v === v){ every++; } if(b.v === v && b.k === 'erased'){ all++; if(now >= b.gt){ n++; } } });
+  return {n:n, all:all, every:every};
 }
 VILLAGES.forEach(function(v){
   var p = D.places[v];
-  function words(){ var g = goneIn(v); return p.name + (g.n ? '\n' + g.n + ' of ' + g.all + ' buildings gone' : ''); }
+  function words(){ var g = goneIn(v); return p.name + (g.n ? '\n' + g.n + ' of ' + (OF_ALL[v] ? g.every : g.all) + ' buildings gone' : ''); }
   var top = -90;                                  // label above the village's northern edge, clear of its footprints
   D.buildings.forEach(function(b){ if(b.v === v){ for(var k = 1; k < b.p.length; k += 2){ top = Math.max(top, b.p[k]); } } });
   add({position:C.Cartesian3.fromDegrees(p.lon, top + 0.002, 30), label:label('', {plate:true, y:-14, near:new C.DistanceDisplayCondition(0, 140000), show:live(function(){ return layerOn('homes'); })})},
-    {title:p.name, text:function(){ var g = goneIn(v); return 'A Howeitat village. Overture Maps lists ' + g.all + ' buildings here that are gone from later satellite pictures; ' + g.n + ' gone by the date shown.' + (p.note ? ' Place ' + p.note + '.' : ''); }}).label.text = live(words);
+    {title:p.name, text:function(){ var g = goneIn(v); return (PEOPLE[v] || 'A Howeitat village.') + ' Overture Maps lists ' + g.all + ' buildings here that are gone from later satellite pictures; ' + g.n + ' gone by the date shown.' + (p.note ? ' Place ' + p.note + '.' : ''); }}).label.text = live(words);
 });
 
 // From afar the three villages share one label.
-function goneAll(){ var g = 0; D.buildings.forEach(function(b){ if(b.k === 'erased' && now >= b.gt){ g++; } }); return g; }
+function goneAll(){ var g = 0; D.buildings.forEach(function(b){ if(THREE.indexOf(b.v) >= 0 && b.k === 'erased' && now >= b.gt){ g++; } }); return g; }
 add({position:C.Cartesian3.fromDegrees(35.15, 28.06, 30), label:label('', {plate:true, col:'#ffd0cc', y:12, v:C.VerticalOrigin.TOP, near:new C.DistanceDisplayCondition(140000, 6e6), show:live(function(){ return layerOn('homes'); })})},
   {title:'The three villages', text:'al-Khuraybah, Sharma and Gayal.'}).label.text = live(function(){ var g = goneAll(); return 'Howeitat villages' + (g ? ': ' + g.toLocaleString('en-US') + ' buildings gone' : ''); });
 
@@ -800,7 +804,7 @@ function tally(){
 // --- Layer list --------------------------------------------------------
 
 var LAYERS = [
-  ['homes', 'Buildings in the three villages', [['gone', 'Gone from satellite pictures', COL.gone, 'dot'], ['stands', 'Still standing', COL.stands, 'dot'], ['unclear', 'Unclear in 2020', COL.unclear, 'dot']]],
+  ['homes', 'Buildings in the villages', [['gone', 'Gone from satellite pictures', COL.gone, 'dot'], ['stands', 'Still standing', COL.stands, 'dot'], ['unclear', 'Unclear in 2020', COL.unclear, 'dot']]],
   ['evict', 'Evictions', [[null, 'Told to leave', 'threat', 'img'], [null, 'Evicted', 'evict', 'img'], [null, 'Moved to', COL.reloc, 'sw'], [null, 'Relocation site', 'resettle', 'img']]],
   ['people', 'People', [[null, 'Killed', COL.killed, 'dot'], [null, 'Taken to prison', COL.arrest, 'sw'], [null, 'Prison', 'prison', 'img'], [null, 'Court', 'court', 'img'], [null, 'Released', '#9be564', 'sw']]],
   ['exec', 'Executions', [[null, 'Where executions are announced', 'exec', 'img'], [null, 'Likeliest place, if carried out', COL.exec, 'dot']]],
