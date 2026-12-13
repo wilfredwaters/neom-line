@@ -894,7 +894,7 @@ function cite(id){ var x = D.sources[id]; return x.url ? '<a href="' + x.url + '
 // The card: what happened, the video of it if there is one, and sources.
 var YT_EMBED = 'https://www.youtube-nocookie.com/embed/';
 function card(e){
-  var v = e.video ? '<div class="vid"><iframe src="' + YT_EMBED + e.video.yt + '?autoplay=1&rel=0" title="' + esc(e.video.label) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><div class="vlab">' + esc(e.video.label) + '</div>' : '';
+  var v = e.video ? '<div class="vid"><iframe src="' + YT_EMBED + e.video.yt + '?autoplay=1&rel=0' + (e.video.start ? '&start=' + e.video.start : '') + '" title="' + esc(e.video.label) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><div class="vlab">' + esc(e.video.label) + '</div>' : '';
   var go = e.link ? '<a class="go" href="' + e.link.url + '" target="_blank" rel="noopener">&#9654; ' + esc(e.link.label) + '</a>' : '';
   $('card').innerHTML = '<div class="l">' + esc(e.chapter) + (e.kind ? ' <b class="tag ' + e.kind + '">' + TAG[e.kind] + '</b>' : '') + '</div><div class="when">' + esc(e.shown) + '</div><h2>' + esc(e.title) + '</h2><p>' + esc(e.text) + '</p>' + v + go + '<div class="src lbl">' + e.src.map(cite).join(' · ') + '</div>';
 }
