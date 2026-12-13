@@ -683,6 +683,9 @@
    "text": "Saudi Arabia's far northwest corner, on the Red Sea. Egypt is across the water. Mecca is 1,000 km to the south. The Howeitat tribe has lived here for centuries.",
    "src": [
     "un2023"
+   ],
+   "hl": [
+    "khuraybah"
    ]
   },
   {
@@ -703,7 +706,10 @@
     "un2023",
     "overture"
    ],
-   "ref": "UA SAU 2/2023"
+   "ref": "UA SAU 2/2023",
+   "hl": [
+    "three"
+   ]
   },
   {
    "id": "land",
@@ -735,6 +741,9 @@
    "text": "In Riyadh, Crown Prince Mohammed bin Salman announces NEOM: a new region of futuristic cities, about the size of Belgium. The Howeitat villages are inside it.",
    "src": [
     "neomwiki"
+   ],
+   "hl": [
+    "riyadh"
    ]
   },
   {
@@ -758,6 +767,9 @@
     "khuraybah",
     "sharma",
     "gayal"
+   ],
+   "hl": [
+    "three"
    ]
   },
   {
@@ -782,6 +794,9 @@
     "khuraybah",
     "sharma",
     "gayal"
+   ],
+   "hl": [
+    "three"
    ]
   },
   {
@@ -832,7 +847,10 @@
    "link": {
     "url": "https://www.itv.com/watch/kingdom-uncovered-inside-saudi-arabia/10a5475a0001B/10a5475a0001",
     "label": "ITV documentary (UK only)"
-   }
+   },
+   "hl": [
+    "three"
+   ]
   },
   {
    "id": "refuse",
@@ -853,7 +871,10 @@
    "video": {
     "yt": "0kt4fyZxsWc",
     "label": "His own video, posted April 2020 (Arabic)"
-   }
+   },
+   "hl": [
+    "khuraybah"
+   ]
   },
   {
    "id": "killed",
@@ -876,7 +897,10 @@
    "video": {
     "yt": "f8Mp_CKbjdE",
     "label": "His last videos, as the BBC showed them"
-   }
+   },
+   "hl": [
+    "khuraybah"
+   ]
   },
   {
    "id": "official",
@@ -897,7 +921,10 @@
    "video": {
     "yt": "vqJ_gVUJ3zM",
     "label": "Saudi state TV reads the official statement"
-   }
+   },
+   "hl": [
+    "khuraybah"
+   ]
   },
   {
    "id": "lethal",
@@ -931,6 +958,9 @@
    "mark": "london",
    "focus": [
     "london"
+   ],
+   "hl": [
+    "london"
    ]
   },
   {
@@ -961,6 +991,9 @@
    ],
    "focus": [
     "london"
+   ],
+   "hl": [
+    "london"
    ]
   },
   {
@@ -982,7 +1015,10 @@
    "src": [
     "un2020"
    ],
-   "ref": "AL SAU 11/2020"
+   "ref": "AL SAU 11/2020",
+   "hl": [
+    "geneva"
+   ]
   },
   {
    "id": "abdelnasser",
@@ -1001,6 +1037,9 @@
    "text": "Abdelnasser al-Huwaiti is arrested on his way to the hospital in Duba. A month in Tabuk, then Dhahban prison near Jeddah. Four months alone in a cell.",
    "src": [
     "un2023"
+   ],
+   "hl": [
+    "tabukgid"
    ]
   },
   {
@@ -1024,6 +1063,9 @@
    "text": "Ibrahim al-Huwaiti is arrested in early November. On 24 November Shadly, Mahmoud and Abdullah are taken from their farm near al-Khuraybah. Mahmoud is Abdul Rahim's brother. Shadly says he was beaten and given electric shocks.",
    "src": [
     "un2023"
+   ],
+   "hl": [
+    "tabukgid"
    ]
   },
   {
@@ -1043,6 +1085,9 @@
    "text": "Hearing that protesters had been named terrorists, Atallah al-Huwaiti goes to the police in Jeddah himself. He is held alone, in Tabuk and then al-Qassim.",
    "src": [
     "un2023"
+   ],
+   "hl": [
+    "tarfiyah"
    ]
   },
   {
@@ -1078,6 +1123,9 @@
     "linewiki",
     "wsj2026vision",
     "measured"
+   ],
+   "hl": [
+    "gayal"
    ]
   },
   {
@@ -1096,6 +1144,9 @@
    "text": "Abdullah al-Huwaiti, once a clerk in al-Khuraybah, gets 16 years for, among other charges, following and informing activists online. On appeal in September it becomes 50.",
    "src": [
     "un2023"
+   ],
+   "hl": [
+    "court"
    ]
   },
   {
@@ -1115,6 +1166,9 @@
    "src": [
     "wayback",
     "overture"
+   ],
+   "hl": [
+    "gayal"
    ]
   },
   {
@@ -1147,6 +1201,9 @@
      "maqna",
      "tabuk"
     ]
+   ],
+   "hl": [
+    "maqna"
    ]
   },
   {
@@ -1170,6 +1227,9 @@
    "src": [
     "un2023",
     "alqst2022"
+   ],
+   "hl": [
+    "court"
    ]
   },
   {
@@ -1188,6 +1248,9 @@
    "src": [
     "wayback",
     "overture"
+   ],
+   "hl": [
+    "sharma"
    ]
   },
   {
@@ -1205,7 +1268,10 @@
     "un2023",
     "alqst2023upheld"
    ],
-   "court": "appealcourt"
+   "court": "appealcourt",
+   "hl": [
+    "appealcourt"
+   ]
   },
   {
    "id": "two",
@@ -1221,6 +1287,9 @@
    ],
    "deaths": 2,
    "focus": [
+    "court"
+   ],
+   "hl": [
     "court"
    ]
   },
@@ -1249,7 +1318,10 @@
     "un2023pif",
     "un2023neom"
    ],
-   "ref": "UA SAU 2/2023"
+   "ref": "UA SAU 2/2023",
+   "hl": [
+    "geneva"
+   ]
   },
   {
    "id": "public",
@@ -1265,6 +1337,9 @@
    "text": "The experts go public: they are alarmed that the executions may be close, and say the men were charged with terrorism for resisting eviction.",
    "src": [
     "unpr2023"
+   ],
+   "hl": [
+    "geneva"
    ]
   },
   {
@@ -1283,6 +1358,9 @@
    "src": [
     "alqstreply",
     "dezeen2023"
+   ],
+   "hl": [
+    "riyadh"
    ]
   },
   {
@@ -1302,6 +1380,9 @@
     "alqst2025"
    ],
    "evictions": [
+    "khuraybah"
+   ],
+   "hl": [
     "khuraybah"
    ]
   },
@@ -1338,6 +1419,9 @@
    "focus": [
     "tabuk",
     "london"
+   ],
+   "hl": [
+    "london"
    ]
   },
   {
@@ -1371,6 +1455,9 @@
     "wsj2024ceo"
    ],
    "focus": [
+    "neomco"
+   ],
+   "hl": [
     "neomco"
    ]
   },
@@ -1441,6 +1528,9 @@
    ],
    "focus": [
     "tabukgid"
+   ],
+   "hl": [
+    "tabukgid"
    ]
   },
   {
@@ -1464,6 +1554,9 @@
     "label": "The family’s story (Arabic, Dec 2026)"
    },
    "focus": [
+    "khuraybah"
+   ],
+   "hl": [
     "khuraybah"
    ]
   },
@@ -1500,6 +1593,9 @@
    "text": "The fund suspends work on The Line, reports say. The 170 km city has none of its towers. What exists is the trench.",
    "src": [
     "linewiki"
+   ],
+   "hl": [
+    "gayal"
    ]
   },
   {
@@ -1596,6 +1692,9 @@
    "focus": [
     "xtabuk",
     "supreme"
+   ],
+   "hl": [
+    "xtabuk"
    ]
   },
   {

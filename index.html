@@ -131,6 +131,12 @@ a{color:#8fc1ff}
   #details{max-height:none}
   .lay label,.cats button{min-height:32px}
 }
+/* The step's key place: a pulsing red crosshair over the map. */
+.hl{position:absolute;left:0;top:0;pointer-events:none;z-index:2;display:none}
+.hl i{position:absolute;left:-48px;top:-48px;width:96px;height:96px;background-size:cover;animation:hlp 1.1s ease-out infinite}
+.hl.left b{left:auto;right:54px}
+.hl b{position:absolute;left:54px;top:-12px;white-space:nowrap;font:700 15px sans-serif;color:#ffd0cc;background:rgba(15,17,20,.85);padding:2px 6px;border-radius:3px}
+@keyframes hlp{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.3);opacity:.35}}
 </style>
 </head>
 <body>
@@ -285,6 +291,7 @@ var hand = scene.screenSpaceCameraController;
 hand.minimumZoomDistance = 300;
 hand.zoomFactor = ZOOM_FACTOR;
 hand.maximumMovementRatio = MOVE_RATIO;
+hand.minimumTrackBallHeight = Infinity;          // dragging grabs the ground (pan), even from far out; Cesium's default spins the globe above 7,500 km
 hand.zoomEventTypes = [C.CameraEventType.WHEEL, C.CameraEventType.PINCH, {eventType:C.CameraEventType.WHEEL, modifier:C.KeyboardEventModifier.CTRL}];
 hand.tiltEventTypes = [C.CameraEventType.RIGHT_DRAG].concat(hand.tiltEventTypes);
 var names = viewer.imageryLayers.addImageryProvider(new C.UrlTemplateImageryProvider({url:'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', maximumLevel:10}));
@@ -655,20 +662,43 @@ events.forEach(function(e){
   });
 });
 
-// --- Where this step happens: a pulsing red ring on each place ---------
+// --- Where this step happens: a red crosshair on its key place ----------
 //
-// Readers may not know the region: each place the current step names
-// (its `focus`) pulses and carries its name.
-var PULSE_MS = 1100, PULSE_PX = [14, 30];
-function pulse(){ var f = (performance.now() % PULSE_MS) / PULSE_MS; return PULSE_PX[0] + (PULSE_PX[1] - PULSE_PX[0]) * f; }
-function fade(){ return 1 - (performance.now() % PULSE_MS) / PULSE_MS; }
-var focusIds = {};
-events.forEach(function(e){ (e.focus || []).forEach(function(id){ if(D.places[id]){ focusIds[id] = true; } }); });
-Object.keys(focusIds).forEach(function(id){
-  var where = at(id), on = live(function(){ var e = events[eventAt(s)]; return (e.focus || []).indexOf(id) >= 0 && facing(where); });
-  add({position:where,
-    point:{pixelSize:new C.CallbackProperty(pulse, false), color:C.Color.TRANSPARENT, outlineColor:new C.CallbackProperty(function(){ return C.Color.RED.withAlpha(fade()); }, false), outlineWidth:3, disableDepthTestDistance:Infinity, show:on},
-    label:label(D.places[id].name, {col:'#ffb3ad', plate:true, h:C.HorizontalOrigin.RIGHT, v:C.VerticalOrigin.CENTER, x:-20, show:on})});
+// Readers may not know the region: the place a step turns on (its `hl`,
+// say the court that ruled) gets a pulsing crosshair and its name.
+var HL_PX = 96;                                 // crosshair size; its pulse is in the .hl CSS
+function crosshair(){
+  var c = document.createElement('canvas'), g = c.getContext('2d'), m = HL_PX / 2;
+  c.width = c.height = HL_PX;
+  g.strokeStyle = '#ff2a1a'; g.lineWidth = 6;
+  g.beginPath(); g.arc(m, m, m * 0.62, 0, 2 * Math.PI); g.stroke();
+  [[0, m * 0.3], [HL_PX - m * 0.3, HL_PX]].forEach(function(r){
+    g.beginPath(); g.moveTo(r[0], m); g.lineTo(r[1], m); g.moveTo(m, r[0]); g.lineTo(m, r[1]); g.stroke();
+  });
+  return c;
+}
+// An HTML layer over the map: always above every dot and line.
+var hlOf = {}, HL_URL = crosshair().toDataURL();
+events.forEach(function(e){
+  (e.hl || []).forEach(function(id){
+    if(hlOf[id] || !D.places[id]){ return; }
+    var el = document.createElement('div'), village = D.places[id].kind === 'village';
+    el.className = 'hl';
+    el.innerHTML = '<i style="background-image:url(' + HL_URL + ')"></i>' + (village ? '' : '<b>' + esc(D.places[id].name) + '</b>');
+    viewer.container.appendChild(el);
+    hlOf[id] = {pos:at(id), el:el};
+  });
+});
+var hlXY = new C.Cartesian2(), HL_ROOM = 300;   // px a name needs to the right
+scene.postRender.addEventListener(function(){
+  var e = events[eventAt(s)];
+  Object.keys(hlOf).forEach(function(id){
+    var h = hlOf[id], xy = (e.hl || []).indexOf(id) >= 0 && facing(h.pos) && C.SceneTransforms.worldToWindowCoordinates(scene, h.pos, hlXY);
+    h.el.style.display = xy ? 'block' : 'none';
+    if(!xy){ return; }
+    h.el.style.transform = 'translate(' + xy.x + 'px,' + xy.y + 'px)';
+    h.el.classList.toggle('left', xy.x > scene.canvas.clientWidth - HL_ROOM);   // name goes left near the right edge
+  });
 });
 
 // --- The Line ---------------------------------------------------------
