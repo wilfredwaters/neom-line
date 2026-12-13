@@ -703,10 +703,15 @@ events.forEach(function(e){
   });
 });
 var hlXY = new C.Cartesian2(), HL_ROOM = 300;   // px a name needs to the right
+var HL_PULSES = 5, HL_MS = 1100;                 // it pulses five times, then goes
+var hlStep = null, hlFrom = 0;
 scene.postRender.addEventListener(function(){
-  var e = events[eventAt(s)];
+  var e = events[eventAt(s)], t = performance.now();
+  // A new step: wait for the camera to arrive. Shown again, the CSS pulse starts over.
+  if(e !== hlStep){ hlStep = e; hlFrom = t + (follow ? FLY_S * 1000 : 0); }
+  var pulsing = t >= hlFrom && t < hlFrom + HL_PULSES * HL_MS;
   Object.keys(hlOf).forEach(function(id){
-    var h = hlOf[id], xy = (e.hl || []).indexOf(id) >= 0 && facing(h.pos) && C.SceneTransforms.worldToWindowCoordinates(scene, h.pos, hlXY);
+    var h = hlOf[id], xy = pulsing && (e.hl || []).indexOf(id) >= 0 && facing(h.pos) && C.SceneTransforms.worldToWindowCoordinates(scene, h.pos, hlXY);
     h.el.style.display = xy ? 'block' : 'none';
     if(!xy){ return; }
     h.el.style.transform = 'translate(' + xy.x + 'px,' + xy.y + 'px)';
