@@ -591,10 +591,18 @@ var EXEC_ABOUT = {deera:'Riyadh’s main square, where public beheadings took pl
   var p = D.places[id];
   mark(deathE, at(id, 60), 'exec', 'Executions: ' + p.name, 'exec', {title:'Execution site: ' + p.name, text:EXEC_ABOUT[id]}, {px:22, col:'#ffb3b8', near:new C.DistanceDisplayCondition(0, 6e6)});
 });
-// The likeliest place, if the sentences are carried out: a slow pulse.
-var likely = at(axeE.likely, 60);
+// The likeliest place, if the sentences are carried out: five slow pulses
+// when its step comes, then only the label stays.
+var likely = at(axeE.likely, 60), DISC_PULSES = 5, DISC_MS = Math.PI * 600, discFrom = Infinity, discStep = null;
+scene.preRender.addEventListener(function(){
+  var e = events[eventAt(s)];
+  if(e === discStep){ return; }
+  discStep = e;
+  discFrom = e === axeE ? performance.now() + (follow ? FLY_S * 1000 : 0) : Infinity;
+});
+function discOn(){ var t = performance.now(); return layerOn('exec') && t >= discFrom && t < discFrom + DISC_PULSES * DISC_MS; }
 add({position:likely, ellipse:{semiMajorAxis:live(function(){ return 40000 + 25000 * Math.abs(Math.sin(performance.now() / 600)); }), semiMinorAxis:live(function(){ return 40000 + 25000 * Math.abs(Math.sin(performance.now() / 600)); }),
-  material:C.Color.fromCssColorString(COL.exec).withAlpha(0.35), outline:false, height:0, show:live(function(){ return layerOn('exec') && grown(axeE) > 0; })},
+  material:C.Color.fromCssColorString(COL.exec).withAlpha(0.35), outline:false, height:0, show:live(discOn)},
   label:label('Likeliest place, if the sentences\nare carried out: our guess', {col:'#ffb3b8', plate:true, v:C.VerticalOrigin.TOP, y:22, near:new C.DistanceDisplayCondition(0, 6e6), show:live(function(){ return layerOn('exec') && grown(axeE) > 0; })})},
   {title:'If the death sentences are carried out', text:axeE.text});
 
