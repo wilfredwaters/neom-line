@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erased for The Line: NEOM and the Howeitat</title>
+<meta name="description" content="How three Howeitat villages were erased, one man killed and three sentenced to death for Saudi Arabia's NEOM, as told in UN letters, and how The Line was then halted.">
+<script>window.CESIUM_BASE_URL = 'https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/';</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Widgets/widgets.css">
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js"></script>
+<script src="dock.js"></script>
+<script src="data.js"></script>
+<style>
+:root{--bg:#0f1114;--fg:#eceae4;--muted:#a3a7ad;--line:#33373d;--panel:rgba(15,17,20,.9);--gold:#ffb703;--red:#ff3b30;--blue:#6db3ff;--panelH:84px;--mapH:52svh}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:14px/1.45 -apple-system,"Segoe UI",Arial,sans-serif}
+#map{position:absolute;top:0;left:0;right:0;bottom:var(--panelH)}
+#map .cesium-viewer-bottom{font-size:10px}
+#map .cesium-credit-logoContainer{display:none!important}
+#sheet{display:contents}
+#grab{display:none}
+button{font:13px sans-serif;padding:6px 11px;border:1px solid #666;border-radius:6px;background:#23272d;color:var(--fg);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+a{color:#8fc1ff}
+.l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.lbl{color:var(--muted)}
+/* Timeline strip under the map. */
+#panel{position:absolute;left:0;right:0;bottom:0;height:var(--panelH);box-sizing:border-box;background:var(--bg);border-top:1px solid var(--line);padding:8px 16px;z-index:6}
+#row{display:flex;align-items:center;gap:8px}
+#slider{flex:1;min-width:60px;accent-color:var(--gold)}
+#chapters{display:flex;gap:2px;margin-top:8px}
+#chapters button{flex:1 1 0;min-width:0;padding:3px 4px;font-size:11px;border:0;border-top:3px solid #555;border-radius:0;background:none;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chapters button[aria-current="true"]{border-color:var(--gold);color:var(--fg)}
+/* On the map: the date, and the running count. */
+#clock{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:5;padding:6px 16px;border-radius:6px;background:var(--panel);text-align:center;white-space:nowrap;pointer-events:none;font:700 24px/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
+#tally{position:absolute;bottom:34px;left:10px;z-index:5;background:var(--panel);border-radius:6px;padding:8px 11px;font-size:13px;pointer-events:none;min-width:170px}
+#tally div{display:flex;justify-content:space-between;gap:12px}
+#tally b{font-variant-numeric:tabular-nums}
+#tally .red{color:#ff8a80}#tally .green{color:#9be564}#tally .gray{color:#c9ccd1}#tally .blue{color:var(--blue)}#tally .gold{color:var(--gold)}
+#tally [hidden]{display:none}
+/* Map buttons: one stack of equal width. */
+#tools{position:absolute;top:10px;right:10px;z-index:5;display:grid;gap:5px;width:122px}
+#tools button{width:100%;padding:6px 4px}
+#follow[aria-pressed="true"]{background:var(--gold);color:#111;border-color:var(--gold)}
+#modes{display:grid;grid-template-columns:1fr 1fr}
+#modes button{border-radius:0;font-size:12px;padding:6px 2px}
+#modes button:first-child{border-radius:6px 0 0 6px}#modes button:last-child{border-radius:0 6px 6px 0;border-left:0}
+#modes button[aria-pressed="true"]{background:#eceae4;color:#111}
+/* Zoom, pan and turn buttons, bottom right of the map. */
+#nav{position:absolute;right:10px;bottom:34px;z-index:5;display:grid;grid-template-columns:repeat(3,34px);gap:3px}
+#nav button{width:34px;height:34px;padding:0;font-size:16px;line-height:1;background:rgba(35,39,45,.92)}
+#card .vid{position:relative;width:100%;aspect-ratio:16/9;margin:4px 0 8px;background:#000}
+#card .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#card .vlab{font-size:12px;color:var(--muted);margin:-4px 0 8px}
+#card .go{display:inline-block;margin:0 0 8px;font-size:13px}
+.tag.ngo{background:#f4a261}
+#detIn ul{margin:4px 0;padding-left:18px}#detIn li{margin:2px 0}
+#note{position:absolute;top:10px;right:142px;z-index:6;max-width:260px;background:#fff;color:#222;padding:8px 10px;border-radius:6px;font-size:13px}
+#note[hidden]{display:none}
+/* Left panel: what this is, and the layer list. */
+#side{position:absolute;top:0;left:0;bottom:var(--panelH);width:300px;z-index:5;background:var(--bg);border-right:1px solid var(--line);box-sizing:border-box;padding:10px 14px;overflow:auto}
+#side h1{font:700 21px/1.15 Georgia,serif;margin:2px 0 6px}
+#side .sub{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.esj{display:inline-block;font:600 12px/1.4 -apple-system,'Segoe UI',Arial,sans-serif;color:inherit;opacity:.8}
+.lay label{display:flex;gap:7px;align-items:center;min-height:26px;font-size:13px;cursor:pointer}
+.lay input{flex:none;width:16px;height:16px;margin:0}
+.lay .cats{margin:0 0 4px 23px;display:grid;gap:3px}
+.lay label:has(input:not(:checked))+.cats{display:none}
+.cats button{display:flex;gap:8px;align-items:center;padding:1px 0;border:0;background:none;font-size:12px;text-align:left}
+.cats button[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.sw{flex:none;width:18px;height:4px;border-radius:2px}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;margin:0 4px 0 5px}
+/* Right panel: the story card, or the UN letters, and details. */
+#right{position:absolute;top:0;right:0;bottom:var(--panelH);width:380px;z-index:5;background:var(--bg);border-left:1px solid var(--line);box-sizing:border-box;display:flex;flex-direction:column}
+#card{flex:none;padding:14px 18px;border-bottom:1px solid var(--line)}
+#card .when{font:700 15px/1.3 Georgia,serif;color:var(--gold);margin-top:3px}
+#card h2{font:700 24px/1.15 Georgia,serif;margin:4px 0 8px}
+#card p{margin:0 0 8px;font-size:16px;line-height:1.5}
+#card .src{font-size:12px}
+.tag{margin-left:6px;padding:1px 7px;border-radius:9px;background:var(--blue);color:#111;white-space:nowrap;text-transform:none;letter-spacing:0}
+.tag.press{background:#c9c9c9}.tag.map{background:#7ae0c3}
+#reader{display:none;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 20px;font:16px/1.6 Georgia,serif}
+.reading #reader{display:block}
+.reading #card{display:none}
+.reading{--panelH:0px}
+.reading #panel{display:none}
+.reading #play,.reading #prev,.reading #next,.reading #slider,.reading #speed,.reading #restart,.reading #chapters{display:none}
+#reader:focus{outline:none}
+#reader h2{font:700 19px/1.25 Georgia,serif;margin:26px 0 4px;color:var(--gold)}
+#reader h3{font:700 15px/1.3 sans-serif;margin:18px 0 8px;color:var(--fg)}
+#reader .meta{font:12px/1.4 sans-serif;color:var(--muted);margin:0 0 12px}
+#reader p{margin:0 0 16px;color:#b9bcc1;transition:color .3s}
+#reader p.on{color:#fff;box-shadow:-3px 0 0 var(--gold);padding-left:8px}
+#reader .intro{font:13px/1.5 sans-serif;color:var(--muted)}
+#reader .end{height:60%}
+#details{flex:none;margin-top:auto;border-top:1px solid var(--line);padding:8px 18px 10px;font-size:13px;max-height:34%;overflow:auto}
+#details .hd{display:flex;justify-content:space-between;align-items:center}
+#details button{padding:2px 8px;font-size:12px}
+#details.min #detIn{display:none}
+#detIn h3{margin:6px 0 4px;font-size:15px}
+#detIn p{margin:0 0 4px}
+#about{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px}
+#about .box{background:var(--bg);border:1px solid var(--line);max-width:700px;max-height:85vh;overflow:auto;border-radius:10px;padding:18px 22px}
+#about h2{font:700 20px Georgia,serif;margin:0 0 8px}#about h3{font-size:15px;margin:16px 0 4px}
+#intro{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#intro div{background:var(--panel);padding:16px 22px;border-radius:8px;text-align:center;max-width:440px;font:600 17px/1.4 Georgia,serif}
+#intro[hidden]{display:none}
+/* Phone: map on top, a drag bar, then everything else scrolls. */
+@media (max-width:700px){
+  html,body{overflow:hidden}
+  body{display:flex;flex-direction:column;height:100svh}
+  #map{position:relative;inset:auto;flex:none;height:var(--mapH)}
+  #grab{display:flex;flex:none;justify-content:center;align-items:center;min-height:30px;width:100%;padding:0;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--bg);touch-action:none}
+  #grab span{width:40px;height:5px;border-radius:3px;background:#9a9aa2}
+  #sheet{display:block;flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain}
+  #panel{position:static;height:auto;border:0;padding:4px 12px 8px}
+  #row{flex-wrap:wrap}
+  #chapters button{font-size:0;padding:5px 0}
+  #right,#side{position:static;width:auto;border:0}
+  #card{min-height:170px}
+  #card h2{font-size:21px}
+  #clock{top:6px;font-size:16px;padding:3px 9px}
+  #tally{bottom:26px;left:6px;font-size:11px;min-width:0;padding:5px 8px}
+  #tools{top:6px;right:6px;width:96px;gap:3px}
+  #tools button{font-size:11px;padding:4px 2px}
+  #note{right:110px}
+  #nav{bottom:26px;right:6px;grid-template-columns:repeat(3,30px)}
+  #nav button{width:30px;height:30px;font-size:14px}
+  .reading #sheet{display:flex;flex-direction:column;overflow:hidden}
+  .reading #side,.reading #panel{display:none}
+  .reading #right{flex:1;min-height:0}
+  #details{max-height:none}
+  .lay label,.cats button{min-height:32px}
+}
+</style>
+</head>
+<body>
+<div id="map">
+  <div id="clock" role="timer"></div>
+  <div id="tally" aria-live="off"></div>
+  <div id="tools">
+    <div id="modes" role="group" aria-label="How to follow the story"><button type="button" data-mode="story" aria-pressed="true">Story</button><button type="button" data-mode="letters" aria-pressed="false">UN letters</button></div>
+    <button id="follow" type="button" aria-pressed="true">Follow story</button>
+    <button id="me" type="button" title="Show my location">&#8982; My location</button>
+  </div>
+  <div id="nav" role="group" aria-label="Move the map">
+    <button type="button" data-nav="left" title="Turn left" aria-label="Turn left">&#8634;</button><button type="button" data-nav="up" title="Pan north" aria-label="Pan up">&#9650;</button><button type="button" data-nav="right" title="Turn right" aria-label="Turn right">&#8635;</button>
+    <button type="button" data-nav="west" title="Pan left" aria-label="Pan left">&#9664;</button><button type="button" data-nav="north" title="North up, look down" aria-label="North up">N</button><button type="button" data-nav="east" title="Pan right" aria-label="Pan right">&#9654;</button>
+    <button type="button" data-nav="in" title="Zoom in" aria-label="Zoom in">+</button><button type="button" data-nav="down" title="Pan south" aria-label="Pan down">&#9660;</button><button type="button" data-nav="out" title="Zoom out" aria-label="Zoom out">&minus;</button>
+    <button type="button" data-nav="tiltup" title="Tilt toward the horizon" aria-label="Tilt up">&#8599;</button><span></span><button type="button" data-nav="tiltdown" title="Look straight down" aria-label="Tilt down">&#8601;</button>
+  </div>
+  <div id="note" role="status" hidden></div>
+  <div id="intro"><div>Saudi Arabia cleared three villages for a city in a straight line. Then it stopped building.</div></div>
+</div>
+<button id="grab" type="button" aria-label="Drag or tap to resize the map"><span></span></button>
+<div id="sheet">
+<div id="panel">
+  <div id="row">
+    <button id="play" type="button">&#9654; Play</button>
+    <button id="restart" type="button" aria-label="Start again" title="Start again">&#8634;</button>
+    <button id="prev" type="button" aria-label="Previous event">&#9664;</button><button id="next" type="button" aria-label="Next event">&#9654;&#65038;</button>
+    <input id="slider" type="range" min="0" max="1000" value="0" aria-label="Story position">
+  </div>
+  <div id="chapters" role="group" aria-label="Chapters"></div>
+</div>
+<div id="right">
+  <div id="card" aria-live="polite"></div>
+  <div id="reader" tabindex="0" aria-label="The UN letters. Scrolling them moves the map."></div>
+  <div id="details"><div class="hd"><span class="l">Details: point at the map</span><button id="detMin" type="button" aria-expanded="true">Hide</button></div><div id="detIn"><p class="lbl">Point at a village, prison or firm to see more.</p></div></div>
+</div>
+<div id="side">
+  <a class="esj" href="https://wilfredwaters.github.io/gis-for-equity/">&larr; Other ESJ Apps</a>
+  <h1>Erased for The Line</h1>
+  <p class="sub">Saudi Arabia's NEOM, the Howeitat tribe, and what the UN told the world, 2017 to today. Content warning: a killing and death sentences.</p>
+  <div class="l">Map layers</div>
+  <div id="key" class="lay"></div>
+  <p><button id="aboutBtn" type="button">About and sources</button></p>
+</div>
+</div>
+
+<div id="about" role="dialog" aria-modal="true" aria-labelledby="aboutH"><div class="box">
+  <h2 id="aboutH">About this map</h2>
+  <p>It follows two letters from UN human rights experts to Saudi Arabia, in 2020 and 2023, with later reporting where it adds a date or a place. Press: Story to play it, or UN letters to read the letters themselves; the map follows the paragraph you are reading.</p>
+  <h3>What the dots are</h3>
+  <ul>
+    <li>Each dot is a building footprint in the three villages from <b>Overture Maps</b>' November 2026 release, mostly Microsoft's machine-drawn footprints from older satellite pictures.</li>
+    <li>We compared every footprint with Esri's archive of satellite pictures (Wayback). A dot turns <b style="color:#ff6b60">red</b> from the first picture in which the building no longer stands out from the ground around it and never returns. The date is when Esri published the picture; it was taken some weeks or months earlier.</li>
+    <li>White dots still stand in the latest picture. Gray dots were unclear in the 2020 picture. Buildings put up after 2020 are left out.</li>
+    <li>This test is automatic and can be wrong for single buildings, especially small sheds and walls. The counts are a measure, not a census. Most footprints were homes, but not all.</li>
+    <li><b>Gayal</b> is not named on any open map we found. We placed it at a village by a salt lake, on the line of The Line, that is gone from later pictures. Treat that place as our best guess.</li>
+    <li>Where Abdul Rahim al-Huwaiti's house stood is not published; his mark is at the village. Prisons are placed approximately. The NEOM boundary is approximate.</li>
+    <li>The cut is the strip dug for The Line, as we measured it on satellite pictures. The dashed line is the 170 km city as planned.</li>
+  </ul>
+  <h3>The people named</h3>
+  <p>The six men are named in the UN letter of 28 April 2023. Being convicted in Saudi Arabia's terrorism court is not, the experts say, proof of a crime: they write that the men were punished for opposing the evictions, including online, and that some confessions were allegedly taken under torture. Saudi Arabia rejects this and says they were convicted of terrorism. We found no public report of a pardon or an execution as of December 2026.</p>
+  <h3>The letters</h3>
+  <p>UN letters are allegations the experts ask a government to answer, not findings. The 2023 appeal went to Saudi Arabia, the Public Investment Fund, NEOM's board, 18 firms named as involved in NEOM, and Australia, China, Germany, the Netherlands, South Korea, Spain, the United Kingdom and the United States. The UN publishes the letters and any replies at <a href="https://spcommreports.ohchr.org/">spcommreports.ohchr.org</a>. The text shown is the letters' account of the facts, without the legal annex and footnotes.</p>
+  <h3>The money</h3>
+  <p>Semafor reported in June 2026 that Saudi Arabia has spent $64 billion on NEOM and budgeted $16 billion to end contracts. Other estimates put spending at about $50 billion. Saudi officials deny any NEOM project is cancelled; work on The Line is halted until after 2030.</p>
+  <h3>Sources</h3><ul id="srcList"></ul>
+  <p>Built in the manner of Bilawal Sidhu's God's Eye View, on CesiumJS; not affiliated with it. Imagery: Esri World Imagery and Wayback (Esri, Maxar, Earthstar Geographics). Buildings: Overture Maps Foundation, Microsoft, © OpenStreetMap contributors.</p>
+  <p><button id="closeAbout" type="button">Close</button></p>
+</div></div>
+
+<script>
+// A replay driven by one story position, s (seconds of playback).
+//
+//   s --> event being told --> card, chapter, camera, satellite picture
+//     \-> real date `now` --> what has piled up on the map: red dots,
+//                             arrests, letters, the cut, the counts
+//
+// Nothing put on the map is taken away later: it all adds up to the end.
+(function(){
+var C = Cesium, D = window.DATA;
+var READ_CPS = 26, MIN_D = 5, FIRST_D = 6;        // reading speed, characters a second; shortest event, s
+var TRAVEL_SHARE = 0.85;                         // share of an event's slot in which time moves on
+var FLY_S = 2.2, FADE_S = 1.2;                   // camera flight; satellite picture cross-fade, s
+var GROW_SHARE = 0.6;                            // an arrow is drawn in this share of its event's slot
+var PHONE_PX = 700, SNAPS = [0.3, 0.52, 0.8], MAP_MIN = 0.15, MAP_MAX = 0.9, TAP_PX = 6;
+var STEPS = 64, ARC_RISE = 0.18;
+// Eviction colors follow the Phnom Penh map: threat purple, eviction orange,
+// relocation site yellow star, the move itself a line to the star.
+var COL = {gone:'#ff3b30', stands:'#ffffff', unclear:'#8a8f96', arrest:'#d0a2ff', letter:'#6db3ff', reply:'#b0b0b0', ngo:'#f6bd60',
+  plan:'#ffffff', cut:'#ff6a00', killed:'#ff3b30', zone:'#ffb703', money:'#ffb703',
+  threat:'#b388ff', evict:'#ff7a1a', resettle:'#ffd166', reloc:'#3dd6c6', prison:'#d0a2ff', court:'#e9d8a6', exec:'#c1121f', death:'#b8bcc2', tunnel:'#ff9e6b'};
+var LINE_PLAN = [[34.664, 28.159], [36.39, 28.002]];                    // the 170 km city as planned
+var LINE_CUT = [[34.815, 28.1445], [34.907, 28.1381], [35.007, 28.1285]]; // dug: measured on Esri imagery
+var TRENCH_SHARE = 120 / 170;                    // WSJ: a 75-mile (120 km) trench along The Line; its exact path is not published
+var TUNNEL_SPAN = [0.42, 0.56];                  // where on The Line the rail tunnels are drawn: not published, a placeholder in the mountains
+var NEAR_POLY = 3000;                            // closer than this (m), buildings are drawn as their footprints
+var NEAR_DOTS_OFF = 1200;                        // dots sit on the footprints until this close (m)
+var ZOOM_FACTOR = 30, MOVE_RATIO = 0.6;          // Cesium's wheel zoom is 5 and 0.1: trackpads felt six times too slow
+var ZONE = [[34.60, 29.30], [35.05, 29.40], [36.05, 28.80], [36.15, 27.60], [35.65, 27.25], [35.10, 27.70], [34.60, 28.00]];   // NEOM, approximate
+var BASE_IMG = '21485';                          // Wayback release before the evictions (published 30 Jan 2020)
+var WAYBACK = 'https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/';
+var TAG = {un:'UN', press:'Press', map:'The map', ngo:'Rights group'};
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function phone(){ return window.innerWidth <= PHONE_PX; }
+function day(d){ return Date.parse(d + 'T12:00:00Z'); }
+function live(fn){ return new C.CallbackProperty(fn, false); }
+var off = {}, cats = {};                         // layers and categories switched off
+
+// --- Story time -----------------------------------------------------
+
+var events = D.events, total = 0;
+events.forEach(function(e, i){
+  e.i = i;
+  e.t = day(e.date);
+  e.s = total;
+  e.d = i === 0 ? FIRST_D : Math.max(MIN_D, (e.title.length + e.text.length) / READ_CPS);
+  total += e.d;
+});
+function eventAt(s){ for(var i = events.length - 1; i > 0; i--){ if(events[i].s <= s){ return i; } } return 0; }
+function timeAt(s){
+  var i = eventAt(s), e = events[i], next = events[i + 1];
+  if(!next){ return e.t; }
+  var f = Math.min(1, (s - e.s) / (e.d * TRAVEL_SHARE));
+  return e.t + (next.t - e.t) * f * 0.999;     // the next event's date arrives with it, not before
+}
+// How far an event's own drawing has got: 0 before it, 1 once drawn.
+function grown(e){
+  if(s < e.s){ return 0; }
+  // Paused on an event (Next, Back, a chapter): show its drawing whole.
+  if(!playing && events[eventAt(s)] === e){ return 1; }
+  return Math.min(1, (s - e.s) / (e.d * GROW_SHARE));
+}
+function byId(id){ return events.filter(function(e){ return e.id === id; })[0]; }
+
+// --- Globe ----------------------------------------------------------
+
+C.Ion.defaultAccessToken = undefined;
+function wayback(rel){
+  return new C.UrlTemplateImageryProvider({url:WAYBACK + rel + '/{z}/{y}/{x}', maximumLevel:19,
+    credit:new C.Credit('Imagery: Esri World Imagery Wayback, Maxar, Earthstar Geographics', true)});
+}
+var viewer = new C.Viewer('map', {baseLayer:new C.ImageryLayer(wayback(BASE_IMG)),
+  animation:false, timeline:false, baseLayerPicker:false, geocoder:false, homeButton:false, sceneModePicker:false,
+  navigationHelpButton:false, fullscreenButton:false, infoBox:false, selectionIndicator:false});
+var scene = viewer.scene;
+scene.globe.showGroundAtmosphere = false;        // haze blanked the globe on an M2 Mac (Cesium 1.135)
+scene.fog.enabled = false;
+scene.globe.baseColor = C.Color.fromCssColorString('#1a2430');
+var hand = scene.screenSpaceCameraController;
+hand.minimumZoomDistance = 300;
+hand.zoomFactor = ZOOM_FACTOR;
+hand.maximumMovementRatio = MOVE_RATIO;
+hand.zoomEventTypes = [C.CameraEventType.WHEEL, C.CameraEventType.PINCH, {eventType:C.CameraEventType.WHEEL, modifier:C.KeyboardEventModifier.CTRL}];
+hand.tiltEventTypes = [C.CameraEventType.RIGHT_DRAG].concat(hand.tiltEventTypes);
+var names = viewer.imageryLayers.addImageryProvider(new C.UrlTemplateImageryProvider({url:'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', maximumLevel:10}));
+names.alpha = 0.85;
+
+// Satellite pictures by date: each event shows the newest one published by then.
+var pics = {}, picNow = BASE_IMG, picFade = null;
+pics[BASE_IMG] = viewer.imageryLayers.get(0);
+function picFor(i){ var r = BASE_IMG; for(var k = 0; k <= i; k++){ if(events[k].img){ r = events[k].img; } } return r; }
+function showPic(rel, now){
+  if(rel === picNow){ return; }
+  if(!pics[rel]){ pics[rel] = viewer.imageryLayers.addImageryProvider(wayback(rel), 1); }
+  viewer.imageryLayers.raiseToTop(pics[rel]);
+  viewer.imageryLayers.raiseToTop(names);
+  picNow = rel;
+  if(now){ Object.keys(pics).forEach(function(k){ pics[k].alpha = k === rel ? 1 : 0; }); picFade = null; return; }
+  pics[rel].alpha = 0;
+  picFade = {t0:performance.now()};
+}
+scene.preRender.addEventListener(function(){
+  if(!picFade){ return; }
+  var f = Math.min(1, (performance.now() - picFade.t0) / (FADE_S * 1000));
+  Object.keys(pics).forEach(function(k){ if(k === picNow){ pics[k].alpha = f; } });
+  if(f >= 1){ Object.keys(pics).forEach(function(k){ if(k !== picNow){ pics[k].alpha = 0; } }); picFade = null; }
+});
+
+function at(id, h){ var p = D.places[id]; return C.Cartesian3.fromDegrees(p.lon, p.lat, h || 0); }
+function label(text, o){
+  o = o || {};
+  return {text:text, font:o.font || '600 14px sans-serif', fillColor:C.Color.fromCssColorString(o.col || '#fff'), outlineColor:C.Color.BLACK, outlineWidth:4,
+    style:C.LabelStyle.FILL_AND_OUTLINE, verticalOrigin:o.v || C.VerticalOrigin.BOTTOM, horizontalOrigin:o.h || C.HorizontalOrigin.CENTER,
+    pixelOffset:new C.Cartesian2(o.x || 0, o.y === undefined ? -10 : o.y), disableDepthTestDistance:Infinity,
+    distanceDisplayCondition:o.near, show:o.show, showBackground:!!o.plate, backgroundColor:C.Color.fromCssColorString('#0f1114').withAlpha(0.8)};
+}
+var info = {};                                    // what pointing at an entity shows in Details
+function add(o, about){ var e = viewer.entities.add(o); if(about){ info[e.id] = about; } return e; }
+function layerOn(k){ return !off[k]; }
+// Labels draw over everything, so anything on the far side of the Earth is hidden.
+var eye = null;
+scene.preRender.addEventListener(function(sc){ eye = new C.EllipsoidalOccluder(C.Ellipsoid.WGS84, sc.camera.positionWC); });
+function facing(pos){ return !eye || eye.isPointVisible(pos); }
+
+// Map symbols, drawn once on a canvas: one look per kind of place.
+//   threat ▲!   eviction ⌂ struck   relocation ★   prison ▥   court ⚖   execution ⊗   death ◆
+var ICON_PX = 64, icons = {};
+function icon(kind){
+  if(icons[kind]){ return icons[kind]; }
+  var c = document.createElement('canvas'), g = c.getContext('2d'), m = ICON_PX / 2;
+  c.width = c.height = ICON_PX;
+  g.lineJoin = 'round';
+  g.lineWidth = 5;
+  g.strokeStyle = '#111';
+  g.fillStyle = COL[kind];
+  g.beginPath();
+  if(kind === 'threat'){ g.moveTo(m, 5); g.lineTo(59, 57); g.lineTo(5, 57); g.closePath(); }
+  else if(kind === 'resettle'){ for(var k = 0; k < 10; k++){ var r = k % 2 ? 12 : 29, a = Math.PI * k / 5 - Math.PI / 2; g.lineTo(m + r * Math.cos(a), m + 2 + r * Math.sin(a)); } g.closePath(); }
+  else if(kind === 'prison' || kind === 'court'){ g.rect(6, 6, 52, 52); }
+  else if(kind === 'death'){ g.moveTo(m, 6); g.lineTo(58, m); g.lineTo(m, 58); g.lineTo(6, m); g.closePath(); }
+  else { g.arc(m, m, 27, 0, 2 * Math.PI); }
+  g.fill();
+  g.stroke();
+  g.strokeStyle = g.fillStyle = kind === 'resettle' || kind === 'court' || kind === 'death' ? '#111' : '#fff';
+  g.lineWidth = 5;
+  g.beginPath();
+  if(kind === 'threat'){ g.font = '900 32px sans-serif'; g.textAlign = 'center'; g.fillText('!', m, 52); }
+  else if(kind === 'evict'){ g.moveTo(18, 34); g.lineTo(m, 20); g.lineTo(46, 34); g.moveTo(22, 32); g.lineTo(22, 46); g.lineTo(42, 46); g.lineTo(42, 32); g.moveTo(14, 50); g.lineTo(50, 14); g.stroke(); }
+  else if(kind === 'prison'){ [20, 29, 38, 47].forEach(function(x){ g.moveTo(x - 2, 12); g.lineTo(x - 2, 52); }); g.moveTo(10, 12); g.lineTo(54, 12); g.moveTo(10, 52); g.lineTo(54, 52); g.stroke(); }
+  else if(kind === 'court'){ g.moveTo(m, 14); g.lineTo(m, 50); g.moveTo(16, 22); g.lineTo(48, 22); g.moveTo(22, 50); g.lineTo(42, 50); g.moveTo(16, 22); g.lineTo(11, 36); g.lineTo(21, 36); g.closePath(); g.moveTo(48, 22); g.lineTo(43, 36); g.lineTo(53, 36); g.closePath(); g.stroke(); }
+  else if(kind === 'exec'){ g.moveTo(19, 19); g.lineTo(45, 45); g.moveTo(45, 19); g.lineTo(19, 45); g.stroke(); }
+  icons[kind] = c.toDataURL();
+  return icons[kind];
+}
+// A symbol on the map, always on top, sized by how near the camera is.
+function sym(kind, px){ return {image:icon(kind), width:px || 26, height:px || 26, disableDepthTestDistance:Infinity, scaleByDistance:new C.NearFarScalar(2e4, 1.15, 8e6, 0.6)}; }
+
+// --- Places everyone knows, so the region makes sense ----------------
+
+var NEAR = {anchor:[150000, 3.5e7], sea:[15000, 6e6], city:[30000, 5e6]};
+Object.keys(D.places).forEach(function(id){
+  var p = D.places[id];
+  if(p.kind === 'sea'){
+    add({position:at(id), label:label(p.name, {font:'italic 600 15px Georgia,serif', col:'#9fd3ff', y:0, v:C.VerticalOrigin.CENTER, near:new C.DistanceDisplayCondition(NEAR.sea[0], NEAR.sea[1]), show:live(function(){ return layerOn('places'); })})});
+    return;
+  }
+  if(p.kind !== 'anchor' && p.kind !== 'city'){ return; }
+  var range = NEAR[p.kind];
+  add({position:at(id), point:{pixelSize:7, color:C.Color.WHITE, outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity, distanceDisplayCondition:new C.DistanceDisplayCondition(0, range[1]), show:live(function(){ return layerOn('places'); })},
+    label:label(p.name, {near:new C.DistanceDisplayCondition(range[0], range[1]), show:live(function(){ return layerOn('places'); })})}, {title:p.name, text:p.kind === 'anchor' ? 'For your bearings.' : ''});
+});
+add({position:C.Cartesian3.fromDegrees(44, 24.2), label:label('SAUDI ARABIA', {font:'700 18px sans-serif', col:'#ffe8a3', y:0, near:new C.DistanceDisplayCondition(1.2e6, 3e7), show:live(function(){ return layerOn('places'); })})});
+add({position:C.Cartesian3.fromDegrees(29.6, 26.6), label:label('EGYPT', {font:'700 18px sans-serif', col:'#ffe8a3', y:0, near:new C.DistanceDisplayCondition(1.2e6, 3e7), show:live(function(){ return layerOn('places'); })})});
+
+// --- The villages and their buildings --------------------------------
+
+// Far away each building is a dot; closer than NEAR_POLY it is its own
+// footprint, filled with its fate. One primitive holds all footprints, and
+// recoloring a footprint changes only its color attribute.
+var VILLAGES = ['khuraybah', 'sharma', 'gayal'];
+var dots = scene.primitives.add(new C.PointPrimitiveCollection());
+var DOT_PX = 6;                                  // house dot size when far out
+var NEAR_DOT = new C.NearFarScalar(30000, 1.6, 300000, 1.0);   // bigger as you come closer
+var MON = new Intl.DateTimeFormat('en-US', {timeZone:'UTC', month:'long', year:'numeric'});
+var shapes = [];
+D.buildings.forEach(function(b, i){
+  var n = b.p.length / 2, x = 0, y = 0;
+  for(var k = 0; k < b.p.length; k += 2){ x += b.p[k]; y += b.p[k + 1]; }
+  b.gt = b.gone ? day(b.gone) : Infinity;
+  b.dot = dots.add({position:C.Cartesian3.fromDegrees(x / n, y / n, 2), pixelSize:DOT_PX, scaleByDistance:NEAR_DOT, disableDepthTestDistance:Infinity, id:'b' + i});
+  b.state = null;
+  if(n < 3){ return; }
+  shapes.push(new C.GeometryInstance({id:'b' + i, geometry:new C.PolygonGeometry({polygonHierarchy:new C.PolygonHierarchy(C.Cartesian3.fromDegreesArray(b.p)), vertexFormat:C.PerInstanceColorAppearance.VERTEX_FORMAT}),
+    attributes:{color:C.ColorGeometryInstanceAttribute.fromColor(C.Color.WHITE), show:new C.ShowGeometryInstanceAttribute(true)}}));
+  b.poly = 'b' + i;
+});
+// Draped on the ground: at a fixed height they sit under the terrain.
+var polys = scene.primitives.add(new C.GroundPrimitive({geometryInstances:shapes, appearance:new C.PerInstanceColorAppearance({flat:true, translucent:false}), asynchronous:false}));
+var WHITE = C.Color.fromCssColorString(COL.stands), RED = C.Color.fromCssColorString(COL.gone), GRAY = C.Color.fromCssColorString(COL.unclear);
+function paintDots(){
+  var showing = layerOn('homes');
+  D.buildings.forEach(function(b){
+    var gone = b.k === 'erased' && now >= b.gt, state = gone ? 'gone' : b.k === 'unclear' ? 'unclear' : 'stands';
+    var shown = showing && !cats['homes:' + state];
+    var key = state + shown;
+    if(b.state === key){ return; }
+    b.state = key;
+    var col = state === 'gone' ? RED : state === 'unclear' ? GRAY : WHITE;
+    b.dot.show = shown;
+    b.dot.color = col;
+    if(!b.poly || !polys.ready){ return; }
+    var a = polys.getGeometryInstanceAttributes(b.poly);
+    a.color = C.ColorGeometryInstanceAttribute.toValue(col, a.color);
+    a.show = C.ShowGeometryInstanceAttribute.toValue(shown, a.show);
+  });
+}
+// Dots far away, footprints near: switch on camera height.
+scene.preRender.addEventListener(function(){
+  var near = viewer.camera.positionCartographic.height < NEAR_POLY;
+  polys.show = near;
+  dots.show = viewer.camera.positionCartographic.height > NEAR_DOTS_OFF;
+  // Footprint colors can be set only once the primitive has drawn once.
+  if(polys.ready && !polysPainted){
+    polysPainted = true;
+    D.buildings.forEach(function(b){ b.state = null; });
+    paintDots();
+  }
+});
+var polysPainted = false;
+// What pointing at one building says: how we know when it went.
+function aboutBuilding(i){
+  var b = D.buildings[i], v = D.places[b.v].name, made = b.src === 'osm' ? 'OpenStreetMap' : 'Microsoft (machine-drawn)';
+  if(b.k === 'unclear'){ return {title:'A building in ' + v, text:'Footprint from ' + made + ', via Overture Maps. It did not stand out clearly in the January 2020 picture, so we do not judge it.'}; }
+  if(b.k !== 'erased'){ return {title:'A building in ' + v, text:'Footprint from ' + made + ', via Overture Maps. Still visible in the latest Esri picture (November 2026).'}; }
+  return {title:'A building in ' + v + ': gone', text:'Footprint from ' + made + ', via Overture Maps, which still lists it. It stands out in the Esri picture published January 2020 and is gone, for good, from the picture published ' + MON.format(new Date(b.gt)) + '. So it came down after the last picture in our set that still shows it, and before this one was taken: pictures are taken weeks to months before Esri publishes them.'};
+}
+function goneIn(v){
+  var n = 0, all = 0;
+  D.buildings.forEach(function(b){ if(b.v === v && b.k === 'erased'){ all++; if(now >= b.gt){ n++; } } });
+  return {n:n, all:all};
+}
+VILLAGES.forEach(function(v){
+  var p = D.places[v];
+  function words(){ var g = goneIn(v); return p.name + (g.n ? '\n' + g.n + ' of ' + g.all + ' buildings gone' : ''); }
+  var top = -90;                                  // label above the village's northern edge, clear of its footprints
+  D.buildings.forEach(function(b){ if(b.v === v){ for(var k = 1; k < b.p.length; k += 2){ top = Math.max(top, b.p[k]); } } });
+  add({position:C.Cartesian3.fromDegrees(p.lon, top + 0.002, 30), label:label('', {plate:true, y:-14, near:new C.DistanceDisplayCondition(0, 140000), show:live(function(){ return layerOn('homes'); })})},
+    {title:p.name, text:function(){ var g = goneIn(v); return 'A Howeitat village. Overture Maps lists ' + g.all + ' buildings here that are gone from later satellite pictures; ' + g.n + ' gone by the date shown.' + (p.note ? ' Place ' + p.note + '.' : ''); }}).label.text = live(words);
+});
+
+// From afar the three villages share one label.
+function goneAll(){ var g = 0; D.buildings.forEach(function(b){ if(b.k === 'erased' && now >= b.gt){ g++; } }); return g; }
+add({position:C.Cartesian3.fromDegrees(35.15, 28.06, 30), label:label('', {plate:true, col:'#ffd0cc', y:12, v:C.VerticalOrigin.TOP, near:new C.DistanceDisplayCondition(140000, 6e6), show:live(function(){ return layerOn('homes'); })})},
+  {title:'The three villages', text:'al-Khuraybah, Sharma and Gayal.'}).label.text = live(function(){ var g = goneAll(); return 'Howeitat villages' + (g ? ': ' + g.toLocaleString('en-US') + ' buildings gone' : ''); });
+
+// Abdul Rahim al-Huwaiti: the mark stays once he is killed.
+var killedAt = byId('killed').t;
+add({position:C.Cartesian3.fromDegrees(D.places.khuraybah.lon - 0.006, D.places.khuraybah.lat - 0.004, 30),
+  point:{pixelSize:14, color:C.Color.fromCssColorString(COL.killed), outlineColor:C.Color.WHITE, outlineWidth:2, disableDepthTestDistance:Infinity, show:live(function(){ return now >= killedAt && layerOn('people'); })},
+  label:label('Abdul Rahim al-Huwaiti\nshot dead at home, 13 Apr 2020', {col:'#ff8a80', h:C.HorizontalOrigin.RIGHT, v:C.VerticalOrigin.TOP, x:-8, y:8, plate:true, near:new C.DistanceDisplayCondition(0, 140000), show:live(function(){ return now >= killedAt && layerOn('people'); })})},
+  {title:'Abdul Rahim al-Huwaiti', html:'<p>43, a Finance Ministry employee in al-Khuraybah. Killed by Special Forces at his home on 13 April 2020 after refusing to leave (UN letter AL SAU 11/2020). Where the house stood is not published: the mark is beside the village.</p><ul>'
+    + ['ytabuanas', 'ytgreen', 'ytbbcarabic', 'ytekhbariya', 'bbc2020', 'wsj2020', 'un2020'].map(function(k){ return '<li>' + cite(k) + '</li>'; }).join('') + '</ul>'});
+
+// --- Arrows that grow, then stay -------------------------------------
+
+function arc(a, b, rise){
+  var g = new C.EllipsoidGeodesic(C.Cartographic.fromDegrees(a[0], a[1]), C.Cartographic.fromDegrees(b[0], b[1])), pts = [];
+  for(var k = 0; k <= STEPS; k++){
+    var c = g.interpolateUsingFraction(k / STEPS);
+    pts.push(C.Cartesian3.fromRadians(c.longitude, c.latitude, g.surfaceDistance * (rise === undefined ? ARC_RISE : rise) * Math.sin(Math.PI * k / STEPS) + 500));
+  }
+  return pts;
+}
+function ll(id){ var p = D.places[id]; return [p.lon, p.lat]; }
+// An arrow along `pts`, drawn while event `e` is told and kept after it.
+// `about` is what pointing at it shows in Details.
+function arrow(e, pts, col, layer, width, about){
+  add({polyline:{width:width || 11, arcType:C.ArcType.NONE, material:new C.PolylineArrowMaterialProperty(C.Color.fromCssColorString(col)),
+    show:live(function(){ return layerOn(layer) && grown(e) > 0.04; }),
+    positions:live(function(){ return pts.slice(0, Math.max(2, Math.round(grown(e) * (pts.length - 1)) + 1)); })}}, about);
+}
+// A symbol that appears with event `e` and stays.
+function mark(e, pos, kind, name, layer, about, o){
+  o = o || {};
+  var seen = live(function(){ return layerOn(layer) && (o.from ? now >= o.from : grown(e) > 0) && facing(pos); });
+  return add({position:pos, billboard:Object.assign(sym(kind, o.px), {show:seen}),
+    label:label(name, {col:o.col || '#fff', plate:true, h:o.h || C.HorizontalOrigin.LEFT, v:C.VerticalOrigin.CENTER, x:o.x === undefined ? 18 : o.x, y:0, near:o.near || new C.DistanceDisplayCondition(0, 3e6), show:seen})}, about);
+}
+
+// --- Evictions: threats, evictions, and where people were sent -------------
+//
+//   village ▲ told to go ──▶ village ⌂ evicted ──teal arrow──▶ ★ relocation site
+//
+// Each village keeps its strongest mark: a threat turns into an eviction.
+function evictedBy(id){ return events.filter(function(e){ return (e.evictions || []).indexOf(id) >= 0; })[0]; }
+function threatOf(id){ return events.filter(function(e){ return (e.threats || []).indexOf(id) >= 0; })[0]; }
+var EVICT_OFF = {khuraybah:[0.02, -0.012], sharma:[0.022, -0.012], gayal:[-0.02, -0.006], maqna:[0, 0]};   // beside the village, not on its buildings
+Object.keys(EVICT_OFF).forEach(function(id){
+  var p = D.places[id], o = EVICT_OFF[id], pos = C.Cartesian3.fromDegrees(p.lon + o[0], p.lat + o[1], 40);
+  var th = threatOf(id), ev = evictedBy(id);
+  if(th){
+    add({position:pos, billboard:Object.assign(sym('threat', 24), {show:live(function(){ return layerOn('evict') && grown(th) > 0 && !(ev && grown(ev) > 0); })})},
+      {title:p.name + ': told to leave', text:th.shown + ': ' + th.title + '. ' + th.text});
+  }
+  if(ev){
+    add({position:pos, billboard:Object.assign(sym('evict', 28), {show:live(function(){ return layerOn('evict') && grown(ev) > 0; })})},
+      {title:p.name + ': evicted', text:function(){ return events.filter(function(e){ return (e.evictions || []).indexOf(id) >= 0 && now >= e.t; }).map(function(e){ return e.shown + ': ' + e.title + '.'; }).join(' '); }});
+  }
+});
+// Relocation waves, and the places people were moved to.
+var RESETTLE_ABOUT = {tabuk:'Most evicted Howeitat resettled between Tabuk and Duba, many in Tabuk’s poorer districts, as compensation fell short (ALQST). Maqna’s people were sent here in 2022.',
+  duba:'Most evicted Howeitat resettled between Tabuk and Duba (UN, ALQST).', muwaylih:'One of the villages where evicted families resettled, now at risk of eviction again (ALQST).',
+  shuwaq:'One of the villages where evicted families resettled (ALQST).', haql:'Maqna’s people were moved here in July 2022 (UN).'};
+var firstMove = {};
+events.forEach(function(e){
+  (e.relocate || []).forEach(function(m){
+    var from = D.places[m[0]], to = D.places[m[1]];
+    arrow(e, arc(ll(m[0]), ll(m[1]), 0.1), COL.reloc, 'evict', 7, {title:'Moved: ' + (from.kind === 'hidden' ? 'the three villages' : from.name) + ' to ' + to.name, text:e.shown + '. ' + (RESETTLE_ABOUT[m[1]] || '')});
+    firstMove[m[1]] = firstMove[m[1]] || e;
+  });
+});
+Object.keys(firstMove).forEach(function(id){
+  mark(firstMove[id], at(id, 50), 'resettle', D.places[id].name, 'evict', {title:D.places[id].name + ': relocation', text:RESETTLE_ABOUT[id]}, {px:24, col:'#ffe8a3', near:new C.DistanceDisplayCondition(0, 1.5e6)});
+});
+
+// --- People: arrests, prisons, courts, releases ---------------------------
+
+// Arrests: from home to each prison in turn.
+Object.keys(D.arrests).forEach(function(who){
+  var a = D.arrests[who], e = events.filter(function(x){ return (x.arrests || []).indexOf(who) >= 0; })[0], stops = [a.from].concat(a.path), pts = [];
+  for(var k = 1; k < stops.length; k++){ pts = pts.concat(arc(ll(stops[k - 1]), ll(stops[k]), 0.08)); }
+  arrow(e, pts, COL.arrest, 'people', 7, {title:'Arrest: ' + a.name, text:e.shown + '. ' + e.title + '. Taken to ' + a.path.map(function(x){ return D.places[x].name; }).join(', then ') + '.' + (a.note ? ' (' + a.note + '.)' : '')});
+  a.e = e;
+});
+var sentences = events.filter(function(e){ return e.sentence; });
+var releases = events.filter(function(e){ return e.released; });
+function sentenceOf(who){ var r = ''; sentences.forEach(function(e){ if(now >= e.t && e.sentence[who]){ r = e.sentence[who]; } }); return r; }
+function freed(who){ return releases.some(function(e){ return now >= e.t && e.released.indexOf(who) >= 0; }); }
+function heldAt(id){
+  var list = [];
+  Object.keys(D.arrests).forEach(function(who){
+    var a = D.arrests[who];
+    if(now >= a.e.t && !freed(who) && a.path[a.path.length - 1] === id){ var sn = sentenceOf(who); list.push(a.name.split(' ')[0] + (sn ? ' (' + sn + ')' : '')); }
+  });
+  return list;
+}
+// Prisons: a barred square that stays once anyone has been held there.
+['jeddah', 'tabukgid', 'tarfiyah'].forEach(function(id){
+  var p = D.places[id], first = Infinity;
+  Object.keys(D.arrests).forEach(function(w){ var a = D.arrests[w]; if(a.path.indexOf(id) >= 0){ first = Math.min(first, a.e.t); } });
+  var seen = live(function(){ return layerOn('people') && now >= first; });
+  add({position:at(id, 60), billboard:Object.assign(sym('prison', 30), {show:seen}),
+    label:label('', {plate:true, col:'#e8d4ff', h:C.HorizontalOrigin.LEFT, v:C.VerticalOrigin.CENTER, x:20, y:0, near:new C.DistanceDisplayCondition(0, 6e6), show:seen})},
+    {title:p.name, text:function(){ var l = heldAt(id); return 'Prison. Held here last, as the UN letter tells it: ' + (l.join(', ') || 'none now') + '.' + (p.note ? ' Place ' + p.note + '.' : ''); }})
+    .label.text = live(function(){ var l = heldAt(id); return 'PRISON: ' + p.name + (l.length ? '\n' + l.join('\n') : ''); });
+});
+// Courts: sentencing, appeal, and the Supreme Court still to rule.
+[['court', 'death', 'Sentenced Shadly, Ibrahim and Atallah to death (UN: 5 Aug 2022; ALQST: 2 Oct 2022).'],
+ ['appealcourt', 'appeal', 'Upheld the three death sentences on 23 January 2023 (UN, ALQST).'],
+ ['supreme', 'appeal', 'Has yet to rule, as far as is public. If it upholds the sentences, the men can be executed (ALQST).']].forEach(function(c, i){
+  var p = D.places[c[0]];
+  mark(byId(c[1]), at(c[0], 60), 'court', p.name, 'people', {title:p.name, text:c[2] + (p.note ? ' Place ' + p.note + '.' : '')}, {px:22, col:'#f3e9c6', h:C.HorizontalOrigin.RIGHT, x:-16, near:new C.DistanceDisplayCondition(0, 2.5e6)});
+});
+// Released: an arrow out of prison, to nowhere in particular.
+releases.forEach(function(e){
+  e.released.forEach(function(who){
+    var a = D.arrests[who], last = a.path[a.path.length - 1];
+    arrow(e, arc(ll(last), [ll(last)[0] - 0.9, ll(last)[1] + 0.5], 0.2), '#9be564', 'people', 7,
+      {title:a.name + ': released', text:e.shown + '. Released, ALQST reports. Which prison he left is not published: the arrow starts where the UN letter last places him.'});
+  });
+});
+
+// Execution sites: Saudi Arabia announces executions by region.
+var deathE = byId('death'), axeE = byId('axe');
+var EXEC_ABOUT = {deera:'Riyadh’s main square, where public beheadings took place until about 2019 (Wikipedia, citing Reuters). Executions are no longer recorded in public.',
+  xtabuk:'Executions are announced here: a man was executed in Tabuk region on 13 July 2026 (Okaz). The Howeitat men come from this region.',
+  xmecca:'Two men were executed in Mecca in October 2026 (Wikipedia, citing the BBC).', xeast:'Five men convicted of terrorism were executed in the Eastern Province in October 2026 (Khaleej Times).'};
+['deera', 'xtabuk', 'xmecca', 'xeast'].forEach(function(id){
+  var p = D.places[id];
+  mark(deathE, at(id, 60), 'exec', 'Executions: ' + p.name, 'exec', {title:'Execution site: ' + p.name, text:EXEC_ABOUT[id]}, {px:22, col:'#ffb3b8', near:new C.DistanceDisplayCondition(0, 6e6)});
+});
+// The likeliest place, if the sentences are carried out: a slow pulse.
+var likely = at(axeE.likely, 60);
+add({position:likely, ellipse:{semiMajorAxis:live(function(){ return 40000 + 25000 * Math.abs(Math.sin(performance.now() / 600)); }), semiMinorAxis:live(function(){ return 40000 + 25000 * Math.abs(Math.sin(performance.now() / 600)); }),
+  material:C.Color.fromCssColorString(COL.exec).withAlpha(0.35), outline:false, height:0, show:live(function(){ return layerOn('exec') && grown(axeE) > 0; })},
+  label:label('Likeliest place, if the sentences\nare carried out: our guess', {col:'#ffb3b8', plate:true, v:C.VerticalOrigin.TOP, y:22, near:new C.DistanceDisplayCondition(0, 6e6), show:live(function(){ return layerOn('exec') && grown(axeE) > 0; })})},
+  {title:'If the death sentences are carried out', text:axeE.text});
+
+// Deaths of people building NEOM: a gray diamond each, at an approximate place.
+D.deaths.forEach(function(x){
+  var t = day(x.date);
+  add({position:C.Cartesian3.fromDegrees(x.lon, x.lat, 50), billboard:Object.assign(sym('death', 16 + 3 * Math.min(x.n || 1, 5)), {show:live(function(){ return layerOn('deaths') && now >= t; })})},
+    {title:x.who + (x.n > 1 ? ' (' + x.n + ' dead)' : ' (died)'), html:'<p>' + esc(x.shown + '. ' + x.how) + '</p><p class="lbl">Exact place not published: shown near the kind of place it happened.</p><p>' + [].concat(x.src).map(cite).join(' · ') + '</p>'});
+});
+
+// London: where the news was heard, and where the colonel lives.
+events.filter(function(e){ return e.mark === 'london'; }).forEach(function(e, i){
+  if(i){ return; }
+  add({position:at('london'), point:{pixelSize:9, color:C.Color.fromCssColorString('#f4a261'), outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity, show:live(function(){ return layerOn('people') && grown(e) > 0 && facing(at('london')); })},
+    label:label('London', {near:new C.DistanceDisplayCondition(5e5, 2e7), show:live(function(){ return layerOn('people') && grown(e) > 0 && facing(at('london')); })})},
+    {title:'London', text:'Where Alya al-Huwaiti, who shared his videos, says she was threatened (BBC, April 2020), and where Col. Rabih Alenezi now lives in exile (BBC, May 2024).'});
+});
+arrow(byId('colonel'), arc(ll('tabuk'), ll('london'), 0.15), '#f4a261', 'people', 7, {title:'Col. Rabih Alenezi goes into exile', text:'He told the BBC he refused the order to clear al-Khuraybah, and left Saudi Arabia for Britain in 2023.'});
+
+// --- UN letters, and Saudi Arabia's reply ----------------------------------
+//
+// Every addressee is a city. A city can hold a government, firms, or both;
+// pointing at the city or at the arrow to it lists each letter with its link.
+function letterLink(g, text){ return '<a href="' + UN_PDF + g + '" target="_blank" rel="noopener">' + esc(text) + '</a>'; }
+var UN_PDF = 'https://spcommreports.ohchr.org/TMResultsBase/DownLoadPublicCommunicationFile?gId=';
+var letter2 = byId('letter2'), places2 = {};
+function cityOf(name, lon, lat){ return places2[name] = places2[name] || {name:name, lon:lon, lat:lat, state:null, firms:[]}; }
+D.states.forEach(function(st){ cityOf(st.city, st.lon, st.lat).state = st; });
+D.firms.forEach(function(f){ cityOf(f.city, f.lon, f.lat).firms.push(f); });
+function cityHtml(k){
+  return '<p>On 28 April 2023 UN experts wrote to:</p><ul>' + (k.state ? '<li>' + letterLink(k.state.g, 'the government of ' + k.state.name + ' (' + k.state.ref + ')') + '</li>' : '')
+    + k.firms.map(function(f){ return '<li>' + letterLink(f.g, f.name) + '</li>'; }).join('') + '</ul><p class="lbl">A letter asks questions; it is not a finding. Each link opens the letter, a PDF on the UN site.</p>';
+}
+Object.keys(places2).forEach(function(c){
+  var k = places2[c], where = C.Cartesian3.fromDegrees(k.lon, k.lat), about = {title:c, html:cityHtml(k)};
+  arrow(letter2, arc(ll('geneva'), [k.lon, k.lat]), COL.letter, 'letters', k.state ? 10 : 8, about);
+  var seen = live(function(){ return layerOn('letters') && grown(letter2) >= 1 && facing(where); });
+  var words = c + ': ' + [k.state ? k.state.name.replace(/^the /, '') + ' govt' : '', k.firms.length ? (k.firms.length > 1 ? k.firms.length + ' firms' : k.firms[0].name) : ''].filter(Boolean).join(' + ');
+  add({position:where, point:{pixelSize:k.state ? 11 : 8, color:C.Color.fromCssColorString(COL.letter), outlineColor:k.state ? C.Color.WHITE : C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity, show:seen},
+    label:label(words, {font:'600 12px sans-serif', col:'#cfe6ff', plate:true, near:new C.DistanceDisplayCondition(2e6, 6e7), show:seen})}, about);
+});
+var SAU_LETTERS = {sau2020:{g:25483, t:'Saudi government, AL SAU 11/2020 (10 Aug 2020)'}, sau2023:{g:27993, t:'Saudi government, UA SAU 2/2023'}, pif:{g:27998, t:'Public Investment Fund, UA OTH 27/2023'}, neomco:{g:27999, t:'NEOM’s board, UA OTH 28/2023'}};
+var LETTER_TO = {sau2020:'riyadh', sau2023:'riyadh', pif:'pif', neomco:'neomco'};
+events.forEach(function(e){
+  (e.letters || []).forEach(function(k){
+    if(!LETTER_TO[k]){ return; }
+    arrow(e, arc(ll('geneva'), ll(LETTER_TO[k])), COL.letter, 'letters', 11, {title:'UN letter to the ' + SAU_LETTERS[k].t.split(',')[0], html:'<p>' + letterLink(SAU_LETTERS[k].g, SAU_LETTERS[k].t) + '</p>'});
+  });
+  if(e.reply){ arrow(e, arc(ll('riyadh'), ll('geneva'), 0.1), COL.reply, 'letters', 9, {title:'Saudi Arabia replies', text:'27 pages rejecting the experts’ concerns (ALQST, Dezeen).'}); }
+});
+add({position:at('geneva'), point:{pixelSize:10, color:C.Color.fromCssColorString(COL.letter), outlineColor:C.Color.WHITE, outlineWidth:2, disableDepthTestDistance:Infinity, show:live(function(){ return layerOn('letters') && grown(byId('letter1')) > 0; })},
+  label:label('UN experts, Geneva', {col:'#cfe6ff', plate:true, near:new C.DistanceDisplayCondition(5e5, 6e7), show:live(function(){ return layerOn('letters') && grown(byId('letter1')) > 0; })})},
+  {title:'UN human rights experts', html:'<p>Independent experts appointed by the UN Human Rights Council. They wrote in 2020 and 2023.</p><ul>' + Object.keys(SAU_LETTERS).map(function(k){ return '<li>' + letterLink(SAU_LETTERS[k].g, SAU_LETTERS[k].t) + '</li>'; }).join('') + '</ul>'});
+
+// Rights groups' letters to NEOM's firms: gold arcs from ALQST in London.
+// A firm in London itself gets a mark, not an arc.
+var NGO_NEAR = 50000;   // metres: closer than this, no arc
+events.forEach(function(e){
+  (e.ngoletters || []).forEach(function(x){
+    var where = C.Cartesian3.fromDegrees(x.lon, x.lat), about = {title:x.to, html:'<p>' + esc(e.shown + ': ' + e.text) + '</p><p>' + [].concat(e.src).map(cite).join(' · ') + '</p>'};
+    var seen = live(function(){ return layerOn('letters') && grown(e) > 0 && facing(where); });
+    if(C.Cartesian3.distance(where, at('london')) > NGO_NEAR){ arrow(e, arc(ll('london'), [x.lon, x.lat], 0.12), COL.ngo, 'letters', 8, about); }
+    add({position:where, point:{pixelSize:8, color:C.Color.fromCssColorString(COL.ngo), outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity, show:seen},
+      label:label(x.to, {font:'600 12px sans-serif', col:'#ffe3a3', plate:true, near:new C.DistanceDisplayCondition(2e5, 6e7), show:live(function(){ return layerOn('letters') && events[eventAt(s)] === e && facing(where); })})}, about);
+  });
+});
+
+// --- Where this step happens: a pulsing red ring on each place ---------
+//
+// Readers may not know the region: each place the current step names
+// (its `focus`) pulses and carries its name.
+var PULSE_MS = 1100, PULSE_PX = [14, 30];
+function pulse(){ var f = (performance.now() % PULSE_MS) / PULSE_MS; return PULSE_PX[0] + (PULSE_PX[1] - PULSE_PX[0]) * f; }
+function fade(){ return 1 - (performance.now() % PULSE_MS) / PULSE_MS; }
+var focusIds = {};
+events.forEach(function(e){ (e.focus || []).forEach(function(id){ if(D.places[id]){ focusIds[id] = true; } }); });
+Object.keys(focusIds).forEach(function(id){
+  var where = at(id), on = live(function(){ var e = events[eventAt(s)]; return (e.focus || []).indexOf(id) >= 0 && facing(where); });
+  add({position:where,
+    point:{pixelSize:new C.CallbackProperty(pulse, false), color:C.Color.TRANSPARENT, outlineColor:new C.CallbackProperty(function(){ return C.Color.RED.withAlpha(fade()); }, false), outlineWidth:3, disableDepthTestDistance:Infinity, show:on},
+    label:label(D.places[id].name, {col:'#ffb3ad', plate:true, h:C.HorizontalOrigin.RIGHT, v:C.VerticalOrigin.CENTER, x:-20, show:on})});
+});
+
+// --- The Line ---------------------------------------------------------
+
+var planE = byId('line'), digE = byId('dig'), billE = byId('bill'), tunE = byId('tunnels');
+function flat(list, h){ return list.map(function(p){ return C.Cartesian3.fromDegrees(p[0], p[1], h || 20); }); }
+function along(f){ return [LINE_PLAN[0][0] + (LINE_PLAN[1][0] - LINE_PLAN[0][0]) * f, LINE_PLAN[0][1] + (LINE_PLAN[1][1] - LINE_PLAN[0][1]) * f]; }
+var zoneE = byId('neom');
+add({polyline:{positions:flat(ZONE.concat([ZONE[0]])), width:2, material:new C.PolylineDashMaterialProperty({color:C.Color.fromCssColorString(COL.zone), dashLength:12}), show:live(function(){ return layerOn('line') && now >= zoneE.t; })}});
+add({position:C.Cartesian3.fromDegrees(35.2, 29.42), label:label('NEOM (approximate)', {col:COL.zone, near:new C.DistanceDisplayCondition(80000, 6e6), show:live(function(){ return layerOn('line') && now >= zoneE.t; })})},
+  {title:'NEOM', text:'The region set aside for NEOM, about 26,500 km². Boundary approximate.'});
+var planPts = arc(LINE_PLAN[0], LINE_PLAN[1], 0);
+add({polyline:{positions:live(function(){ return planPts.slice(0, Math.max(2, Math.round(grown(planE) * STEPS) + 1)); }), width:3, arcType:C.ArcType.NONE,
+  material:new C.PolylineDashMaterialProperty({color:C.Color.WHITE, dashLength:18}), show:live(function(){ return layerOn('line') && grown(planE) > 0.04; })}},
+  {title:'The Line, as planned', text:'A city 170 km long and 200 m wide for 9 million people. Almost none of it was built.'});
+add({position:C.Cartesian3.fromDegrees(36.05, 28.02, 50), label:label('The Line, as planned: 170 km', {plate:true, near:new C.DistanceDisplayCondition(40000, 4e6), show:live(function(){ return layerOn('line') && grown(planE) >= 1; })})});
+// The trench: reported 120 km; drawn along the plan from the coast, as its path is not published.
+var trenchPts = arc(LINE_PLAN[0], along(TRENCH_SHARE), 0).map(function(p){ var c = C.Cartographic.fromCartesian(p); return C.Cartesian3.fromRadians(c.longitude, c.latitude, 30); });
+add({polyline:{positions:live(function(){ var f = grown(digE); return trenchPts.slice(0, Math.max(2, Math.round(f * (trenchPts.length - 1)) + 1)); }), width:6, arcType:C.ArcType.NONE,
+  material:new C.PolylineOutlineMaterialProperty({color:C.Color.fromCssColorString(COL.cut).withAlpha(0.75), outlineColor:C.Color.BLACK, outlineWidth:1}), show:live(function(){ return layerOn('line') && grown(digE) > 0.02; })}},
+  {title:'The trench', text:'Dug for The Line and the train beneath it: a gash over 60 miles long by November 2024, a 75-mile (120 km) trench by April 2026, sand now blowing into it (Wall Street Journal). Its exact path is not published, so it is drawn along the planned line from the coast.'});
+var cutPts = flat(LINE_CUT, 40);
+add({polyline:{positions:live(function(){ var f = grown(digE); return f >= 1 ? cutPts : [cutPts[0], C.Cartesian3.lerp(cutPts[0], cutPts[cutPts.length - 1], Math.max(0.02, f), new C.Cartesian3())]; }), width:10, arcType:C.ArcType.NONE,
+  material:new C.PolylineOutlineMaterialProperty({color:C.Color.fromCssColorString(COL.cut), outlineColor:C.Color.BLACK, outlineWidth:2}), show:live(function(){ return layerOn('line') && grown(digE) > 0.02; })}},
+  {title:'The deepest cut', text:'The strip dug at The Line’s western end, about 20 km long, measured by us on Esri satellite pictures. By February 2024 over 90 million cubic meters had been moved (Wikipedia). Work stopped in September 2025.'});
+add({position:C.Cartesian3.fromDegrees(34.86, 28.105, 60), label:label('The cut: about 20 km dug deep', {col:'#ffb37a', plate:true, near:new C.DistanceDisplayCondition(5000, 160000), show:live(function(){ return layerOn('line') && grown(digE) >= 1; })})});
+add({position:C.Cartesian3.fromDegrees(along(TRENCH_SHARE)[0], along(TRENCH_SHARE)[1] - 0.04, 60), label:label('Trench: about 120 km', {col:'#ffb37a', plate:true, v:C.VerticalOrigin.TOP, near:new C.DistanceDisplayCondition(40000, 2e6), show:live(function(){ return layerOn('line') && grown(digE) >= 1; })})});
+// Rail tunnels: cancelled. Drawn as a dashed stretch; where they run is not published.
+var tunPts = arc(along(TUNNEL_SPAN[0]), along(TUNNEL_SPAN[1]), 0).map(function(p){ var c = C.Cartographic.fromCartesian(p); return C.Cartesian3.fromRadians(c.longitude, c.latitude, 60); });
+add({polyline:{positions:tunPts, width:5, arcType:C.ArcType.NONE, material:new C.PolylineDashMaterialProperty({color:C.Color.fromCssColorString(COL.tunnel), gapColor:C.Color.BLACK.withAlpha(0.6), dashLength:10}),
+  show:live(function(){ return layerOn('line') && grown(tunE) > 0; })}},
+  {title:'Rail tunnels: cancelled', html:'<p>Two contracts to tunnel the train under The Line were cancelled: a 12.5 km tunnel by Hyundai E&amp;C, Samsung C&amp;T and Archirodon, ended 29 Dec 2025, and a second by FCC, China State Construction and Shibh Al-Jazira. Where they run is not published: the dashes are a placeholder.</p><ul><li>' + cite('zawya2026') + '</li><li>' + cite('meed2026') + '</li><li>' + cite('railpro2026') + '</li></ul>'});
+add({position:C.Cartesian3.fromDegrees(along(0.49)[0], along(0.49)[1] + 0.03, 60), label:label('Rail tunnels: cancelled', {col:COL.tunnel, plate:true, near:new C.DistanceDisplayCondition(20000, 1.2e6), show:live(function(){ return layerOn('line') && grown(tunE) > 0; })})});
+add({position:C.Cartesian3.fromDegrees(35.75, 28.62, 80), label:label('$50–64 billion spent.\nHalted.', {font:'700 22px Georgia,serif', col:COL.money, plate:true, near:new C.DistanceDisplayCondition(30000, 8e6), show:live(function(){ return layerOn('line') && grown(billE) > 0.2; })})});
+// --- The count, top left ----------------------------------------------
+
+function tally(){
+  var g = 0, all = 0;
+  D.buildings.forEach(function(b){ if(b.k === 'erased'){ all++; if(now >= b.gt){ g++; } } });
+  var held = Object.keys(D.arrests).filter(function(w){ return now >= D.arrests[w].e.t; }).length;
+  var deaths = Object.keys(D.arrests).filter(function(w){ return sentenceOf(w) === 'death'; }).length;
+  events.forEach(function(e){ if(e.deaths && now >= e.t){ deaths += e.deaths; } });
+  var out = Object.keys(D.arrests).filter(freed).length;
+  var builders = 0;
+  D.deaths.forEach(function(x){ if(now >= day(x.date)){ builders += x.n || 1; } });
+  var emptied = ['khuraybah', 'sharma', 'gayal', 'maqna'].filter(function(id){ var e = evictedBy(id); return e && now >= e.t; }).length;
+  var letters = (now >= byId('letter1').t ? 1 : 0) + (now >= letter2.t ? 29 : 0);
+  var rows = [['Buildings gone', g ? g.toLocaleString('en-US') : '0', 'red'], ['Villages evicted', String(emptied), 'gold'], ['Killed resisting', now >= killedAt ? '1' : '0', 'red'],
+    ['Arrested (named by UN)', String(held), 'gold'], ['Sentenced to death', String(deaths), 'red'], ['Released', String(out), 'green'], ['Died building NEOM (reported)', String(builders), 'gray'], ['UN letters sent', String(letters), 'blue']];
+  if(now >= billE.t){ rows.push(['Spent on NEOM', '$50–64 bn', 'gold']); }
+  $('tally').innerHTML = rows.map(function(r){ return '<div><span>' + r[0] + '</span><b class="' + r[2] + '">' + r[1] + '</b></div>'; }).join('');
+}
+
+// --- Layer list --------------------------------------------------------
+
+var LAYERS = [
+  ['homes', 'Buildings in the three villages', [['gone', 'Gone from satellite pictures', COL.gone, 'dot'], ['stands', 'Still standing', COL.stands, 'dot'], ['unclear', 'Unclear in 2020', COL.unclear, 'dot']]],
+  ['evict', 'Evictions', [[null, 'Told to leave', 'threat', 'img'], [null, 'Evicted', 'evict', 'img'], [null, 'Moved to', COL.reloc, 'sw'], [null, 'Relocation site', 'resettle', 'img']]],
+  ['people', 'People', [[null, 'Killed', COL.killed, 'dot'], [null, 'Taken to prison', COL.arrest, 'sw'], [null, 'Prison', 'prison', 'img'], [null, 'Court', 'court', 'img'], [null, 'Released', '#9be564', 'sw']]],
+  ['exec', 'Executions', [[null, 'Where executions are announced', 'exec', 'img'], [null, 'Likeliest place, if carried out', COL.exec, 'dot']]],
+  ['deaths', 'Died building NEOM', [[null, 'Worker or staff death, place approximate', 'death', 'img']]],
+  ['letters', 'Letters', [[null, 'Letter from UN experts', COL.letter, 'sw'], [null, 'Saudi reply', COL.reply, 'sw'], [null, 'Letter from rights groups', COL.ngo, 'sw']]],
+  ['line', 'NEOM and The Line', [[null, 'Trench, reported 120 km', COL.cut, 'sw'], [null, 'Rail tunnels, cancelled', COL.tunnel, 'sw'], [null, 'The Line, planned', COL.plan, 'sw'], [null, 'NEOM, approximate', COL.zone, 'sw']]],
+  ['places', 'Place names', []]];
+$('key').innerHTML = LAYERS.map(function(l){
+  return '<label><input type="checkbox" data-layer="' + l[0] + '" checked> ' + l[1] + '</label><div class="cats">' + l[2].map(function(c){
+    var sw = c[3] === 'img' ? '<img src="' + icon(c[2]) + '" width="16" height="16" alt="" style="flex:none;margin:0 2px 0 3px">' : '<span class="' + c[3] + '" style="background:' + c[2] + '"></span>';
+    return c[0] ? '<button type="button" data-cat="' + l[0] + ':' + c[0] + '" aria-pressed="true">' + sw + esc(c[1]) + '</button>' : '<div class="lbl" style="display:flex;gap:8px;align-items:center;font-size:12px">' + sw + esc(c[1]) + '</div>';
+  }).join('') + '</div>';
+}).join('');
+$('key').addEventListener('change', function(ev){ var k = ev.target.dataset.layer; if(k){ off[k] = !ev.target.checked; paintDots(); } });
+$('key').addEventListener('click', function(ev){
+  var b = ev.target.closest('[data-cat]');
+  if(!b){ return; }
+  var on = b.getAttribute('aria-pressed') !== 'true';
+  b.setAttribute('aria-pressed', on);
+  cats[b.dataset.cat] = !on;
+  paintDots();
+});
+
+// --- Camera -------------------------------------------------------------
+
+var follow = true, viewNow = null;
+function fly(name, secs){
+  var v = D.views[name];
+  viewNow = name;
+  var box = $('map'), tall = box.clientHeight > box.clientWidth ? box.clientHeight / box.clientWidth : 1;
+  var range = v.km * 1000 * (phone() ? 1.35 : 1) * tall;
+  var target = new C.BoundingSphere(C.Cartesian3.fromDegrees(v.lon, v.lat), 0);
+  var hpr = new C.HeadingPitchRange(0, C.Math.toRadians(v.pitch), range);
+  if(!secs){ viewer.camera.viewBoundingSphere(target, hpr); viewer.camera.lookAtTransform(C.Matrix4.IDENTITY); return; }
+  viewer.camera.flyToBoundingSphere(target, {offset:hpr, duration:secs});
+}
+function setFollow(on){
+  follow = on;
+  $('follow').setAttribute('aria-pressed', on);
+  if(on && told >= 0){ fly(events[told].view, FLY_S); }
+}
+$('follow').onclick = function(){ setFollow(!follow); };
+// A hand on the map frees the camera.
+['pointerdown', 'wheel'].forEach(function(t){ $('map').addEventListener(t, function(ev){ if(ev.target.tagName === 'CANVAS' && follow){ setFollow(false); } }, {passive:true}); });
+
+// --- Playback -------------------------------------------------------------
+
+var s = 0, told = -1, now = events[0].t, playing = false, speed = function(){ return 1; }, lastTick = 0;
+var MONTH = new Intl.DateTimeFormat('en-US', {timeZone:'UTC', month:'long', year:'numeric'});
+function cite(id){ var x = D.sources[id]; return x.url ? '<a href="' + x.url + '" target="_blank" rel="noopener">' + esc(x.name) + '</a>' : esc(x.name); }
+// The card: what happened, the video of it if there is one, and sources.
+var YT_EMBED = 'https://www.youtube-nocookie.com/embed/';
+function card(e){
+  var v = e.video ? '<div class="vid"><iframe src="' + YT_EMBED + e.video.yt + '?autoplay=1&rel=0" title="' + esc(e.video.label) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><div class="vlab">' + esc(e.video.label) + '</div>' : '';
+  var go = e.link ? '<a class="go" href="' + e.link.url + '" target="_blank" rel="noopener">&#9654; ' + esc(e.link.label) + '</a>' : '';
+  $('card').innerHTML = '<div class="l">' + esc(e.chapter) + (e.kind ? ' <b class="tag ' + e.kind + '">' + TAG[e.kind] + '</b>' : '') + '</div><div class="when">' + esc(e.shown) + '</div><h2>' + esc(e.title) + '</h2><p>' + esc(e.text) + '</p>' + v + go + '<div class="src lbl">' + e.src.map(cite).join(' · ') + '</div>';
+}
+var chapterNames = [];
+events.forEach(function(e){ if(chapterNames.indexOf(e.chapter) < 0){ chapterNames.push(e.chapter); } });
+$('chapters').innerHTML = chapterNames.map(function(c){ return '<button type="button" data-ch="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
+$('chapters').onclick = function(ev){ var b = ev.target.closest('button'); if(b){ var e = events.filter(function(x){ return x.chapter === b.dataset.ch; })[0]; seek(e.s); } };
+
+function tell(i, instant){
+  told = i;
+  var e = events[i];
+  card(e);
+  Array.from($('chapters').children).forEach(function(b){ b.setAttribute('aria-current', b.dataset.ch === e.chapter); });
+  showPic(picFor(i), instant);
+  if(follow){ fly(e.view, instant ? 0 : FLY_S); }
+  // A video plays where it happened: the story waits for it.
+  if(e.video && playing){ setPlaying(false); say('Paused for the video. Press Play to go on.'); }
+}
+var lastPaint = -1;
+function draw(instant){
+  var i = eventAt(s);
+  now = document.body.classList.contains('reading') ? events[i].t + 1 : timeAt(s);   // reading: the paragraph's own date
+  if(i !== told){ tell(i, instant); }
+  $('clock').textContent = events[i].id === 'end' ? 'December 2026' : MONTH.format(new Date(now));
+  $('slider').value = Math.round(s / total * 1000);
+  var bucket = Math.floor(now / 864e5);
+  if(bucket !== lastPaint){ lastPaint = bucket; paintDots(); tally(); }
+}
+function seek(to, instant){ s = Math.max(0, Math.min(total, to)); draw(instant); }
+function setPlaying(on){
+  playing = on;
+  $('play').innerHTML = on ? '&#10074;&#10074; Pause' : '&#9654; Play';
+  lastTick = performance.now();
+  if(on && s >= total){ seek(0); }
+  if(on && !follow){ setFollow(true); }
+}
+scene.preUpdate.addEventListener(function(){
+  var t = performance.now(), dt = (t - lastTick) / 1000;
+  lastTick = t;
+  if(!playing){ return; }
+  s += dt * speed();
+  if(s >= total){ s = total; setPlaying(false); }
+  draw();
+});
+speed = dock.speed($('play'));
+$('play').onclick = function(){ setPlaying(!playing); };
+$('restart').onclick = function(){ seek(0); setPlaying(true); };
+$('prev').onclick = function(){ var i = eventAt(s); seek(s - events[i].s > 1.5 || !i ? events[i].s : events[i - 1].s); };
+$('next').onclick = function(){ var i = eventAt(s); if(i + 1 < events.length){ seek(events[i + 1].s); } };
+$('slider').oninput = function(){ seek(this.value / 1000 * total); };
+document.addEventListener('keydown', function(ev){
+  if(ev.target.tagName === 'INPUT' || document.body.classList.contains('reading')){ return; }
+  if(ev.key === ' '){ ev.preventDefault(); setPlaying(!playing); }
+  if(ev.key === 'ArrowRight'){ $('next').click(); }
+  if(ev.key === 'ArrowLeft'){ $('prev').click(); }
+});
+
+// --- Reading the UN letters -----------------------------------------------
+//
+//   scroll --> paragraph at the reading line --> its event --> the map as
+//   it stood at the end of that event
+var READ_LINE = 0.32, reader = $('reader'), ps = [], cue = -1;
+var after = events.slice(events.indexOf(byId('reply')));
+reader.innerHTML = '<p class="intro">Two letters from UN human rights experts to the Saudi government: their account of the facts, word for word. Scroll; the map follows the paragraph at the gold mark. After the letters, what happened next.</p>'
+  + D.letters.map(function(l, li){
+    var cueNext = null;
+    var parts = l.parts.slice().reverse().map(function(p){ if(p.cue){ cueNext = p.cue; } return Object.assign({}, p, {c:p.cue || cueNext}); }).reverse();
+    return '<h2>UN letter ' + esc(l.ref) + '</h2><div class="meta">' + esc(l.date) + ' · to the Government of Saudi Arabia · <a href="' + D.sources[li ? 'un2023' : 'un2020'].url + '" target="_blank" rel="noopener">PDF</a></div>'
+      + parts.map(function(p){ return p.h ? '<h3>' + esc(p.h) + '</h3>' : '<p data-ev="' + esc(p.c) + '">' + esc(p.p) + '</p>'; }).join('');
+  }).join('')
+  + '<h2>What happened next</h2><div class="meta">Our summary, from the sources on each card.</div>'
+  + after.map(function(e){ return '<h3>' + esc(e.shown) + ': ' + esc(e.title) + '</h3><p data-ev="' + e.id + '">' + esc(e.text) + '</p>'; }).join('')
+  + '<div class="end"></div>';
+ps = Array.from(reader.querySelectorAll('p[data-ev]'));
+function read(){
+  var r = reader.getBoundingClientRect(), y = r.top + r.height * READ_LINE, k = 0;
+  ps.forEach(function(p, i){ if(p.getBoundingClientRect().top <= y){ k = i; } });
+  if(k === cue){ return; }
+  if(cue >= 0){ ps[cue].classList.remove('on'); }
+  cue = k;
+  ps[k].classList.add('on');
+  var e = byId(ps[k].dataset.ev);
+  if(e){ setFollow(true); seek(e.s + e.d * GROW_SHARE); }
+}
+var readT = 0;
+reader.addEventListener('scroll', function(){ cancelAnimationFrame(readT); readT = requestAnimationFrame(read); }, {passive:true});
+function setMode(m){
+  Array.from($('modes').children).forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.mode === m); });
+  document.body.classList.toggle('reading', m === 'letters');
+  setPlaying(false);
+  if(m === 'letters'){ cue = -1; read(); reader.focus({preventScroll:true}); }
+  window.dispatchEvent(new Event('resize'));
+}
+$('modes').onclick = function(ev){ var b = ev.target.closest('button'); if(b){ setMode(b.dataset.mode); } };
+
+// --- Details: point at the map ---------------------------------------------
+
+var detailsOn = true, lastPick = null;
+function showInfo(ent){
+  var key = ent && (typeof ent === 'string' ? ent : ent.id);
+  if(!key || key === lastPick){ return; }
+  var a = /^b\d+$/.test(key) ? aboutBuilding(+key.slice(1)) : info[key];
+  if(!a){ return; }
+  lastPick = key;
+  $('detIn').innerHTML = '<h3>' + esc(a.title) + '</h3>' + (a.html || '<p>' + esc(typeof a.text === 'function' ? a.text() : a.text) + '</p>');
+}
+var picker = new C.ScreenSpaceEventHandler(scene.canvas);
+function onPoint(ev){
+  if(!detailsOn){ return; }
+  var p = scene.pick(ev.endPosition || ev.position);
+  showInfo(p && p.id);
+}
+picker.setInputAction(onPoint, C.ScreenSpaceEventType.MOUSE_MOVE);
+picker.setInputAction(onPoint, C.ScreenSpaceEventType.LEFT_CLICK);
+$('detMin').onclick = function(){
+  detailsOn = !detailsOn;
+  $('details').classList.toggle('min', !detailsOn);
+  this.textContent = detailsOn ? 'Hide' : 'Show';
+  this.setAttribute('aria-expanded', detailsOn);
+};
+
+// --- Zoom, pan and turn buttons -------------------------------------------
+//
+// Each press moves the camera about the point at the middle of the screen:
+// keep its heading/pitch/range, change one of them, look again.
+var NAV_TURN = C.Math.toRadians(20), NAV_TILT = C.Math.toRadians(10), NAV_ZOOM = 0.6, NAV_PAN = 0.25, NAV_S = 0.35;
+function middle(){
+  var c = scene.canvas, ray = viewer.camera.getPickRay(new C.Cartesian2(c.clientWidth / 2, c.clientHeight / 2));
+  return scene.globe.pick(ray, scene) || C.Ellipsoid.WGS84.cartesianToCartographic(viewer.camera.positionWC) && C.Cartesian3.fromRadians(viewer.camera.positionCartographic.longitude, viewer.camera.positionCartographic.latitude);
+}
+function nudge(what){
+  var cam = viewer.camera, mid = middle(), range = C.Cartesian3.distance(cam.positionWC, mid);
+  var h = cam.heading, pitch = cam.pitch;
+  if(what === 'in'){ range *= NAV_ZOOM; }
+  if(what === 'out'){ range /= NAV_ZOOM; }
+  if(what === 'left'){ h -= NAV_TURN; }
+  if(what === 'right'){ h += NAV_TURN; }
+  if(what === 'tiltup'){ pitch = Math.min(C.Math.toRadians(-10), pitch + NAV_TILT); }
+  if(what === 'tiltdown'){ pitch = Math.max(C.Math.toRadians(-90), pitch - NAV_TILT); }
+  if(what === 'north'){ h = 0; pitch = C.Math.toRadians(-90); }
+  var dir = {up:0, east:90, down:180, west:270}[what];
+  if(dir !== undefined){
+    // Pan along the ground, a quarter of the view per press, in screen directions.
+    var cg = C.Cartographic.fromCartesian(mid), step = range * NAV_PAN / 6371000, a = h + C.Math.toRadians(dir);
+    mid = C.Cartesian3.fromRadians(cg.longitude + step * Math.sin(a) / Math.cos(cg.latitude), cg.latitude + step * Math.cos(a));
+  }
+  setFollow(false);
+  cam.flyToBoundingSphere(new C.BoundingSphere(mid, 0), {offset:new C.HeadingPitchRange(h, pitch, range), duration:NAV_S});
+}
+$('nav').addEventListener('click', function(ev){ var b = ev.target.closest('[data-nav]'); if(b){ nudge(b.dataset.nav); } });
+
+// --- My location ------------------------------------------------------------
+
+var meEnt = null;
+function say(t){ $('note').textContent = t; $('note').hidden = false; setTimeout(function(){ $('note').hidden = true; }, 4000); }
+$('me').onclick = function(){
+  if(!navigator.geolocation){ say('Could not get your location.'); return; }
+  navigator.geolocation.getCurrentPosition(function(p){
+    var pos = C.Cartesian3.fromDegrees(p.coords.longitude, p.coords.latitude);
+    if(meEnt){ viewer.entities.remove(meEnt); }
+    meEnt = viewer.entities.add({position:pos, point:{pixelSize:12, color:C.Color.fromCssColorString('#2f80ed'), outlineColor:C.Color.WHITE, outlineWidth:3, disableDepthTestDistance:Infinity}, label:label('You are here', {})});
+    setPlaying(false);
+    setFollow(false);
+    viewer.camera.flyToBoundingSphere(new C.BoundingSphere(pos, 0), {offset:new C.HeadingPitchRange(0, C.Math.toRadians(-90), 4e6), duration:FLY_S});
+    say('That is you. Press Follow story to go back.');
+  }, function(){ say('Could not get your location.'); });
+};
+
+// --- About --------------------------------------------------------------
+
+$('srcList').innerHTML = Object.keys(D.sources).filter(function(k){ return D.sources[k].url; }).map(function(k){ return '<li>' + cite(k) + '</li>'; }).join('');
+$('aboutBtn').onclick = function(){ $('about').style.display = 'flex'; $('closeAbout').focus(); };
+$('closeAbout').onclick = function(){ $('about').style.display = 'none'; };
+$('about').onclick = function(ev){ if(ev.target === this){ this.style.display = 'none'; } };
+
+// --- Layout -----------------------------------------------------------------
+
+dock.panel({id:'side', side:'left', width:260, bottom:'var(--panelH)'});
+dock.panel({id:'right', side:'right', width:350, bottom:'var(--panelH)'});
+// Phone: the bar between map and sheet drags, or taps through set sizes.
+(function(){
+  var g = $('grab'), from = null, moved = false;
+  function set(f){ document.documentElement.style.setProperty('--mapH', Math.round(Math.max(MAP_MIN, Math.min(MAP_MAX, f)) * window.innerHeight) + 'px'); window.dispatchEvent(new Event('resize')); }
+  g.addEventListener('pointerdown', function(ev){ g.setPointerCapture(ev.pointerId); from = {y:ev.clientY, h:$('map').offsetHeight}; moved = false; });
+  g.addEventListener('pointermove', function(ev){ if(!from){ return; } if(Math.abs(ev.clientY - from.y) > TAP_PX){ moved = true; } if(moved){ set((from.h + ev.clientY - from.y) / window.innerHeight); } });
+  g.addEventListener('pointerup', function(){
+    if(from && !moved){ var f = $('map').offsetHeight / window.innerHeight, n = SNAPS.filter(function(x){ return x > f + 0.02; })[0]; set(n === undefined ? SNAPS[0] : n); }
+    from = null;
+  });
+})();
+window.addEventListener('resize', function(){ viewer.resize(); });
+
+// --- Start: the whole story, then fly in ------------------------------------
+// index.html#7 opens at the 8th event; #letters opens the UN letters.
+
+viewer.resize();
+var hash = location.hash.slice(1);
+now = events[events.length - 1].t;
+fly('region', 0);
+showPic(picFor(events.length - 1), true);
+paintDots(); tally();
+$('clock').textContent = 'December 2026';
+setTimeout(function(){
+  $('intro').hidden = true;
+  if(hash === 'letters'){ setMode('letters'); return; }
+  var n = parseFloat(hash);
+  if(!isNaN(n)){ var e = events[Math.floor(n)]; seek(e.s + e.d * (n % 1), true); return; }
+  lastPaint = -1;
+  seek(0);
+  setPlaying(true);
+}, 1500);
+window.APP = {seek:function(x){ seek(x); }, events:events, total:total, viewer:viewer};
+})();
+</script>
+</body>
+</html>

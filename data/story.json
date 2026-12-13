@@ -1,0 +1,1888 @@
+{
+ "views": {
+  "world": {
+   "lat": 33,
+   "lon": 25,
+   "km": 9000,
+   "pitch": -90
+  },
+  "country": {
+   "lat": 25.0,
+   "lon": 38.5,
+   "km": 2900,
+   "pitch": -80
+  },
+  "region": {
+   "lat": 27.95,
+   "lon": 35.85,
+   "km": 280,
+   "pitch": -62
+  },
+  "villages": {
+   "lat": 28.085,
+   "lon": 35.15,
+   "km": 48,
+   "pitch": -55
+  },
+  "kingdom": {
+   "lat": 25.0,
+   "lon": 40.5,
+   "km": 2100,
+   "pitch": -82
+  },
+  "geneva": {
+   "lat": 36,
+   "lon": 26,
+   "km": 6500,
+   "pitch": -88
+  },
+  "globe": {
+   "lat": 32,
+   "lon": 22,
+   "km": 15000,
+   "pitch": -90
+  },
+  "line": {
+   "lat": 27.85,
+   "lon": 35.55,
+   "km": 230,
+   "pitch": -58
+  },
+  "trench": {
+   "lat": 28.02,
+   "lon": 34.93,
+   "km": 55,
+   "pitch": -48
+  },
+  "khuraybah": {
+   "lat": 28.0671,
+   "lon": 35.1806,
+   "km": 3,
+   "pitch": -62
+  },
+  "sharma": {
+   "lat": 28.0315,
+   "lon": 35.2456,
+   "km": 3,
+   "pitch": -62
+  },
+  "gayal": {
+   "lat": 28.1586,
+   "lon": 35.0362,
+   "km": 3,
+   "pitch": -62
+  },
+  "europe": {
+   "lat": 38,
+   "lon": 22,
+   "km": 5200,
+   "pitch": -85
+  },
+  "resettle": {
+   "lat": 27.85,
+   "lon": 35.9,
+   "km": 330,
+   "pitch": -65
+  }
+ },
+ "places": {
+  "khuraybah": {
+   "name": "al-Khuraybah",
+   "lat": 28.07,
+   "lon": 35.178,
+   "kind": "village"
+  },
+  "sharma": {
+   "name": "Sharma",
+   "lat": 28.034,
+   "lon": 35.25,
+   "kind": "village"
+  },
+  "gayal": {
+   "name": "Gayal",
+   "lat": 28.158,
+   "lon": 35.04,
+   "kind": "village",
+   "note": "placed by us: a village by a salt lake, on the line of The Line, that is gone from later pictures"
+  },
+  "maqna": {
+   "name": "Maqna",
+   "lat": 28.4024,
+   "lon": 34.7447,
+   "kind": "village"
+  },
+  "tabuk": {
+   "name": "Tabuk",
+   "lat": 28.3998,
+   "lon": 36.57,
+   "kind": "city"
+  },
+  "duba": {
+   "name": "Duba",
+   "lat": 27.3513,
+   "lon": 35.6962,
+   "kind": "city"
+  },
+  "haql": {
+   "name": "Haql",
+   "lat": 29.2896,
+   "lon": 34.9378,
+   "kind": "city"
+  },
+  "riyadh": {
+   "name": "Riyadh, the capital",
+   "lat": 24.7136,
+   "lon": 46.6753,
+   "kind": "city"
+  },
+  "court": {
+   "name": "Specialized Criminal Court, Riyadh",
+   "lat": 24.7,
+   "lon": 46.7,
+   "kind": "court",
+   "note": "shown at Riyadh; exact building not used"
+  },
+  "pif": {
+   "name": "Public Investment Fund, Riyadh",
+   "lat": 24.763,
+   "lon": 46.64,
+   "kind": "fund"
+  },
+  "neomco": {
+   "name": "NEOM company",
+   "lat": 28.1094,
+   "lon": 35.1159,
+   "kind": "fund",
+   "note": "shown at NEOM Community 1"
+  },
+  "jeddah": {
+   "name": "Dhahban prison, near Jeddah",
+   "lat": 21.8525,
+   "lon": 39.1325,
+   "kind": "prison",
+   "note": "from Wikipedia"
+  },
+  "tabukgid": {
+   "name": "Intelligence prison, Tabuk",
+   "lat": 28.36,
+   "lon": 36.53,
+   "kind": "prison",
+   "note": "approximate: placed in the city"
+  },
+  "tarfiyah": {
+   "name": "al-Tarfiyah prison, al-Qassim",
+   "lat": 26.44,
+   "lon": 43.72,
+   "kind": "prison",
+   "note": "approximate"
+  },
+  "geneva": {
+   "name": "UN human rights experts, Geneva",
+   "lat": 46.2265,
+   "lon": 6.1406,
+   "kind": "un"
+  },
+  "mecca": {
+   "name": "Mecca",
+   "lat": 21.4225,
+   "lon": 39.8262,
+   "kind": "anchor"
+  },
+  "cairo": {
+   "name": "Cairo",
+   "lat": 30.0444,
+   "lon": 31.2357,
+   "kind": "anchor"
+  },
+  "dubai": {
+   "name": "Dubai",
+   "lat": 25.2048,
+   "lon": 55.2708,
+   "kind": "anchor"
+  },
+  "sinai": {
+   "name": "Sinai (Egypt)",
+   "lat": 28.75,
+   "lon": 33.95,
+   "kind": "sea"
+  },
+  "aqaba": {
+   "name": "Gulf of Aqaba",
+   "lat": 28.55,
+   "lon": 34.72,
+   "kind": "sea"
+  },
+  "redsea": {
+   "name": "Red Sea",
+   "lat": 27.25,
+   "lon": 35.0,
+   "kind": "sea"
+  },
+  "redsea2": {
+   "name": "Red Sea",
+   "lat": 21.5,
+   "lon": 38.2,
+   "kind": "sea"
+  },
+  "three": {
+   "name": "The three villages",
+   "lat": 28.085,
+   "lon": 35.15,
+   "kind": "hidden"
+  },
+  "muwaylih": {
+   "name": "al-Muwaylih",
+   "lat": 27.6931,
+   "lon": 35.4835,
+   "kind": "resettle"
+  },
+  "shuwaq": {
+   "name": "Shuwaq",
+   "lat": 27.4014,
+   "lon": 36.4904,
+   "kind": "resettle"
+  },
+  "london": {
+   "name": "London",
+   "lat": 51.5072,
+   "lon": -0.1276,
+   "kind": "hidden"
+  },
+  "appealcourt": {
+   "name": "Specialized Criminal Court of Appeal, Riyadh",
+   "lat": 24.69,
+   "lon": 46.72,
+   "kind": "court",
+   "note": "shown in Riyadh; exact building not used"
+  },
+  "supreme": {
+   "name": "Supreme Court, Riyadh",
+   "lat": 24.72,
+   "lon": 46.64,
+   "kind": "court",
+   "note": "shown in Riyadh; exact building not used"
+  },
+  "deera": {
+   "name": "Deera Square, Riyadh",
+   "lat": 24.6309,
+   "lon": 46.7118,
+   "kind": "exec"
+  },
+  "xtabuk": {
+   "name": "Tabuk",
+   "lat": 28.385,
+   "lon": 36.555,
+   "kind": "exec"
+  },
+  "xmecca": {
+   "name": "Mecca",
+   "lat": 21.4,
+   "lon": 39.85,
+   "kind": "exec"
+  },
+  "xeast": {
+   "name": "Eastern Province",
+   "lat": 26.43,
+   "lon": 50.1,
+   "kind": "exec"
+  }
+ },
+ "firms": [
+  {
+   "id": "aecom",
+   "name": "AECOM",
+   "city": "Dallas",
+   "lat": 32.7767,
+   "lon": -96.797,
+   "g": 28030
+  },
+  {
+   "id": "aedas",
+   "name": "Aedas",
+   "city": "Hong Kong",
+   "lat": 22.2793,
+   "lon": 114.1628,
+   "g": 28031
+  },
+  {
+   "id": "airproducts",
+   "name": "Air Products",
+   "city": "Allentown",
+   "lat": 40.6023,
+   "lon": -75.4714,
+   "g": 28032
+  },
+  {
+   "id": "bechtel",
+   "name": "Bechtel",
+   "city": "Reston",
+   "lat": 38.9586,
+   "lon": -77.357,
+   "g": 28033
+  },
+  {
+   "id": "bcg",
+   "name": "Boston Consulting Group",
+   "city": "Boston",
+   "lat": 42.3601,
+   "lon": -71.0589,
+   "g": 28034
+  },
+  {
+   "id": "proberts",
+   "name": "Bureau Proberts",
+   "city": "Brisbane",
+   "lat": -27.4698,
+   "lon": 153.0251,
+   "g": 28035
+  },
+  {
+   "id": "cscec",
+   "name": "China State Construction",
+   "city": "Beijing",
+   "lat": 39.9042,
+   "lon": 116.4074,
+   "g": 28042
+  },
+  {
+   "id": "fcc",
+   "name": "FCC Construcción",
+   "city": "Madrid",
+   "lat": 40.4168,
+   "lon": -3.7038,
+   "g": 28024
+  },
+  {
+   "id": "hyundai",
+   "name": "Hyundai E&C",
+   "city": "Seoul",
+   "lat": 37.5665,
+   "lon": 126.978,
+   "g": 28043
+  },
+  {
+   "id": "keller",
+   "name": "Keller",
+   "city": "London",
+   "lat": 51.5072,
+   "lon": -0.1276,
+   "g": 28044
+  },
+  {
+   "id": "lava",
+   "name": "LAVA",
+   "city": "Berlin",
+   "lat": 52.52,
+   "lon": 13.405,
+   "g": 28022
+  },
+  {
+   "id": "mckinsey",
+   "name": "McKinsey",
+   "city": "New York",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "g": 28045
+  },
+  {
+   "id": "morphosis",
+   "name": "Morphosis",
+   "city": "Los Angeles",
+   "lat": 34.0522,
+   "lon": -118.2437,
+   "g": 28046
+  },
+  {
+   "id": "oliverwyman",
+   "name": "Oliver Wyman",
+   "city": "New York",
+   "lat": 40.758,
+   "lon": -73.9855,
+   "g": 28047
+  },
+  {
+   "id": "samsung",
+   "name": "Samsung C&T",
+   "city": "Seoul",
+   "lat": 37.5172,
+   "lon": 127.0473,
+   "g": 28048
+  },
+  {
+   "id": "solarwater",
+   "name": "Solar Water",
+   "city": "London",
+   "lat": 51.515,
+   "lon": -0.09,
+   "g": 28049
+  },
+  {
+   "id": "unstudio",
+   "name": "UNStudio",
+   "city": "Amsterdam",
+   "lat": 52.3676,
+   "lon": 4.9041,
+   "g": 28050
+  },
+  {
+   "id": "zaha",
+   "name": "Zaha Hadid Architects",
+   "city": "London",
+   "lat": 51.5246,
+   "lon": -0.0786,
+   "g": 28051
+  }
+ ],
+ "sources": {
+  "un2020": {
+   "name": "UN letter AL SAU 11/2020 (10 Aug 2020)",
+   "url": "https://spcommreports.ohchr.org/TMResultsBase/DownLoadPublicCommunicationFile?gId=25483"
+  },
+  "un2023": {
+   "name": "UN letter UA SAU 2/2023 (28 Apr 2023)",
+   "url": "https://spcommreports.ohchr.org/TMResultsBase/DownLoadPublicCommunicationFile?gId=27993"
+  },
+  "un2023pif": {
+   "name": "UN letter to the Public Investment Fund, UA OTH 27/2023",
+   "url": "https://spcommreports.ohchr.org/TMResultsBase/DownLoadPublicCommunicationFile?gId=27998"
+  },
+  "un2023neom": {
+   "name": "UN letter to NEOM's board, UA OTH 28/2023",
+   "url": "https://spcommreports.ohchr.org/TMResultsBase/DownLoadPublicCommunicationFile?gId=27999"
+  },
+  "unpr2023": {
+   "name": "OHCHR press release, 3 May 2023",
+   "url": "https://www.ohchr.org/en/press-releases/2023/05/saudi-arabia-un-experts-alarmed-imminent-executions-linked-neom-project"
+  },
+  "bbc2024": {
+   "name": "BBC Verify, Merlyn Thomas and Lara El Gibaly, 9 May 2024",
+   "url": "https://www.bbc.com/news/world-middle-east-68945445"
+  },
+  "alqst2025": {
+   "name": "ALQST: last inhabitants of al-Khuraiba evicted",
+   "url": "https://alqst.org/en/post/last-inhabitants-of-al-khuraiba-village-evicted-to-make-way-for-neom"
+  },
+  "alqstreply": {
+   "name": "ALQST on Saudi Arabia's reply to the UN",
+   "url": "https://www.alqst.org/posts/875"
+  },
+  "dezeen2023": {
+   "name": "Dezeen: Saudi Arabia denies NEOM abuses in reply to UN",
+   "url": "https://www.dezeen.com/?p=1954455"
+  },
+  "neomwiki": {
+   "name": "Wikipedia: NEOM",
+   "url": "https://en.wikipedia.org/wiki/Neom"
+  },
+  "linewiki": {
+   "name": "Wikipedia: The Line",
+   "url": "https://en.wikipedia.org/wiki/The_Line,_Saudi_Arabia"
+  },
+  "archinect2026": {
+   "name": "Archinect, reporting Semafor, May 2026",
+   "url": "https://archinect.com/news/article/150546973/neom-halts-construction-of-the-line-until-after-2030"
+  },
+  "semafor2026": {
+   "name": "Semafor, 7 Jun 2026",
+   "url": "https://www.semafor.com/article/06/07/2026/saudis-neom-faces-16-billion-bill-to-cancel-neom-contracts"
+  },
+  "overture": {
+   "name": "Overture Maps buildings, release 2026-11-18.0",
+   "url": "https://docs.overturemaps.org/"
+  },
+  "overtureissue": {
+   "name": "Overture Maps issue 265, Jan 2025",
+   "url": "https://github.com/OvertureMaps/data/issues/265"
+  },
+  "wayback": {
+   "name": "Esri World Imagery Wayback",
+   "url": "https://livingatlas.arcgis.com/wayback/"
+  },
+  "measured": {
+   "name": "measured by us on Esri imagery",
+   "url": ""
+  },
+  "bbc2020": {
+   "name": "BBC, Frank Gardner, 23 Apr 2020",
+   "url": "https://www.bbc.com/news/world-middle-east-52375343"
+  },
+  "wsj2019": {
+   "name": "WSJ, 25 Jul 2019: A prince’s $500 billion desert dream",
+   "url": "https://www.wsj.com/articles/a-princes-500-billion-desert-dream-flying-cars-robot-dinosaurs-and-a-giant-artificial-moon-11564097568?st=7ciyEM&reflink=desktopwebshare_permalink"
+  },
+  "wsj2020": {
+   "name": "WSJ, 20 Apr 2020: Saudi residents push back",
+   "url": "https://www.wsj.com/articles/saudi-residents-push-back-against-crown-princes-megacity-plan-11587404664?st=dwUVJm&reflink=desktopwebshare_permalink"
+  },
+  "wsj2021": {
+   "name": "WSJ, 1 May 2021: Neom tests his builders",
+   "url": "https://www.wsj.com/world/middle-east/saudi-crown-princes-vision-for-neom-a-desert-city-state-tests-his-builders-11619870401?st=6VPnRu&reflink=desktopwebshare_permalink"
+  },
+  "wsj2022exec": {
+   "name": "WSJ, 31 May 2022: Expatriate executives flee",
+   "url": "https://www.wsj.com/world/middle-east/expatriate-executives-flee-saudi-arabias-bad-bosses-crown-prince-mohammed-mbs-neom-nasr-11654008823?st=FQYAJ4&reflink=desktopwebshare_permalink"
+  },
+  "wsj2022line": {
+   "name": "WSJ, 23 Jul 2022: A skyscraper that stretches for 75 miles",
+   "url": "https://www.wsj.com/world/middle-east/inside-saudi-arabias-plan-to-build-a-skyscraper-that-stretches-for-75-miles-11658581201?st=m2xJQa&reflink=desktopwebshare_permalink"
+  },
+  "wsj2022bars": {
+   "name": "WSJ, 17 Sep 2022: Wine bars at Neom",
+   "url": "https://www.wsj.com/articles/alcohol-free-saudi-arabia-plans-champagne-and-wine-bars-at-neom-11663421529?st=3yNbH8&reflink=desktopwebshare_permalink"
+  },
+  "wsj2022bond": {
+   "name": "WSJ, 6 Oct 2022: Wealth fund joins 100-year bond club",
+   "url": "https://www.wsj.com/articles/saudi-sovereign-wealth-fund-joins-100-year-bond-club-11665033810?st=2m9T9a&reflink=desktopwebshare_permalink"
+  },
+  "wsj2022pay": {
+   "name": "WSJ, 11 Oct 2022: Million-dollar salaries",
+   "url": "https://www.wsj.com/articles/saudi-arabia-lures-executives-to-neom-with-million-dollar-salaries-zero-taxes-11665475886?st=5Q88Ke&reflink=desktopwebshare_permalink"
+  },
+  "wsj2024cash": {
+   "name": "WSJ, 20 Feb 2024: Megaprojects sap Saudi cash",
+   "url": "https://www.wsj.com/world/middle-east/megaprojects-in-the-desert-sap-saudi-arabias-cash-45478ce5?st=2S4FRJ&reflink=desktopwebshare_permalink"
+  },
+  "wsj2024check": {
+   "name": "WSJ, 7 May 2024: Neom gets a reality check",
+   "url": "https://www.wsj.com/world/middle-east/saudi-arabia-neom-line-construction-99b3f54f?st=zyDkdG&reflink=desktopwebshare_permalink"
+  },
+  "wsj2024bosses": {
+   "name": "WSJ, 11 Sep 2024: Executives behaving badly",
+   "url": "https://www.wsj.com/business/the-worlds-biggest-construction-project-is-a-magnet-for-executives-behaving-badly-9accd37b?st=NNaarp&reflink=desktopwebshare_permalink"
+  },
+  "wsj2024ceo": {
+   "name": "WSJ, 12 Nov 2024: Neom’s CEO leaves",
+   "url": "https://www.wsj.com/world/middle-east/ceo-of-saudi-arabias-futuristic-city-project-leaves-abruptly-43489eb4?st=2dUe24&reflink=desktopwebshare_permalink"
+  },
+  "wsj2024money": {
+   "name": "WSJ, 14 Nov 2024: Not enough money",
+   "url": "https://www.wsj.com/world/middle-east/the-big-problem-for-saudi-arabias-futuristic-city-the-country-doesnt-have-enough-money-9b825a67?st=q3SBc8&reflink=desktopwebshare_permalink"
+  },
+  "wsj2024hazard": {
+   "name": "WSJ, 28 Dec 2024: A hazard for workers",
+   "url": "https://www.wsj.com/world/middle-east/saudi-arabia-construction-site-neom-8c1dd4bf?st=PvdGbp&reflink=desktopwebshare_permalink"
+  },
+  "wsj2025wrong": {
+   "name": "WSJ, 9 Mar 2025: What went wrong at Neom",
+   "url": "https://www.wsj.com/finance/saudi-arabia-neom-sindalah-15b9f25a?st=nfMErf&reflink=desktopwebshare_permalink"
+  },
+  "wsj2026ski": {
+   "name": "WSJ, 26 Mar 2026: Skiing plan halted",
+   "url": "https://www.wsj.com/world/middle-east/saudi-arabia-halts-yearslong-effort-to-bring-skiing-to-the-desert-0d011b8f?st=QKhFne&reflink=desktopwebshare_permalink"
+  },
+  "wsj2026vision": {
+   "name": "WSJ, 5 Apr 2026: Grand vision slams into reality",
+   "url": "https://www.wsj.com/world/middle-east/saudi-arabia-futuristic-vision-reality-3245a8b5?st=S6v2pm&reflink=desktopwebshare_permalink"
+  },
+  "alqstletter2020": {
+   "name": "ALQST open letter to BCG, McKinsey, Oliver Wyman, 2 Jun 2020",
+   "url": "https://www.alqst.org/en/post/open-letter-NEOM-project"
+  },
+  "alqst2022": {
+   "name": "ALQST, 10 Oct 2022: Death sentences",
+   "url": "https://www.alqst.org/en/post/death-sentences-for-men-who-refused-to-make-way-for-neom"
+  },
+  "alqst2023upheld": {
+   "name": "ALQST, 24 Jan 2023: Death sentences upheld",
+   "url": "https://www.alqst.org/en/post/death-sentences-upheld-for-three-men-who-resisted-neom-project"
+  },
+  "alqst2023report": {
+   "name": "ALQST report, The Dark Side of Neom, Feb 2023",
+   "url": "https://www.alqst.org/uploads/the-dark-side-of-neom-expropriation-expulsion-and-prosecution-en.pdf"
+  },
+  "alqst2024": {
+   "name": "ALQST, 19 Nov 2024: Neom, the disturbing facts",
+   "url": "https://www.alqst.org/en/post/neom-the-disturbing-facts-exposed"
+  },
+  "itv2024": {
+   "name": "ITV, Kingdom Uncovered: Inside Saudi Arabia, Oct 2024 (UK only)",
+   "url": "https://www.itv.com/watch/kingdom-uncovered-inside-saudi-arabia/10a5475a0001B/10a5475a0001"
+  },
+  "meed2026": {
+   "name": "MEED: Neom cancels The Line tunnels contracts",
+   "url": "https://www.meed.com/neom-officially-cancels-the-line-tunnels-contracts"
+  },
+  "zawya2026": {
+   "name": "Zawya: Hyundai E&C says Neom tunnel contract ended",
+   "url": "https://www.zawya.com/en/projects/construction/hyundai-ec-says-neom-tunnel-work-contract-terminated-sf9j9i1z"
+  },
+  "railpro2026": {
+   "name": "Railway Pro: Neom cancels Webuild high-speed line",
+   "url": "https://www.railwaypro.com/wp/neom-cancels-high-speed-railway-built-by-webuild/"
+  },
+  "okaz2026": {
+   "name": "Okaz: execution in Tabuk region, 13 Jul 2026 (Arabic)",
+   "url": "https://www.okaz.com.sa/local/na/2256788"
+  },
+  "khaleej2026": {
+   "name": "Khaleej Times: five executed for terrorism, Eastern Province, Oct 2026",
+   "url": "https://www.khaleejtimes.com/gulf/saudi-arabia-executes-convicted-terrorism-eastern-province"
+  },
+  "deerawiki": {
+   "name": "Wikipedia: Deera Square",
+   "url": "https://en.wikipedia.org/wiki/Deera_Square"
+  },
+  "cpwiki": {
+   "name": "Wikipedia: Capital punishment in Saudi Arabia",
+   "url": "https://en.wikipedia.org/wiki/Capital_punishment_in_Saudi_Arabia"
+  },
+  "ytabuanas": {
+   "name": "YouTube: Abu Anas al-Huwaiti, “The Howeitat against displacement in NEOM”, 2020",
+   "url": "https://www.youtube.com/watch?v=0kt4fyZxsWc"
+  },
+  "ytgreen": {
+   "name": "YouTube: “The murder of Abdul Rahim al-Hwaiti”, 2020 (the video the BBC embedded)",
+   "url": "https://www.youtube.com/watch?v=f8Mp_CKbjdE"
+  },
+  "ytbbcarabic": {
+   "name": "YouTube: BBC News Arabic, “Victim or wanted?”, 2020",
+   "url": "https://www.youtube.com/watch?v=DS1zLBEYZuU"
+  },
+  "ytekhbariya": {
+   "name": "YouTube: Al Ekhbariya (Saudi state TV), State Security statement, 2020",
+   "url": "https://www.youtube.com/watch?v=vqJ_gVUJ3zM"
+  },
+  "ytfamily": {
+   "name": "YouTube: Yaqza Plus, “The Huwaiti family: a detainee’s tale”, Dec 2026",
+   "url": "https://www.youtube.com/watch?v=FiYjBey14Sc"
+  },
+  "mee2024khan": {
+   "name": "Middle East Eye, Nov 2024: Pakistani worker died while working on Neom",
+   "url": "https://www.middleeasteye.net/news/pakistani-worker-died-working-neom-saudi-arabia-megacity"
+  },
+  "bhrrc2024khan": {
+   "name": "Business & Human Rights Resource Centre: China Comservice did not respond",
+   "url": "https://www.business-humanrights.org/en/latest-news/china-comservice-non-response-to-death-of-migrant-worker-at-neom-saudi-arabia/"
+  },
+  "fairsq2025": {
+   "name": "FairSquare, May 2025: Underlying Causes (PDF)",
+   "url": "https://fairsq.org/wp-content/uploads/2025/05/Fairsquare_Underlying-Issues-Report-May-2025.pdf"
+  },
+  "nce2025": {
+   "name": "New Civil Engineer, 2 Oct 2025: Neom firms accused of dehumanisation",
+   "url": "https://www.newcivilengineer.com/latest/neom-and-civils-firms-accused-of-alarming-dehumanisation-of-workers-in-saudi-arabia-02-10-2025/"
+  },
+  "hrw2024": {
+   "name": "Human Rights Watch, 4 Dec 2024: Die First, and I’ll Pay You Later",
+   "url": "https://www.hrw.org/report/2024/12/04/die-first-and-ill-pay-you-later/saudi-arabias-giga-projects-built-widespread"
+  }
+ },
+ "events": [
+  {
+   "id": "where",
+   "date": "2017-01-01",
+   "shown": "Before 2017",
+   "chapter": "The land",
+   "view": "country",
+   "focus": [
+    "khuraybah",
+    "mecca",
+    "cairo"
+   ],
+   "title": "Where this is",
+   "text": "Saudi Arabia's far northwest corner, on the Red Sea. Egypt is across the water. Mecca is 1,000 km to the south. The Howeitat tribe has lived here for centuries.",
+   "src": [
+    "un2023"
+   ]
+  },
+  {
+   "id": "homes",
+   "date": "2017-03-01",
+   "shown": "Before 2017",
+   "chapter": "The land",
+   "view": "villages",
+   "focus": [
+    "khuraybah",
+    "sharma",
+    "gayal"
+   ],
+   "img": "21485",
+   "title": "Three villages",
+   "text": "al-Khuraybah, Sharma and Gayal: about 20,000 people, the UN was told. Each white dot is a building, from the open map Overture Maps.",
+   "src": [
+    "un2023",
+    "overture"
+   ],
+   "ref": "UA SAU 2/2023"
+  },
+  {
+   "id": "land",
+   "date": "2017-04-15",
+   "shown": "April 2017",
+   "chapter": "The land",
+   "view": "villages",
+   "focus": [
+    "khuraybah"
+   ],
+   "title": "The fund takes the land",
+   "text": "Saudi Arabia's state wealth fund, the Public Investment Fund, takes legal title to land by the Red Sea. It includes al-Khuraybah.",
+   "src": [
+    "un2020"
+   ]
+  },
+  {
+   "id": "neom",
+   "date": "2017-10-24",
+   "shown": "24 October 2017",
+   "chapter": "The land",
+   "view": "country",
+   "focus": [
+    "riyadh",
+    "khuraybah"
+   ],
+   "zone": true,
+   "title": "A $500 billion dream",
+   "text": "In Riyadh, Crown Prince Mohammed bin Salman announces NEOM: a new region of futuristic cities, about the size of Belgium. The Howeitat villages are inside it.",
+   "src": [
+    "neomwiki"
+   ]
+  },
+  {
+   "id": "plan",
+   "date": "2019-07-25",
+   "shown": "July 2019",
+   "chapter": "The land",
+   "view": "region",
+   "kind": "press",
+   "title": "The plan: move them out",
+   "threats": [
+    "khuraybah",
+    "sharma",
+    "gayal"
+   ],
+   "text": "Planning documents by U.S. consultants, seen by the Wall Street Journal, say the government will forcibly relocate more than 20,000 people. One Boston Consulting Group plan gives until 2025.",
+   "src": [
+    "wsj2019"
+   ],
+   "focus": [
+    "khuraybah",
+    "sharma",
+    "gayal"
+   ]
+  },
+  {
+   "id": "told",
+   "date": "2020-01-01",
+   "shown": "1 January 2020",
+   "chapter": "Eviction",
+   "view": "villages",
+   "focus": [
+    "khuraybah",
+    "sharma",
+    "gayal"
+   ],
+   "title": "Told to leave",
+   "text": "The province tells the people of al-Khuraybah, Sharma and Gayal they will be evicted for NEOM. At a public meeting on 7 January they say no. Within two weeks committees put up signs: register your land, and give it up.",
+   "src": [
+    "un2020",
+    "un2023",
+    "alqst2023report"
+   ],
+   "threats": [
+    "khuraybah",
+    "sharma",
+    "gayal"
+   ]
+  },
+  {
+   "id": "raids",
+   "date": "2020-03-15",
+   "shown": "March 2020",
+   "chapter": "Eviction",
+   "view": "villages",
+   "focus": [
+    "khuraybah",
+    "sharma",
+    "gayal",
+    "tabuk",
+    "duba",
+    "muwaylih",
+    "shuwaq"
+   ],
+   "title": "Raids",
+   "text": "Special Forces raid the homes of people who refuse, sometimes more than 40 armored vehicles at a time. At least 20 are arrested. Families start to leave. Asking to rebuild nearby is refused; most end up between Tabuk and Duba, many in Tabuk’s poorer districts.",
+   "src": [
+    "un2020",
+    "alqst2023report",
+    "itv2024"
+   ],
+   "evictions": [
+    "khuraybah",
+    "sharma",
+    "gayal"
+   ],
+   "relocate": [
+    [
+     "three",
+     "tabuk"
+    ],
+    [
+     "three",
+     "duba"
+    ],
+    [
+     "three",
+     "muwaylih"
+    ],
+    [
+     "three",
+     "shuwaq"
+    ]
+   ],
+   "link": {
+    "url": "https://www.itv.com/watch/kingdom-uncovered-inside-saudi-arabia/10a5475a0001B/10a5475a0001",
+    "label": "ITV documentary (UK only)"
+   }
+  },
+  {
+   "id": "refuse",
+   "date": "2020-04-12",
+   "shown": "12 April 2020",
+   "chapter": "Eviction",
+   "view": "villages",
+   "focus": [
+    "khuraybah"
+   ],
+   "title": "One man says no",
+   "text": "Abdul Rahim al-Huwaiti, 43, a government employee, won’t let the land registry value his home. He films and posts online: “This is my home and I will protect it.” They will kill me, he says, and plant weapons.",
+   "src": [
+    "un2020",
+    "ytabuanas",
+    "wsj2020"
+   ],
+   "video": {
+    "yt": "0kt4fyZxsWc",
+    "label": "His own video, posted April 2020 (Arabic)"
+   }
+  },
+  {
+   "id": "killed",
+   "date": "2020-04-13",
+   "shown": "13 April 2020",
+   "chapter": "Eviction",
+   "view": "villages",
+   "focus": [
+    "khuraybah"
+   ],
+   "mark": "killed",
+   "title": "Shot dead at home",
+   "text": "At about 5:40 a.m. dozens of Special Forces with armored trucks surround his house and open fire. He is killed in his home. It is the day after he refused the land registry.",
+   "src": [
+    "un2020",
+    "bbc2020",
+    "ytgreen",
+    "ytbbcarabic"
+   ],
+   "video": {
+    "yt": "f8Mp_CKbjdE",
+    "label": "His last videos, as the BBC showed them"
+   }
+  },
+  {
+   "id": "official",
+   "date": "2020-04-16",
+   "shown": "16 April 2020",
+   "chapter": "Eviction",
+   "view": "villages",
+   "focus": [
+    "khuraybah"
+   ],
+   "title": "The official story",
+   "text": "State Security says he barricaded himself in, shot first, and kept weapons. No inquiry is known. His body is held for a week. Tribe members are offered 100,000 riyals each to disown him in public, ALQST reports.",
+   "src": [
+    "un2020",
+    "ytekhbariya",
+    "alqst2022"
+   ],
+   "video": {
+    "yt": "vqJ_gVUJ3zM",
+    "label": "Saudi state TV reads the official statement"
+   }
+  },
+  {
+   "id": "lethal",
+   "date": "2020-04-20",
+   "shown": "April 2020, told in 2024",
+   "chapter": "Eviction",
+   "view": "villages",
+   "focus": [
+    "khuraybah"
+   ],
+   "kind": "press",
+   "title": "“Lethal force”",
+   "text": "The order to clear al-Khuraybah allowed lethal force: “whoever continues to resist should be killed”, a former intelligence colonel, Rabih Alenezi, later told the BBC. He says he faked illness to avoid it. The BBC could not verify this.",
+   "src": [
+    "bbc2024"
+   ]
+  },
+  {
+   "id": "heard",
+   "date": "2020-04-23",
+   "shown": "April 2020",
+   "chapter": "Eviction",
+   "view": "europe",
+   "kind": "press",
+   "title": "The world hears",
+   "text": "The Wall Street Journal and the BBC report the killing. In London, Alya al-Huwaiti, who shared his videos, says she was threatened with Khashoggi’s fate. Eight of his cousins have been arrested, she says.",
+   "src": [
+    "wsj2020",
+    "bbc2020"
+   ],
+   "mark": "london",
+   "focus": [
+    "london"
+   ]
+  },
+  {
+   "id": "firms2020",
+   "date": "2020-06-02",
+   "shown": "June 2020",
+   "chapter": "Eviction",
+   "view": "globe",
+   "kind": "ngo",
+   "title": "Consultants asked to speak",
+   "text": "Rights groups led by ALQST write to Boston Consulting Group, McKinsey and Oliver Wyman, NEOM’s consultants: condemn the abuses, or step back. None is known to have done so.",
+   "src": [
+    "alqstletter2020"
+   ],
+   "ngoletters": [
+    {
+     "to": "Boston Consulting Group",
+     "city": "Boston",
+     "lat": 42.3519,
+     "lon": -71.0417
+    },
+    {
+     "to": "McKinsey and Oliver Wyman",
+     "city": "London",
+     "lat": 51.5177,
+     "lon": -0.1411
+    }
+   ],
+   "focus": [
+    "london"
+   ]
+  },
+  {
+   "id": "letter1",
+   "date": "2020-08-10",
+   "shown": "10 August 2020",
+   "chapter": "Eviction",
+   "view": "geneva",
+   "focus": [
+    "geneva",
+    "riyadh"
+   ],
+   "letters": [
+    "sau2020"
+   ],
+   "kind": "un",
+   "title": "The UN writes",
+   "text": "Three UN human rights experts write from Geneva to the Saudi government. Was the killing investigated? Were the villagers asked? Was the land taken legally?",
+   "src": [
+    "un2020"
+   ],
+   "ref": "AL SAU 11/2020"
+  },
+  {
+   "id": "abdelnasser",
+   "date": "2020-10-18",
+   "shown": "18 October 2020",
+   "chapter": "Arrests",
+   "view": "kingdom",
+   "focus": [
+    "tabukgid",
+    "jeddah"
+   ],
+   "arrests": [
+    "abdelnasser"
+   ],
+   "title": "Taken on the way to hospital",
+   "text": "Abdelnasser al-Huwaiti is arrested on his way to the hospital in Duba. A month in Tabuk, then Dhahban prison near Jeddah. Four months alone in a cell.",
+   "src": [
+    "un2023"
+   ]
+  },
+  {
+   "id": "farm",
+   "date": "2020-11-24",
+   "shown": "November 2020",
+   "chapter": "Arrests",
+   "view": "kingdom",
+   "focus": [
+    "tabukgid",
+    "jeddah",
+    "tarfiyah"
+   ],
+   "arrests": [
+    "ibrahim",
+    "shadly",
+    "mahmoud",
+    "abdullah"
+   ],
+   "title": "Arrested on the family farm",
+   "text": "Ibrahim al-Huwaiti is arrested in early November. On 24 November Shadly, Mahmoud and Abdullah are taken from their farm near al-Khuraybah. Mahmoud is Abdul Rahim's brother. Shadly says he was beaten and given electric shocks.",
+   "src": [
+    "un2023"
+   ]
+  },
+  {
+   "id": "atallah",
+   "date": "2021-01-04",
+   "shown": "4 January 2021",
+   "chapter": "Arrests",
+   "view": "kingdom",
+   "focus": [
+    "jeddah",
+    "tarfiyah"
+   ],
+   "arrests": [
+    "atallah"
+   ],
+   "title": "He turned himself in",
+   "text": "Hearing that protesters had been named terrorists, Atallah al-Huwaiti goes to the police in Jeddah himself. He is held alone, in Tabuk and then al-Qassim.",
+   "src": [
+    "un2023"
+   ]
+  },
+  {
+   "id": "line",
+   "date": "2021-01-10",
+   "shown": "10 January 2021",
+   "chapter": "The Line",
+   "view": "line",
+   "focus": [
+    "khuraybah",
+    "tabuk"
+   ],
+   "plan": true,
+   "title": "The Line",
+   "text": "The Crown Prince unveils NEOM's centerpiece: a city in a straight line, 170 km long and 200 m wide, for 9 million people, with no cars. It runs right past the villages.",
+   "src": [
+    "linewiki"
+   ]
+  },
+  {
+   "id": "dig",
+   "date": "2021-10-15",
+   "shown": "October 2021",
+   "chapter": "The Line",
+   "view": "trench",
+   "focus": [
+    "gayal"
+   ],
+   "trench": true,
+   "title": "Digging starts",
+   "text": "Earthworks begin. A trench is cut along the line, eventually about 120 km long, the Wall Street Journal reports. The deepest cut, at the western end by the Gulf of Aqaba, is about 20 km.",
+   "src": [
+    "linewiki",
+    "wsj2026vision",
+    "measured"
+   ]
+  },
+  {
+   "id": "fifty",
+   "date": "2022-01-31",
+   "shown": "31 January 2022",
+   "chapter": "Sentences",
+   "view": "kingdom",
+   "focus": [
+    "court"
+   ],
+   "sentence": {
+    "abdullah": "50 years"
+   },
+   "title": "50 years",
+   "text": "Abdullah al-Huwaiti, once a clerk in al-Khuraybah, gets 16 years for, among other charges, following and informing activists online. On appeal in September it becomes 50.",
+   "src": [
+    "un2023"
+   ]
+  },
+  {
+   "id": "gone1",
+   "date": "2022-02-02",
+   "shown": "Early 2022",
+   "chapter": "Sentences",
+   "view": "gayal",
+   "focus": [
+    "khuraybah",
+    "sharma",
+    "gayal"
+   ],
+   "img": "26083",
+   "title": "Homes disappear",
+   "text": "Satellite pictures show empty plots where houses stood. Red shapes are buildings gone from the pictures. More than half of Gayal is gone.",
+   "src": [
+    "wayback",
+    "overture"
+   ]
+  },
+  {
+   "id": "maqna",
+   "date": "2022-07-15",
+   "shown": "July 2022",
+   "chapter": "Sentences",
+   "view": "region",
+   "focus": [
+    "maqna",
+    "haql",
+    "tabuk",
+    "duba"
+   ],
+   "title": "Maqna emptied",
+   "text": "People of the coastal village of Maqna are moved out to the towns of Haql and Tabuk. Most people pushed out by NEOM now live between Tabuk and Duba, the UN was told.",
+   "src": [
+    "un2023",
+    "alqst2023report"
+   ],
+   "evictions": [
+    "maqna"
+   ],
+   "relocate": [
+    [
+     "maqna",
+     "haql"
+    ],
+    [
+     "maqna",
+     "tabuk"
+    ]
+   ]
+  },
+  {
+   "id": "death",
+   "date": "2022-08-05",
+   "shown": "5 August 2022",
+   "chapter": "Sentences",
+   "view": "kingdom",
+   "focus": [
+    "court"
+   ],
+   "sentence": {
+    "shadly": "death",
+    "ibrahim": "death",
+    "atallah": "death",
+    "abdelnasser": "27 years",
+    "mahmoud": "35 years"
+   },
+   "title": "Sentenced to death",
+   "text": "The terrorism court in Riyadh sentences Shadly, Ibrahim and Atallah al-Huwaiti to death; ALQST dates it 2 October. Abdelnasser gets 27 years, Mahmoud 35. Their crime, the UN was told: speaking out against the evictions.",
+   "src": [
+    "un2023",
+    "alqst2022"
+   ]
+  },
+  {
+   "id": "gone2",
+   "date": "2022-10-12",
+   "shown": "Late 2022",
+   "chapter": "Sentences",
+   "view": "sharma",
+   "focus": [
+    "khuraybah",
+    "sharma"
+   ],
+   "img": "44988",
+   "title": "Sharma goes",
+   "text": "The next pictures show most of Sharma's houses gone.",
+   "src": [
+    "wayback",
+    "overture"
+   ]
+  },
+  {
+   "id": "appeal",
+   "date": "2023-01-23",
+   "shown": "23 January 2023",
+   "chapter": "Sentences",
+   "view": "kingdom",
+   "focus": [
+    "appealcourt"
+   ],
+   "title": "Appeal rejected",
+   "text": "The Specialized Criminal Court of Appeal in Riyadh upholds the three death sentences. One court is left: the Supreme Court. If it agrees, they can be executed at any time.",
+   "src": [
+    "un2023",
+    "alqst2023upheld"
+   ],
+   "court": "appealcourt"
+  },
+  {
+   "id": "two",
+   "date": "2023-02-16",
+   "shown": "February 2023",
+   "chapter": "Sentences",
+   "view": "kingdom",
+   "kind": "ngo",
+   "title": "Two more death sentences",
+   "text": "Suleiman and Eid al-Huwaiti have also been sentenced to death, by a military court, after disappearing in custody, ALQST reports. Five Howeitat men now face execution.",
+   "src": [
+    "alqst2023report"
+   ],
+   "deaths": 2,
+   "focus": [
+    "court"
+   ]
+  },
+  {
+   "id": "letter2",
+   "date": "2023-04-28",
+   "shown": "28 April 2023",
+   "chapter": "The UN warns the world",
+   "view": "globe",
+   "focus": [
+    "geneva",
+    "riyadh",
+    "pif"
+   ],
+   "letters": [
+    "sau2023",
+    "pif",
+    "neomco",
+    "firms"
+   ],
+   "kind": "un",
+   "title": "The UN writes to the world",
+   "text": "Seven UN experts send an urgent appeal: to the Saudi government, the fund, NEOM's board, 18 Western and Asian firms working on NEOM, and the 8 countries where those firms are based.",
+   "src": [
+    "un2023",
+    "un2023pif",
+    "un2023neom"
+   ],
+   "ref": "UA SAU 2/2023"
+  },
+  {
+   "id": "public",
+   "date": "2023-05-03",
+   "shown": "3 May 2023",
+   "chapter": "The UN warns the world",
+   "view": "globe",
+   "focus": [
+    "geneva"
+   ],
+   "kind": "un",
+   "title": "In public",
+   "text": "The experts go public: they are alarmed that the executions may be close, and say the men were charged with terrorism for resisting eviction.",
+   "src": [
+    "unpr2023"
+   ]
+  },
+  {
+   "id": "reply",
+   "date": "2023-08-15",
+   "shown": "August 2023",
+   "chapter": "The UN warns the world",
+   "view": "geneva",
+   "focus": [
+    "riyadh",
+    "geneva"
+   ],
+   "reply": true,
+   "title": "“Terrorists”",
+   "text": "Saudi Arabia answers in 27 pages. It rejects the experts' concerns and says the men were convicted of terrorism.",
+   "src": [
+    "alqstreply",
+    "dezeen2023"
+   ]
+  },
+  {
+   "id": "last",
+   "date": "2023-12-15",
+   "shown": "December 2023",
+   "chapter": "The UN warns the world",
+   "view": "khuraybah",
+   "focus": [
+    "khuraybah"
+   ],
+   "img": "12457",
+   "kind": "press",
+   "title": "The last houses",
+   "text": "The last 15 or so houses of al-Khuraybah are torn down. One family stays: Abdul Rahim al-Huwaiti’s mother and sister, while his brothers are in prison.",
+   "src": [
+    "alqst2025"
+   ],
+   "evictions": [
+    "khuraybah"
+   ]
+  },
+  {
+   "id": "reality",
+   "date": "2024-05-07",
+   "shown": "May 2024",
+   "chapter": "For nothing",
+   "view": "line",
+   "kind": "press",
+   "title": "A reality check",
+   "text": "Only 2.4 km of the 170 km city is now expected by 2030, with fewer than 200,000 residents at first. The first 1.5 miles alone is estimated at over $100 billion.",
+   "src": [
+    "wsj2024check",
+    "bbc2024"
+   ],
+   "focus": [
+    "khuraybah"
+   ]
+  },
+  {
+   "id": "colonel",
+   "date": "2024-05-09",
+   "shown": "May 2024",
+   "chapter": "For nothing",
+   "view": "europe",
+   "kind": "press",
+   "title": "The colonel who said no",
+   "text": "Col. Rabih Alenezi, now in exile in Britain, tells the BBC he was ordered to clear al-Khuraybah with lethal force and refused. ALQST counts 47 villagers detained; 40 still held, 5 on death row.",
+   "src": [
+    "bbc2024"
+   ],
+   "mark": "london",
+   "focus": [
+    "tabuk",
+    "london"
+   ]
+  },
+  {
+   "id": "gone3",
+   "date": "2024-10-10",
+   "shown": "2024",
+   "chapter": "The UN warns the world",
+   "view": "villages",
+   "focus": [
+    "khuraybah",
+    "sharma",
+    "gayal"
+   ],
+   "img": "56450",
+   "title": "Almost nothing left",
+   "text": "By 2024 the pictures show the three villages nearly cleared.",
+   "src": [
+    "wayback"
+   ]
+  },
+  {
+   "id": "ceo",
+   "date": "2024-11-12",
+   "shown": "November 2024",
+   "chapter": "For nothing",
+   "view": "line",
+   "kind": "press",
+   "title": "The boss leaves",
+   "text": "NEOM’s chief executive leaves abruptly. 100,000 workers live in camps; the dig for The Line and its train is a gash over 60 miles long.",
+   "src": [
+    "wsj2024ceo"
+   ],
+   "focus": [
+    "neomco"
+   ]
+  },
+  {
+   "id": "workers",
+   "date": "2024-12-28",
+   "shown": "December 2024",
+   "chapter": "For nothing",
+   "view": "line",
+   "kind": "press",
+   "title": "Builders die too",
+   "text": "Gray diamonds: people who died building NEOM, as reported. An AECOM executive drowned; a McKinsey consultant died in a head-on crash; NEOM listed eight workplace deaths in 2023. A young Pakistani engineer’s body was held in Tabuk until his brother came for it. Saudi Arabia records most migrant deaths as “natural”, so the real count is unknown. Places are approximate.",
+   "src": [
+    "wsj2024hazard",
+    "alqst2024",
+    "fairsq2025",
+    "hrw2024"
+   ],
+   "focus": [
+    "tabuk"
+   ]
+  },
+  {
+   "id": "ghosts",
+   "date": "2025-01-12",
+   "shown": "January 2025",
+   "chapter": "The UN warns the world",
+   "view": "villages",
+   "focus": [
+    "sharma",
+    "khuraybah"
+   ],
+   "kind": "map",
+   "title": "The map that remembers",
+   "text": "Overture Maps, the open map behind many apps, still lists the vanished buildings. When told, it said there is no way yet to remove them. Its November 2026 edition still shows every red dot here.",
+   "src": [
+    "overtureissue",
+    "overture"
+   ]
+  },
+  {
+   "id": "wrong",
+   "date": "2025-03-09",
+   "shown": "March 2025",
+   "chapter": "For nothing",
+   "view": "region",
+   "kind": "press",
+   "title": "Over $50 billion spent",
+   "text": "More than $50 billion is spent, and a draft board paper puts the full cost by 2080 at $8.8 trillion: over 25 years of Saudi budgets.",
+   "src": [
+    "wsj2025wrong"
+   ]
+  },
+  {
+   "id": "freed",
+   "date": "2025-06-01",
+   "shown": "By June 2025",
+   "chapter": "For nothing",
+   "view": "kingdom",
+   "kind": "ngo",
+   "title": "One man out",
+   "text": "Abdullah al-Huwaiti, given 50 years, is released, with other Howeitat prisoners, ALQST reports. Where he was held at the end is not published. The death sentences stand.",
+   "src": [
+    "alqst2025"
+   ],
+   "released": [
+    "abdullah"
+   ],
+   "focus": [
+    "tabukgid"
+   ]
+  },
+  {
+   "id": "mother",
+   "date": "2025-06-16",
+   "shown": "16 June 2025",
+   "chapter": "For nothing",
+   "view": "khuraybah",
+   "kind": "ngo",
+   "title": "The last house",
+   "text": "At night, with the local governor present, security forces raid Abdul Rahim’s house, the last one standing, and force out his mother and sister at gunpoint. al-Khuraybah is empty.",
+   "src": [
+    "alqst2025",
+    "ytfamily"
+   ],
+   "evictions": [
+    "khuraybah"
+   ],
+   "video": {
+    "yt": "FiYjBey14Sc",
+    "label": "The family’s story (Arabic, Dec 2026)"
+   },
+   "focus": [
+    "khuraybah"
+   ]
+  },
+  {
+   "id": "gone4",
+   "date": "2025-09-04",
+   "shown": "2025",
+   "chapter": "For nothing",
+   "view": "villages",
+   "focus": [
+    "khuraybah",
+    "sharma",
+    "gayal"
+   ],
+   "img": "52304",
+   "title": "Gone",
+   "text": "About 1,150 buildings are gone from the three villages. Most were homes.",
+   "src": [
+    "wayback",
+    "overture"
+   ]
+  },
+  {
+   "id": "stop",
+   "date": "2025-09-16",
+   "shown": "16 September 2025",
+   "chapter": "For nothing",
+   "view": "trench",
+   "focus": [
+    "gayal"
+   ],
+   "img": "3692",
+   "title": "Work stops",
+   "text": "The fund suspends work on The Line, reports say. The 170 km city has none of its towers. What exists is the trench.",
+   "src": [
+    "linewiki"
+   ]
+  },
+  {
+   "id": "tunnels",
+   "date": "2025-12-29",
+   "shown": "December 2025",
+   "chapter": "For nothing",
+   "view": "line",
+   "title": "Tunnels cancelled",
+   "text": "NEOM ends the contract for a 12.5 km rail tunnel under The Line, held by Hyundai, Samsung and Archirodon. The second tunnel contract, with FCC and China State Construction, is cancelled too, and so is Webuild’s high-speed line to Oxagon.",
+   "src": [
+    "zawya2026",
+    "meed2026",
+    "railpro2026"
+   ],
+   "tunnels": true
+  },
+  {
+   "id": "ski",
+   "date": "2026-03-26",
+   "shown": "March 2026",
+   "chapter": "For nothing",
+   "view": "region",
+   "kind": "press",
+   "title": "No skiing either",
+   "text": "Contracts are cancelled at Trojena, the $38 billion ski resort in the mountains, including a $5 billion dam 30% built.",
+   "src": [
+    "wsj2026ski",
+    "wsj2026vision"
+   ]
+  },
+  {
+   "id": "sand",
+   "date": "2026-04-05",
+   "shown": "April 2026",
+   "chapter": "For nothing",
+   "view": "trench",
+   "kind": "press",
+   "title": "Sand fills the trench",
+   "text": "Wind is slowly blowing sand into a 75-mile trench meant to hold a bullet train. Worker camps are turning into ghost towns.",
+   "src": [
+    "wsj2026vision"
+   ]
+  },
+  {
+   "id": "halt",
+   "date": "2026-05-22",
+   "shown": "22 May 2026",
+   "chapter": "For nothing",
+   "view": "line",
+   "focus": [
+    "khuraybah"
+   ],
+   "title": "Halted until after 2030",
+   "text": "NEOM halts The Line until after 2030, Semafor reports. Saudi officials avoid the word “cancelled”.",
+   "src": [
+    "archinect2026"
+   ]
+  },
+  {
+   "id": "bill",
+   "date": "2026-06-07",
+   "shown": "7 June 2026",
+   "chapter": "For nothing",
+   "view": "region",
+   "focus": [
+    "khuraybah",
+    "sharma",
+    "gayal"
+   ],
+   "money": true,
+   "title": "The bill",
+   "text": "$64 billion spent on NEOM so far, Semafor reports; others say $50 billion. Another $16 billion is set aside to pay contractors to walk away.",
+   "src": [
+    "semafor2026",
+    "linewiki"
+   ]
+  },
+  {
+   "id": "axe",
+   "date": "2026-11-09",
+   "shown": "November 2026",
+   "chapter": "For nothing",
+   "view": "kingdom",
+   "title": "Where they could die",
+   "text": "Saudi Arabia executes by sword. In 2026 it announced executions in Tabuk, Mecca and the Eastern Province. If the Supreme Court agrees, the likeliest place is Tabuk region, home to the men: our guess.",
+   "src": [
+    "cpwiki",
+    "okaz2026",
+    "khaleej2026",
+    "deerawiki"
+   ],
+   "likely": "xtabuk",
+   "focus": [
+    "xtabuk",
+    "supreme"
+   ]
+  },
+  {
+   "id": "end",
+   "date": "2026-12-13",
+   "shown": "Today",
+   "chapter": "For nothing",
+   "view": "region",
+   "focus": [
+    "khuraybah",
+    "sharma",
+    "gayal",
+    "tabuk",
+    "duba"
+   ],
+   "title": "What is left",
+   "text": "Three villages erased. One man shot dead at home. Five men on death row; no execution has been reported. A trench in the desert, for archaeologists to puzzle over centuries from now.",
+   "src": [
+    "un2023",
+    "alqst2025",
+    "wsj2026vision",
+    "semafor2026"
+   ]
+  }
+ ],
+ "arrests": {
+  "abdelnasser": {
+   "name": "Abdelnasser al-Huwaiti",
+   "from": "duba",
+   "path": [
+    "tabukgid",
+    "jeddah"
+   ]
+  },
+  "ibrahim": {
+   "name": "Ibrahim al-Huwaiti",
+   "from": "khuraybah",
+   "path": [
+    "tabukgid"
+   ],
+   "note": "where he was held is not in the letter: shown at Tabuk"
+  },
+  "shadly": {
+   "name": "Shadly al-Huwaiti",
+   "from": "khuraybah",
+   "path": [
+    "tarfiyah",
+    "jeddah"
+   ]
+  },
+  "mahmoud": {
+   "name": "Mahmoud al-Huwaiti",
+   "from": "khuraybah",
+   "path": [
+    "tabukgid",
+    "jeddah"
+   ]
+  },
+  "abdullah": {
+   "name": "Abdullah al-Huwaiti",
+   "from": "khuraybah",
+   "path": [
+    "tabukgid"
+   ],
+   "note": "where he was held is not in the letter: shown at Tabuk"
+  },
+  "atallah": {
+   "name": "Atallah al-Huwaiti",
+   "from": "jeddah",
+   "path": [
+    "tabukgid",
+    "tarfiyah"
+   ]
+  }
+ },
+ "cues": {
+  "AL SAU 11/2020": [
+   "killed",
+   null,
+   "refuse",
+   "land",
+   "told",
+   "raids",
+   "refuse",
+   "killed",
+   "official",
+   "official",
+   "official",
+   "official",
+   "letter1"
+  ],
+  "UA SAU 2/2023": [
+   "letter2",
+   "letter1",
+   null,
+   null,
+   "farm",
+   null,
+   "farm",
+   "farm",
+   "appeal",
+   null,
+   "farm",
+   "appeal",
+   null,
+   "atallah",
+   "appeal",
+   null,
+   "abdelnasser",
+   "abdelnasser",
+   "death",
+   null,
+   "farm",
+   "farm",
+   "death",
+   null,
+   "farm",
+   "farm",
+   "fifty",
+   null,
+   "line",
+   "homes",
+   "told",
+   "official",
+   "told",
+   "maqna",
+   "public"
+  ]
+ },
+ "states": [
+  {
+   "id": "usa",
+   "name": "United States",
+   "city": "Washington",
+   "lat": 38.9072,
+   "lon": -77.0369,
+   "g": 28021,
+   "ref": "UA USA 10/2023"
+  },
+  {
+   "id": "esp",
+   "name": "Spain",
+   "city": "Madrid",
+   "lat": 40.4168,
+   "lon": -3.7038,
+   "g": 28023,
+   "ref": "UA ESP 3/2023"
+  },
+  {
+   "id": "aus",
+   "name": "Australia",
+   "city": "Canberra",
+   "lat": -35.2809,
+   "lon": 149.13,
+   "g": 28028,
+   "ref": "UA AUS 1/2023"
+  },
+  {
+   "id": "chn",
+   "name": "China",
+   "city": "Beijing",
+   "lat": 39.9042,
+   "lon": 116.4074,
+   "g": 28029,
+   "ref": "UA CHN 3/2023"
+  },
+  {
+   "id": "deu",
+   "name": "Germany",
+   "city": "Berlin",
+   "lat": 52.52,
+   "lon": 13.405,
+   "g": 28038,
+   "ref": "UA DEU 2/2023"
+  },
+  {
+   "id": "nld",
+   "name": "the Netherlands",
+   "city": "Amsterdam",
+   "lat": 52.3676,
+   "lon": 4.9041,
+   "g": 28039,
+   "ref": "UA NLD 1/2023"
+  },
+  {
+   "id": "kor",
+   "name": "South Korea",
+   "city": "Seoul",
+   "lat": 37.5665,
+   "lon": 126.978,
+   "g": 28040,
+   "ref": "UA KOR 3/2023"
+  },
+  {
+   "id": "gbr",
+   "name": "the United Kingdom",
+   "city": "London",
+   "lat": 51.5072,
+   "lon": -0.1276,
+   "g": 28041,
+   "ref": "UA GBR 11/2023"
+  }
+ ],
+ "deaths": [
+  {
+   "date": "2021-06-01",
+   "shown": "2021",
+   "lat": 27.965,
+   "lon": 35.215,
+   "who": "AECOM’s top executive in Saudi Arabia",
+   "how": "Drowned at a NEOM beach trying to rescue someone. NEOM banned scuba diving for a while after.",
+   "src": "wsj2024hazard"
+  },
+  {
+   "date": "2022-09-15",
+   "shown": "September 2022",
+   "lat": 28.1,
+   "lon": 35.45,
+   "who": "Three NEOM workers",
+   "n": 3,
+   "how": "Drove off an unfinished highway, an internal NEOM report says.",
+   "src": "wsj2024hazard"
+  },
+  {
+   "date": "2023-03-01",
+   "shown": "2023",
+   "lat": 28.2,
+   "lon": 35.85,
+   "who": "A McKinsey consultant",
+   "how": "Killed in a head-on crash at night, after safety staff had warned NEOM about late driving on the region’s roads.",
+   "src": "wsj2024hazard"
+  },
+  {
+   "date": "2023-07-01",
+   "shown": "2023",
+   "lat": 28.125,
+   "lon": 34.93,
+   "who": "Workers on NEOM sites",
+   "n": 3,
+   "how": "A falling pipe killed one; a wall fell on another; one died handling explosives. NEOM listed eight workplace deaths in 2023.",
+   "src": "wsj2024bosses"
+  },
+  {
+   "date": "2023-12-28",
+   "shown": "28 Dec 2023",
+   "lat": 28.135,
+   "lon": 35.0,
+   "who": "Abdul Wali Skandar Khan, 25, civil engineer from Pakistan",
+   "how": "Killed when a metal gate or guardrail fell on him at a NEOM site; he worked for China Comservice, a Chinese state firm, through a subcontractor, Falcon Group. The hospital in Tabuk would not release his body without a police report. His brother, a British-Pakistani, flew in at his own cost to bring him home. No proper inquiry; part of the promised compensation was paid to the Pakistani embassy without the family’s consent, and they are still fighting for it. China Comservice did not respond.",
+   "src": [
+    "alqst2024",
+    "mee2024khan",
+    "bhrrc2024khan",
+    "wsj2024hazard"
+   ]
+  },
+  {
+   "date": "2024-04-11",
+   "shown": "11 Apr 2024",
+   "lat": 28.2,
+   "lon": 35.75,
+   "who": "Badri Bhujel, 39, machine operator from Nepal",
+   "how": "Worked for Samsung C&T on NEOM’s rail tunnels and told his wife he was exposed to gases there. Died of lung conditions, two days after a TB diagnosis; Saudi papers call it a “natural death”. Samsung C&T did not answer FairSquare.",
+   "src": [
+    "fairsq2025"
+   ]
+  },
+  {
+   "date": "2024-11-15",
+   "shown": "November 2024",
+   "lat": 28.06,
+   "lon": 35.6,
+   "who": "Five people",
+   "n": 5,
+   "how": "Five deaths at work and on the roads in one week, NEOM staff told the Journal.",
+   "src": "wsj2024hazard"
+  },
+  {
+   "date": "2025-06-01",
+   "shown": "By 2025",
+   "lat": 27.72,
+   "lon": 35.5,
+   "who": "A worker at the NEOM Green Hydrogen plant, Oxagon",
+   "how": "Died of a suspected heart attack after heat exposure, workers told the Business & Human Rights Resource Centre.",
+   "src": [
+    "nce2025"
+   ]
+  }
+ ]
+}
