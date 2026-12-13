@@ -402,8 +402,6 @@ add({position:C.Cartesian3.fromDegrees(29.6, 26.6), label:label('EGYPT', {font:'
 // footprint, filled with its fate. One primitive holds all footprints, and
 // recoloring a footprint changes only its color attribute.
 var THREE = ['khuraybah', 'sharma', 'gayal'], VILLAGES = THREE.concat('maqna');   // Maqna was emptied later, in July 2022
-// Maqna was emptied, not razed: most of its buildings stand, so its count is out of all of them.
-var OF_ALL = {maqna:1};
 var PEOPLE = {maqna:'A coastal village of the Howeitat, Bani Attia and Juhayna tribes (ALQST, UN). Its people were moved out in July 2022; most of its buildings still stand in later satellite pictures.'};
 // A base layer: the dots keep the depth test, so the symbols that explain
 // the story (evictions, prisons), which skip it, always draw over them.
@@ -471,7 +469,8 @@ function goneIn(v){
 }
 VILLAGES.forEach(function(v){
   var p = D.places[v];
-  function words(){ var g = goneIn(v); return p.name + (g.n ? '\n' + g.n + ' of ' + (OF_ALL[v] ? g.every : g.all) + ' buildings gone' : ''); }
+  // Gone out of every building there, standing and unclear included.
+  function words(){ var g = goneIn(v); return p.name + (g.n ? '\n' + g.n + ' of ' + g.every + ' buildings gone' : ''); }
   var top = -90;                                  // label above the village's northern edge, clear of its footprints
   D.buildings.forEach(function(b){ if(b.v === v){ for(var k = 1; k < b.p.length; k += 2){ top = Math.max(top, b.p[k]); } } });
   add({position:C.Cartesian3.fromDegrees(p.lon, top + 0.002, 30), label:label('', {plate:true, y:-14, near:new C.DistanceDisplayCondition(0, 140000), show:live(function(){ return layerOn('homes'); })})},
