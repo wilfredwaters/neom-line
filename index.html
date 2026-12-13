@@ -716,7 +716,7 @@ var hlStep = null, hlFrom = 0;
 scene.postRender.addEventListener(function(){
   var e = events[eventAt(s)], t = performance.now();
   // A new step: wait for the camera to arrive. Shown again, the CSS pulse starts over.
-  if(e !== hlStep){ hlStep = e; hlFrom = t + (follow ? FLY_S * 1000 : 0); }
+  if(e !== hlStep){ hlStep = e; hlFrom = t; }   // pulses while the camera travels, so the eye knows where it lands
   var pulsing = t >= hlFrom && t < hlFrom + HL_PULSES * HL_MS;
   Object.keys(hlOf).forEach(function(id){
     var h = hlOf[id], xy = pulsing && (e.hl || []).indexOf(id) >= 0 && facing(h.pos) && C.SceneTransforms.worldToWindowCoordinates(scene, h.pos, hlXY);
@@ -808,6 +808,7 @@ $('key').addEventListener('click', function(ev){
 // --- Camera -------------------------------------------------------------
 
 var follow = true, viewNow = null;
+var HOP = 0.6;                                   // least height mid-flight, as a share of the distance
 function fly(name, secs){
   var v = D.views[name];
   viewNow = name;
@@ -816,7 +817,10 @@ function fly(name, secs){
   var target = new C.BoundingSphere(C.Cartesian3.fromDegrees(v.lon, v.lat), 0);
   var hpr = new C.HeadingPitchRange(0, C.Math.toRadians(v.pitch), range);
   if(!secs){ viewer.camera.viewBoundingSphere(target, hpr); viewer.camera.lookAtTransform(C.Matrix4.IDENTITY); return; }
-  viewer.camera.flyToBoundingSphere(target, {offset:hpr, duration:secs});
+  // Climb to at least HOP of the hop's length, so the reader sees the region
+  // on the way rather than skimming the ground.
+  var here = viewer.camera.positionCartographic, hop = new C.EllipsoidGeodesic(here, C.Cartographic.fromDegrees(v.lon, v.lat)).surfaceDistance;
+  viewer.camera.flyToBoundingSphere(target, {offset:hpr, duration:secs, maximumHeight:Math.max(here.height, range, hop * HOP)});
 }
 function setFollow(on){
   follow = on;
