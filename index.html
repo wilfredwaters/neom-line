@@ -657,7 +657,7 @@ add({position:at('geneva'), point:{pixelSize:10, color:C.Color.fromCssColorStrin
   label:label('UN experts, Geneva', {col:'#cfe6ff', plate:true, near:new C.DistanceDisplayCondition(5e5, 6e7), show:live(function(){ return layerOn('letters') && grown(byId('letter1')) > 0; })})},
   {title:'UN human rights experts', html:'<p>Independent experts appointed by the UN Human Rights Council. They wrote in 2020 and 2023.</p><ul>' + Object.keys(SAU_LETTERS).map(function(k){ return '<li>' + letterLink(SAU_LETTERS[k].g, SAU_LETTERS[k].t) + '</li>'; }).join('') + '</ul>'});
 
-// Rights groups' letters to NEOM's firms: gold arcs from ALQST in London.
+// Rights groups' letters to NEOM's firms: gold arcs from ALQST's London office.
 // Every arc of one letter rises to the same height, even to a firm a few
 // streets away, so all its addressees read as one mailing.
 var NGO_RISE = 0.12;   // peak height as a share of the longest arc's length
@@ -670,8 +670,13 @@ function arcPeak(a, b, peak){
   return pts;
 }
 function geoDist(a, b){ return new C.EllipsoidGeodesic(C.Cartographic.fromDegrees(a[0], a[1]), C.Cartographic.fromDegrees(b[0], b[1])).surfaceDistance; }
+// ALQST's office (Companies House registered office), marked from its first letter on.
+var ALQST_FROM = byId('firms2020'), ALQST_AT = at('alqst');
+add({position:ALQST_AT, point:{pixelSize:9, color:C.Color.fromCssColorString(COL.ngo), outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity, show:live(function(){ return layerOn('letters') && grown(ALQST_FROM) > 0 && facing(ALQST_AT); })},
+  label:label('ALQST, London', {font:'600 12px sans-serif', col:'#ffe3a3', plate:true, y:-30, near:new C.DistanceDisplayCondition(0, 2e7), show:live(function(){ return layerOn('letters') && grown(ALQST_FROM) > 0 && facing(ALQST_AT); })})},
+  {title:'ALQST for Human Rights', html:'<p>Saudi rights group founded in 2014. Registered office: Devon House, 167–169 Great Portland Street, London. It led the 2020 letters to NEOM’s consultants and has reported on the Howeitat evictions, trials and death sentences.</p><p><a href="https://find-and-update.company-information.service.gov.uk/company/09093387" target="_blank" rel="noopener">Companies House</a></p>'});
 events.forEach(function(e){
-  var to = e.ngoletters || [], from = ll('london');
+  var to = e.ngoletters || [], from = ll('alqst');
   if(!to.length){ return; }
   var peak = NGO_RISE * Math.max.apply(null, to.map(function(x){ return geoDist(from, [x.lon, x.lat]); }));
   to.forEach(function(x){

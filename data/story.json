@@ -254,6 +254,12 @@
    "lon": -0.1276,
    "kind": "hidden"
   },
+  "alqst": {
+   "name": "ALQST for Human Rights, London",
+   "lat": 51.521713,
+   "lon": -0.143729,
+   "kind": "hidden"
+  },
   "appealcourt": {
    "name": "Specialized Criminal Court of Appeal, Riyadh",
    "lat": 24.69,
@@ -1006,10 +1012,10 @@
     }
    ],
    "focus": [
-    "london"
+    "alqst"
    ],
    "hl": [
-    "london"
+    "alqst"
    ]
   },
   {
