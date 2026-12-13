@@ -966,26 +966,50 @@ function middle(){
   var c = scene.canvas, ray = viewer.camera.getPickRay(new C.Cartesian2(c.clientWidth / 2, c.clientHeight / 2));
   return scene.globe.pick(ray, scene) || C.Ellipsoid.WGS84.cartesianToCartographic(viewer.camera.positionWC) && C.Cartesian3.fromRadians(viewer.camera.positionCartographic.longitude, viewer.camera.positionCartographic.latitude);
 }
-function nudge(what){
+// `k` is the share of a full press: held buttons take small steps, fast.
+function nudge(what, k){
+  k = k || 1;
   var cam = viewer.camera, mid = middle(), range = C.Cartesian3.distance(cam.positionWC, mid);
   var h = cam.heading, pitch = cam.pitch;
-  if(what === 'in'){ range *= NAV_ZOOM; }
-  if(what === 'out'){ range /= NAV_ZOOM; }
-  if(what === 'left'){ h -= NAV_TURN; }
-  if(what === 'right'){ h += NAV_TURN; }
-  if(what === 'tiltup'){ pitch = Math.min(C.Math.toRadians(-10), pitch + NAV_TILT); }
-  if(what === 'tiltdown'){ pitch = Math.max(C.Math.toRadians(-90), pitch - NAV_TILT); }
+  if(what === 'in'){ range *= Math.pow(NAV_ZOOM, k); }
+  if(what === 'out'){ range /= Math.pow(NAV_ZOOM, k); }
+  if(what === 'left'){ h -= NAV_TURN * k; }
+  if(what === 'right'){ h += NAV_TURN * k; }
+  if(what === 'tiltup'){ pitch = Math.min(C.Math.toRadians(-10), pitch + NAV_TILT * k); }
+  if(what === 'tiltdown'){ pitch = Math.max(C.Math.toRadians(-90), pitch - NAV_TILT * k); }
   if(what === 'north'){ h = 0; pitch = C.Math.toRadians(-90); }
   var dir = {up:0, east:90, down:180, west:270}[what];
   if(dir !== undefined){
     // Pan along the ground, a quarter of the view per press, in screen directions.
-    var cg = C.Cartographic.fromCartesian(mid), step = range * NAV_PAN / 6371000, a = h + C.Math.toRadians(dir);
+    var cg = C.Cartographic.fromCartesian(mid), step = range * NAV_PAN * k / 6371000, a = h + C.Math.toRadians(dir);
     mid = C.Cartesian3.fromRadians(cg.longitude + step * Math.sin(a) / Math.cos(cg.latitude), cg.latitude + step * Math.cos(a));
   }
   setFollow(false);
-  cam.flyToBoundingSphere(new C.BoundingSphere(mid, 0), {offset:new C.HeadingPitchRange(h, pitch, range), duration:NAV_S});
+  cam.flyToBoundingSphere(new C.BoundingSphere(mid, 0), {offset:new C.HeadingPitchRange(h, pitch, range), duration:k < 1 ? 0 : NAV_S});
 }
-$('nav').addEventListener('click', function(ev){ var b = ev.target.closest('[data-nav]'); if(b){ nudge(b.dataset.nav); } });
+// Press: one step. Hold: keep going in small steps until let go.
+var HOLD_WAIT_MS = 350, HOLD_EVERY_MS = 40, HOLD_K = 0.12, holdTimer = null;
+function letGo(){ clearTimeout(holdTimer); clearInterval(holdTimer); holdTimer = null; }
+$('nav').addEventListener('pointerdown', function(ev){
+  var b = ev.target.closest('[data-nav]');
+  if(!b){ return; }
+  ev.preventDefault();
+  letGo();
+  nudge(b.dataset.nav);
+  if(b.dataset.nav === 'north'){ return; }
+  holdTimer = setTimeout(function(){ holdTimer = setInterval(function(){ nudge(b.dataset.nav, HOLD_K); }, HOLD_EVERY_MS); }, HOLD_WAIT_MS);
+});
+['pointerup', 'pointerleave', 'pointercancel'].forEach(function(n){ $('nav').addEventListener(n, letGo); });
+// Keyboard (Enter, Space) still clicks: one step.
+$('nav').addEventListener('click', function(ev){ var b = ev.target.closest('[data-nav]'); if(b && ev.detail === 0){ nudge(b.dataset.nav); } });
+// Two-finger double tap on a trackpad: browsers see two right clicks. Zoom out.
+var DOUBLE_TAP_MS = 400, lastTap = 0;
+scene.canvas.addEventListener('contextmenu', function(ev){
+  ev.preventDefault();
+  var t = performance.now();
+  if(t - lastTap < DOUBLE_TAP_MS){ lastTap = 0; nudge('out'); return; }
+  lastTap = t;
+});
 
 // --- My location ------------------------------------------------------------
 
