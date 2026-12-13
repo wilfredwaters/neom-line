@@ -889,6 +889,7 @@ function draw(instant){
 function seek(to, instant){ s = Math.max(0, Math.min(total, to)); draw(instant); }
 function setPlaying(on){
   playing = on;
+  if(on){ leavePlace(); }
   $('play').innerHTML = on ? '&#10074;&#10074; Pause' : '&#9654; Play';
   lastTick = performance.now();
   if(on && s >= total){ seek(0); }
@@ -903,10 +904,10 @@ scene.preUpdate.addEventListener(function(){
   draw();
 });
 speed = dock.speed($('play'));
-$('play').onclick = function(){ setPlaying(!playing); };
+$('play').onclick = function(){ setPlaying(!playing); if(playing && !follow){ setFollow(true); } };
 $('restart').onclick = function(){ seek(0); setPlaying(true); };
-$('prev').onclick = function(){ var i = eventAt(s); seek(s - events[i].s > 1.5 || !i ? events[i].s : events[i - 1].s); };
-$('next').onclick = function(){ var i = eventAt(s); if(i + 1 < events.length){ seek(events[i + 1].s); } };
+$('prev').onclick = function(){ leavePlace(); var i = eventAt(s); seek(s - events[i].s > 1.5 || !i ? events[i].s : events[i - 1].s); };
+$('next').onclick = function(){ leavePlace(); var i = eventAt(s); if(i + 1 < events.length){ seek(events[i + 1].s); } };
 $('slider').oninput = function(){ seek(this.value / 1000 * total); };
 document.addEventListener('keydown', function(ev){
   if(ev.target.tagName === 'INPUT' || document.body.classList.contains('reading')){ return; }
@@ -955,7 +956,7 @@ $('modes').onclick = function(ev){ var b = ev.target.closest('button'); if(b){ s
 
 // --- Details: point at the map ---------------------------------------------
 
-var detailsOn = true, lastPick = null;
+var detailsOn = true, lastPick = null, DET_HINT = $('detIn').innerHTML;
 function showInfo(ent){
   var key = ent && (typeof ent === 'string' ? ent : ent.id);
   if(!key || key === lastPick){ return; }
@@ -993,7 +994,7 @@ events.forEach(function(e, i){
 });
 function shortName(id){ return D.places[id].name.split(/,/)[0]; }
 function placeSteps(id){
-  return '<h3>' + esc(D.places[id].name) + '</h3><p class="lbl">' + byPlace[id].length + (byPlace[id].length > 1 ? ' steps' : ' step') + ' of the story. Pick one to go to it.</p><ul class="evs">'
+  return '<h3>' + esc(D.places[id].name) + '</h3><p class="lbl">' + byPlace[id].length + (byPlace[id].length > 1 ? ' steps' : ' step') + ' of the story. Pick one to go to it; Play goes back to the story.</p><ul class="evs">'
     + byPlace[id].map(function(i){ var e = events[i]; return '<li><button type="button" data-i="' + i + '" aria-current="' + (i === told) + '"><span class="lbl">' + esc(e.shown) + '</span>' + esc(e.title) + '</button></li>'; }).join('') + '</ul>';
 }
 function goPlace(id){
@@ -1004,12 +1005,21 @@ function goPlace(id){
   if(!detailsOn){ $('detMin').onclick.call($('detMin')); }
   lastPick = 'place:' + id;
   $('detIn').innerHTML = placeSteps(id);
+  $('play').innerHTML = '&#9654; Back to story';
+}
+// Back to the story: Details drops the place's steps.
+function leavePlace(){
+  if(!lastPick || lastPick.indexOf('place:') !== 0){ return; }
+  lastPick = null;
+  $('detIn').innerHTML = DET_HINT;
+  if(!playing){ $('play').innerHTML = '&#9654; Play'; }
 }
 $('detIn').addEventListener('click', function(ev){
   var b = ev.target.closest('.evs button');
   if(!b){ return; }
   setFollow(true);
   seek(events[+b.dataset.i].s);
+  b.closest('.evs').querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-current', x === b); });
 });
 // The list grows as the story reaches places, and keeps them when it goes back.
 function listPlaces(){
