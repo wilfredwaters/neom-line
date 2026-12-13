@@ -971,19 +971,20 @@
    "view": "globe",
    "kind": "ngo",
    "title": "Consultants asked to speak",
-   "text": "Rights groups led by ALQST write to Boston Consulting Group, McKinsey and Oliver Wyman, NEOM’s consultants: condemn the abuses, or step back. None is known to have done so.",
+   "text": "Rights groups led by ALQST, based in London, write to NEOM’s consultants: Boston Consulting Group in Boston, and McKinsey and Oliver Wyman in London. Condemn the abuses, or step back. Only one firm replied, ALQST says, and none stepped back.",
    "src": [
-    "alqstletter2020"
+    "alqstletter2020",
+    "alqst2023report"
    ],
    "ngoletters": [
     {
-     "to": "Boston Consulting Group",
+     "to": "Boston Consulting Group, Boston",
      "city": "Boston",
      "lat": 42.3519,
      "lon": -71.0417
     },
     {
-     "to": "McKinsey and Oliver Wyman",
+     "to": "McKinsey and Oliver Wyman, London (ALQST is here too)",
      "city": "London",
      "lat": 51.5177,
      "lon": -0.1411
