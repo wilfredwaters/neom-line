@@ -1002,14 +1002,6 @@ $('nav').addEventListener('pointerdown', function(ev){
 ['pointerup', 'pointerleave', 'pointercancel'].forEach(function(n){ $('nav').addEventListener(n, letGo); });
 // Keyboard (Enter, Space) still clicks: one step.
 $('nav').addEventListener('click', function(ev){ var b = ev.target.closest('[data-nav]'); if(b && ev.detail === 0){ nudge(b.dataset.nav); } });
-// Two-finger double tap on a trackpad: browsers see two right clicks. Zoom out.
-var DOUBLE_TAP_MS = 400, lastTap = 0;
-scene.canvas.addEventListener('contextmenu', function(ev){
-  ev.preventDefault();
-  var t = performance.now();
-  if(t - lastTap < DOUBLE_TAP_MS){ lastTap = 0; nudge('out'); return; }
-  lastTap = t;
-});
 
 // --- My location ------------------------------------------------------------
 
