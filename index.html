@@ -37,6 +37,16 @@ a{color:#8fc1ff}
 #tally b{font-variant-numeric:tabular-nums}
 #tally .red{color:#ff8a80}#tally .green{color:#9be564}#tally .gray{color:#c9ccd1}#tally .blue{color:var(--blue)}#tally .gold{color:var(--gold)}
 #tally [hidden]{display:none}
+/* Places the story has reached, down the map's left edge. */
+#places{position:absolute;top:10px;left:10px;z-index:5;max-height:calc(100% - 260px);display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+#placeList{display:flex;flex-direction:column;align-items:flex-start;gap:3px;overflow-y:auto;min-height:0}
+#placeList[hidden]{display:none}
+#places button{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:2px 8px;font-size:12px;cursor:pointer;text-align:left}
+#placeList button[aria-current="true"]{border-color:var(--gold);color:var(--gold)}
+#detIn .evs{list-style:none;margin:4px 0;padding:0}
+#detIn .evs button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--fg);padding:4px 0;font-size:13px;cursor:pointer}
+#detIn .evs button:hover,#detIn .evs button[aria-current="true"]{color:var(--gold)}
+#detIn .evs .lbl{display:block;font-size:11px}
 /* Map buttons: one stack of equal width. */
 #tools{position:absolute;top:10px;right:10px;z-index:5;display:grid;gap:5px;width:122px}
 #tools button{width:100%;padding:6px 4px}
@@ -119,6 +129,7 @@ a{color:#8fc1ff}
   #card{min-height:170px}
   #card h2{font-size:21px}
   #clock{top:6px;font-size:16px;padding:3px 9px}
+  #places{top:40px}
   #tally{bottom:26px;left:6px;font-size:11px;min-width:0;padding:5px 8px}
   #tools{top:6px;right:6px;width:96px;gap:3px}
   #tools button{font-size:11px;padding:4px 2px}
@@ -142,6 +153,7 @@ a{color:#8fc1ff}
 <body>
 <div id="map">
   <div id="clock" role="timer"></div>
+  <div id="places"><button type="button" id="placesBtn" aria-expanded="true" aria-controls="placeList">Places &#9662;</button><div id="placeList"></div></div>
   <div id="tally" aria-live="off"></div>
   <div id="tools">
     <div id="modes" role="group" aria-label="How to follow the story"><button type="button" data-mode="story" aria-pressed="true">Story</button><button type="button" data-mode="letters" aria-pressed="false">UN letters</button></div>
@@ -815,7 +827,7 @@ $('key').addEventListener('click', function(ev){
 var follow = true, viewNow = null;
 var HOP = 0.6;                                   // least height mid-flight, as a share of the distance
 function fly(name, secs){
-  var v = D.views[name];
+  var v = typeof name === 'string' ? D.views[name] : name;
   viewNow = name;
   var box = $('map'), tall = box.clientHeight > box.clientWidth ? box.clientHeight / box.clientWidth : 1;
   var range = v.km * 1000 * (phone() ? 1.35 : 1) * tall;
@@ -857,6 +869,7 @@ function tell(i, instant){
   told = i;
   var e = events[i];
   card(e);
+  listPlaces();
   Array.from($('chapters').children).forEach(function(b){ b.setAttribute('aria-current', b.dataset.ch === e.chapter); });
   showPic(picFor(i), instant);
   if(follow){ fly(e.view, instant ? 0 : FLY_S); }
@@ -959,6 +972,65 @@ function onPoint(ev){
 }
 picker.setInputAction(onPoint, C.ScreenSpaceEventType.MOUSE_MOVE);
 picker.setInputAction(onPoint, C.ScreenSpaceEventType.LEFT_CLICK);
+// --- Places: a list of those the story has reached ---------------------------
+//
+// Every place a step is about, in story order. Picking one flies there and
+// lists its steps in Details, so readers can go through the story by place.
+var KIND_KM = {village:6, resettle:8, city:25, anchor:40, prison:3, court:2, fund:2, un:2, exec:25, hidden:25};
+var PLACE_KM = {alqst:2}, PLACE_PITCH = -55, NOT_LISTED = {three:1};
+var byPlace = {}, placeOrder = [], reached = -1, placeNames = {};
+events.forEach(function(e, i){
+  [].concat(e.focus || [], e.hl || []).forEach(function(id){
+    var p = D.places[id];
+    if(!p || NOT_LISTED[id]){ return; }
+    // Two ids for one name (Tabuk, and the executions announced in Tabuk) list once.
+    if(placeNames[p.name] && placeNames[p.name] !== id){ id = placeNames[p.name]; }
+    placeNames[p.name] = id;
+    if(!byPlace[id]){ byPlace[id] = []; placeOrder.push(id); }
+    var list = byPlace[id];
+    if(list[list.length - 1] !== i){ list.push(i); }
+  });
+});
+function shortName(id){ return D.places[id].name.split(/,/)[0]; }
+function placeSteps(id){
+  return '<h3>' + esc(D.places[id].name) + '</h3><p class="lbl">' + byPlace[id].length + (byPlace[id].length > 1 ? ' steps' : ' step') + ' of the story. Pick one to go to it.</p><ul class="evs">'
+    + byPlace[id].map(function(i){ var e = events[i]; return '<li><button type="button" data-i="' + i + '" aria-current="' + (i === told) + '"><span class="lbl">' + esc(e.shown) + '</span>' + esc(e.title) + '</button></li>'; }).join('') + '</ul>';
+}
+function goPlace(id){
+  var p = D.places[id];
+  setPlaying(false);
+  setFollow(false);
+  fly({lat:p.lat, lon:p.lon, km:PLACE_KM[id] || KIND_KM[p.kind] || KIND_KM.hidden, pitch:PLACE_PITCH}, FLY_S);
+  if(!detailsOn){ $('detMin').onclick.call($('detMin')); }
+  lastPick = 'place:' + id;
+  $('detIn').innerHTML = placeSteps(id);
+}
+$('detIn').addEventListener('click', function(ev){
+  var b = ev.target.closest('.evs button');
+  if(!b){ return; }
+  setFollow(true);
+  seek(events[+b.dataset.i].s);
+});
+// The list grows as the story reaches places, and keeps them when it goes back.
+function listPlaces(){
+  reached = Math.max(reached, told);
+  var ids = placeOrder.filter(function(id){ return byPlace[id][0] <= reached; }), box = $('placeList');
+  if(ids.length !== box.children.length){
+    box.innerHTML = ids.map(function(id){ return '<button type="button" data-id="' + id + '" title="' + esc(D.places[id].name) + '">' + esc(shortName(id)) + '</button>'; }).join('');
+  }
+  var e = events[told], here = {};
+  [].concat(e.focus || [], e.hl || []).forEach(function(id){ here[placeNames[(D.places[id] || {}).name] || id] = 1; });
+  Array.prototype.forEach.call(box.children, function(b){ b.setAttribute('aria-current', !!here[b.dataset.id]); });
+}
+$('placeList').addEventListener('click', function(ev){ var b = ev.target.closest('button'); if(b){ goPlace(b.dataset.id); } });
+$('placesBtn').onclick = function(){
+  var open = $('placeList').hidden;
+  $('placeList').hidden = !open;
+  this.setAttribute('aria-expanded', open);
+};
+// On a phone the map is small: the list starts folded.
+if(phone()){ $('placesBtn').onclick.call($('placesBtn')); }
+
 $('detMin').onclick = function(){
   detailsOn = !detailsOn;
   $('details').classList.toggle('min', !detailsOn);
