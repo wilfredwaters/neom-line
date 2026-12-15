@@ -11,13 +11,13 @@ ch={c['id']:c for c in json.load(open('change.json'))}
 res={}
 for r in rows:
   c=ch[r['id']]
-  if c['old']<=T: continue
+  if c['old'] is None or c['old']<=T: continue   # unscored or never visible
   seq=[score(rel,r)[0] for rel,_ in SEQ]
-  # gone from the first release after which it never comes back
+  # gone from the first release after which it never comes back; None = tile failed, not absence
   gone=None
   for i in range(len(SEQ)):
-    if all(s<=T for s in seq[i:]): gone=SEQ[i][1]; break
-  res[r['id']]={'gone':gone,'seq':[round(s) for s in seq]}
+    if seq[i] is not None and seq[i]<=T and all(s is None or s<=T for s in seq[i:]): gone=SEQ[i][1]; break
+  res[r['id']]={'gone':gone,'seq':[None if s is None else round(s) for s in seq]}
 json.dump(res,open('when.json','w'))
 import collections
 print(collections.Counter((ch[k]['village'],v['gone']) for k,v in res.items()))

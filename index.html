@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Erased for The Line: NEOM and the Howeitat</title>
-<meta name="description" content="How three Howeitat villages were erased, one man killed and three sentenced to death for Saudi Arabia's NEOM, as told in UN letters, and how The Line was then halted.">
+<meta name="description" content="How three Howeitat villages were cleared, one man killed and five men reportedly sentenced to death for Saudi Arabia's NEOM, as told in UN letters and by ALQST, and how The Line was then halted.">
 <script>window.CESIUM_BASE_URL = 'https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/';</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Widgets/widgets.css">
 <script src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js"></script>
@@ -214,7 +214,7 @@ a{color:#8fc1ff}
   <h3>The letters</h3>
   <p>UN letters are allegations the experts ask a government to answer, not findings. The 2023 appeal went to Saudi Arabia, the Public Investment Fund, NEOM's board, 18 firms named as involved in NEOM, and Australia, China, Germany, the Netherlands, South Korea, Spain, the United Kingdom and the United States. The UN publishes the letters and any replies at <a href="https://spcommreports.ohchr.org/">spcommreports.ohchr.org</a>. The text shown is the letters' account of the facts, without the legal annex and footnotes.</p>
   <h3>The money</h3>
-  <p>Semafor reported in June 2026 that Saudi Arabia has spent $64 billion on NEOM and budgeted $16 billion to end contracts. Other estimates put spending at about $50 billion. Saudi officials deny any NEOM project is cancelled; work on The Line is halted until after 2030.</p>
+  <p>Semafor reported in June 2026 that Saudi Arabia has spent $64 billion across NEOM, not on The Line alone, and budgeted $16 billion to terminate contracts. In April 2026 the Public Investment Fund's governor said no NEOM project had been cancelled, only postponed; work on The Line is halted until after 2030.</p>
   <h3>Sources</h3><ul id="srcList"></ul>
   <p>Built in the manner of Bilawal Sidhu's God's Eye View, on CesiumJS; not affiliated with it. Imagery: Esri World Imagery and Wayback (Esri, Maxar, Earthstar Geographics). Buildings: Overture Maps Foundation, Microsoft, © OpenStreetMap contributors.</p>
   <p><button id="closeAbout" type="button">Close</button></p>
@@ -240,7 +240,7 @@ var STEPS = 64, ARC_RISE = 0.18;
 // relocation site yellow star, the move itself a line to the star.
 var COL = {gone:'#ff3b30', stands:'#ffffff', unclear:'#8a8f96', arrest:'#d0a2ff', letter:'#6db3ff', reply:'#b0b0b0', ngo:'#f6bd60',
   plan:'#ffffff', cut:'#ff6a00', killed:'#ff3b30', zone:'#ffb703', money:'#ffb703',
-  threat:'#b388ff', evict:'#ff7a1a', resettle:'#ffd166', reloc:'#3dd6c6', prison:'#d0a2ff', court:'#e9d8a6', exec:'#c1121f', death:'#b8bcc2', tunnel:'#ff9e6b', stretch:'#7cf2ff'};
+  threat:'#b388ff', evict:'#ff7a1a', resettle:'#ffd166', reloc:'#3dd6c6', prison:'#d0a2ff', court:'#e9d8a6', death:'#b8bcc2', tunnel:'#ff9e6b', stretch:'#7cf2ff'};
 var LINE_PLAN = [[34.664, 28.159], [36.39, 28.002]];                    // the 170 km city as planned
 var LINE_CUT = [[34.815, 28.1445], [34.907, 28.1381], [35.007, 28.1285]]; // dug: measured on Esri imagery
 var TRENCH_SHARE = 120 / 170;                    // WSJ: a 75-mile (120 km) trench along The Line; its exact path is not published
@@ -358,7 +358,7 @@ scene.preRender.addEventListener(function(sc){ eye = new C.EllipsoidalOccluder(C
 function facing(pos){ return !eye || eye.isPointVisible(pos); }
 
 // Map symbols, drawn once on a canvas: one look per kind of place.
-//   threat ▲!   eviction ⌂ struck   relocation ★   prison ▥   court ⚖   execution ⊗   death ◆
+//   threat ▲!   eviction ⌂ struck   relocation ★   prison ▥   court ⚖   death ◆
 var ICON_PX = 64, icons = {};
 function icon(kind){
   if(icons[kind]){ return icons[kind]; }
@@ -383,7 +383,6 @@ function icon(kind){
   else if(kind === 'evict'){ g.moveTo(18, 34); g.lineTo(m, 20); g.lineTo(46, 34); g.moveTo(22, 32); g.lineTo(22, 46); g.lineTo(42, 46); g.lineTo(42, 32); g.moveTo(14, 50); g.lineTo(50, 14); g.stroke(); }
   else if(kind === 'prison'){ [20, 29, 38, 47].forEach(function(x){ g.moveTo(x - 2, 12); g.lineTo(x - 2, 52); }); g.moveTo(10, 12); g.lineTo(54, 12); g.moveTo(10, 52); g.lineTo(54, 52); g.stroke(); }
   else if(kind === 'court'){ g.moveTo(m, 14); g.lineTo(m, 50); g.moveTo(16, 22); g.lineTo(48, 22); g.moveTo(22, 50); g.lineTo(42, 50); g.moveTo(16, 22); g.lineTo(11, 36); g.lineTo(21, 36); g.closePath(); g.moveTo(48, 22); g.lineTo(43, 36); g.lineTo(53, 36); g.closePath(); g.stroke(); }
-  else if(kind === 'exec'){ g.moveTo(19, 19); g.lineTo(45, 45); g.moveTo(45, 19); g.lineTo(19, 45); g.stroke(); }
   icons[kind] = c.toDataURL();
   return icons[kind];
 }
@@ -473,7 +472,7 @@ function aboutBuilding(i){
   var b = D.buildings[i], v = D.places[b.v].name, made = b.src === 'osm' ? 'OpenStreetMap' : 'Microsoft (machine-drawn)';
   if(b.k === 'unclear'){ return {title:'A building in ' + v, text:'Footprint from ' + made + ', via Overture Maps. It did not stand out clearly in the January 2020 picture, so we do not judge it.'}; }
   if(b.k !== 'erased'){ return {title:'A building in ' + v, text:'Footprint from ' + made + ', via Overture Maps. Still visible in the latest Esri picture (November 2026).'}; }
-  return {title:'A building in ' + v + ': gone', text:'Footprint from ' + made + ', via Overture Maps, which still lists it. It stands out in the Esri picture published January 2020 and is gone, for good, from the picture published ' + MON.format(new Date(b.gt)) + '. So it came down after the last picture in our set that still shows it, and before this one was taken: pictures are taken weeks to months before Esri publishes them.'};
+  return {title:'A building in ' + v + ': no longer visible', text:'Footprint from ' + made + ', via Overture Maps, which still lists it. It stands out in the Esri picture published January 2020 and can no longer be told apart from the ground in any picture from the one published ' + MON.format(new Date(b.gt)) + '. A change in the picture, not proof of demolition: it most likely came down after the last picture in our set that still shows it and before this one was taken, and pictures are taken weeks to months before Esri publishes them.'};
 }
 function goneIn(v){
   var n = 0, all = 0;
@@ -484,17 +483,17 @@ function goneIn(v){
 VILLAGES.forEach(function(v){
   var p = D.places[v];
   // Gone out of every building there, standing and unclear included.
-  function words(){ var g = goneIn(v); return p.name + (g.n ? '\n' + g.n + ' of ' + g.every + ' buildings gone' : ''); }
+  function words(){ var g = goneIn(v); return p.name + (g.n ? '\n' + g.n + ' of ' + g.every + ' buildings no longer visible' : ''); }
   var top = -90;                                  // label above the village's northern edge, clear of its footprints
   D.buildings.forEach(function(b){ if(b.v === v){ for(var k = 1; k < b.p.length; k += 2){ top = Math.max(top, b.p[k]); } } });
   add({position:C.Cartesian3.fromDegrees(p.lon, top + 0.002, 30), label:label('', {plate:true, y:-14, near:new C.DistanceDisplayCondition(0, 140000), show:live(function(){ return layerOn('homes'); })})},
-    {title:p.name, text:function(){ var g = goneIn(v); return (PEOPLE[v] || 'A Howeitat village.') + ' Overture Maps lists ' + g.all + ' buildings here that are gone from later satellite pictures; ' + g.n + ' gone by the date shown.' + (p.note ? ' Place ' + p.note + '.' : ''); }}).label.text = live(words);
+    {title:p.name, text:function(){ var g = goneIn(v); return (PEOPLE[v] || 'A Howeitat village.') + ' Overture Maps lists ' + g.all + ' buildings here that are no longer visible in later satellite pictures; ' + g.n + ' by the date shown.' + (p.note ? ' Place ' + p.note + '.' : ''); }}).label.text = live(words);
 });
 
 // From afar the three villages share one label.
 function goneAll(){ var g = 0; D.buildings.forEach(function(b){ if(THREE.indexOf(b.v) >= 0 && b.k === 'erased' && now >= b.gt){ g++; } }); return g; }
 add({position:C.Cartesian3.fromDegrees(35.15, 28.06, 30), label:label('', {plate:true, col:'#ffd0cc', y:12, v:C.VerticalOrigin.TOP, near:new C.DistanceDisplayCondition(140000, 6e6), show:live(function(){ return layerOn('homes'); })})},
-  {title:'The three villages', text:'al-Khuraybah, Sharma and Gayal.'}).label.text = live(function(){ var g = goneAll(); return 'Howeitat villages' + (g ? ': ' + g.toLocaleString('en-US') + ' buildings gone' : ''); });
+  {title:'The three villages', text:'al-Khuraybah, Sharma and Gayal.'}).label.text = live(function(){ var g = goneAll(); return 'Howeitat villages' + (g ? ': ' + g.toLocaleString('en-US') + ' buildings no longer visible' : ''); });
 
 // Abdul Rahim al-Huwaiti: the mark stays once he is killed.
 var killedAt = byId('killed').t;
@@ -614,30 +613,6 @@ releases.forEach(function(e){
       {title:a.name + ': released', text:e.shown + '. Released, ALQST reports. Which prison he left is not published: the arrow starts where the UN letter last places him.'});
   });
 });
-
-// Execution sites: Saudi Arabia announces executions by region.
-var deathE = byId('death'), axeE = byId('axe');
-var EXEC_ABOUT = {deera:'Riyadh’s main square, where public beheadings took place until about 2019 (Wikipedia, citing Reuters). Executions are no longer recorded in public.',
-  xtabuk:'Executions are announced here: a man was executed in Tabuk region on 13 July 2026 (Okaz). The Howeitat men come from this region.',
-  xmecca:'Two men were executed in Mecca in October 2026 (Wikipedia, citing the BBC).', xeast:'Five men convicted of terrorism were executed in the Eastern Province in October 2026 (Khaleej Times).'};
-['deera', 'xtabuk', 'xmecca', 'xeast'].forEach(function(id){
-  var p = D.places[id];
-  mark(deathE, at(id, 60), 'exec', 'Executions: ' + p.name, 'exec', {title:'Execution site: ' + p.name, text:EXEC_ABOUT[id]}, {px:22, col:'#ffb3b8', near:new C.DistanceDisplayCondition(0, 6e6)});
-});
-// The likeliest place, if the sentences are carried out: five slow pulses
-// when its step comes, then only the label stays.
-var likely = at(axeE.likely, 60), DISC_PULSES = 5, DISC_MS = Math.PI * 600, discFrom = Infinity, discStep = null;
-scene.preRender.addEventListener(function(){
-  var e = events[eventAt(s)];
-  if(e === discStep){ return; }
-  discStep = e;
-  discFrom = e === axeE ? performance.now() + (follow ? FLY_S * 1000 : 0) : Infinity;
-});
-function discOn(){ var t = performance.now(); return layerOn('exec') && t >= discFrom && t < discFrom + DISC_PULSES * DISC_MS; }
-add({position:likely, ellipse:{semiMajorAxis:live(function(){ return 40000 + 25000 * Math.abs(Math.sin(performance.now() / 600)); }), semiMinorAxis:live(function(){ return 40000 + 25000 * Math.abs(Math.sin(performance.now() / 600)); }),
-  material:C.Color.fromCssColorString(COL.exec).withAlpha(0.35), outline:false, height:0, show:live(discOn)},
-  label:label('Likeliest place, if the sentences\nare carried out: our guess', {col:'#ffb3b8', plate:true, v:C.VerticalOrigin.TOP, y:22, near:new C.DistanceDisplayCondition(0, 6e6), show:live(function(){ return layerOn('exec') && grown(axeE) > 0; })})},
-  {title:'If the death sentences are carried out', text:axeE.text});
 
 // Deaths of people building NEOM: a gray diamond each, at an approximate place.
 D.deaths.forEach(function(x){
@@ -807,13 +782,13 @@ add({polyline:{positions:live(function(){ return [stretchPts[0], C.Cartesian3.le
   {title:'Hidden Marina: 2.4 km by 2030', text:'In 2024 only 2.4 km of the 170 km city was expected by 2030 (WSJ, BBC). That first phase is "Hidden Marina", at The Line’s Red Sea end, a marina complex under the mirrored facade, estimated at $140 billion (Business Insider, Global Construction Review, Feb 2025). Drawn from where the dug corridor meets the Gulf of Aqaba; its exact extent is not published.'});
 add({position:C.Cartesian3.fromRadians(stretchEnd.longitude, stretchEnd.latitude, 60), label:label('Hidden Marina: 2.4 km, all expected by 2030', {col:COL.stretch, plate:true, h:C.HorizontalOrigin.LEFT, x:12, y:0, v:C.VerticalOrigin.CENTER,
   near:new C.DistanceDisplayCondition(0, 160000), show:live(function(){ return layerOn('line') && grown(realityE) > 0.5; })})});
-// Rail tunnels: cancelled. Drawn as a dashed stretch; where they run is not published.
+// Rail tunnels: contracts terminated. Drawn as a dashed stretch; where they run is not published.
 var tunPts = arc(along(TUNNEL_SPAN[0]), along(TUNNEL_SPAN[1]), 0).map(function(p){ var c = C.Cartographic.fromCartesian(p); return C.Cartesian3.fromRadians(c.longitude, c.latitude, 60); });
 add({polyline:{positions:tunPts, width:5, arcType:C.ArcType.NONE, material:new C.PolylineDashMaterialProperty({color:C.Color.fromCssColorString(COL.tunnel), gapColor:C.Color.BLACK.withAlpha(0.6), dashLength:10}),
   show:live(function(){ return layerOn('line') && grown(tunE) > 0; })}},
-  {title:'Rail tunnels: cancelled', html:'<p>Two contracts to tunnel the train under The Line were cancelled: a 12.5 km tunnel by Hyundai E&amp;C, Samsung C&amp;T and Archirodon, ended 29 Dec 2025, and a second by FCC, China State Construction and Shibh Al-Jazira. Where they run is not published: the dashes are a placeholder.</p><ul><li>' + cite('zawya2026') + '</li><li>' + cite('meed2026') + '</li><li>' + cite('railpro2026') + '</li></ul>'});
-add({position:C.Cartesian3.fromDegrees(along(0.49)[0], along(0.49)[1] + 0.03, 60), label:label('Rail tunnels: cancelled', {col:COL.tunnel, plate:true, near:new C.DistanceDisplayCondition(20000, 1.2e6), show:live(function(){ return layerOn('line') && grown(tunE) > 0; })})});
-add({position:C.Cartesian3.fromDegrees(35.75, 28.62, 80), label:label('$50–64 billion spent.\nHalted.', {font:'700 22px Georgia,serif', col:COL.money, plate:true, near:new C.DistanceDisplayCondition(30000, 8e6), show:live(function(){ return layerOn('line') && grown(billE) > 0.2; })})});
+  {title:'Rail tunnels: contracts terminated', html:'<p>Two contracts to tunnel the train under The Line were terminated: a 12.5 km tunnel by Hyundai E&amp;C, Samsung C&amp;T and Archirodon, ended 29 Dec 2025, and a second by FCC, China State Construction and Shibh Al-Jazira. Where they run is not published: the dashes are a placeholder.</p><ul><li>' + cite('zawya2026') + '</li><li>' + cite('meed2026') + '</li><li>' + cite('railpro2026') + '</li></ul>'});
+add({position:C.Cartesian3.fromDegrees(along(0.49)[0], along(0.49)[1] + 0.03, 60), label:label('Rail tunnels: contracts terminated', {col:COL.tunnel, plate:true, near:new C.DistanceDisplayCondition(20000, 1.2e6), show:live(function(){ return layerOn('line') && grown(tunE) > 0; })})});
+add({position:C.Cartesian3.fromDegrees(35.75, 28.62, 80), label:label('NEOM: $64 billion spent.\nThe Line halted.', {font:'700 22px Georgia,serif', col:COL.money, plate:true, near:new C.DistanceDisplayCondition(30000, 8e6), show:live(function(){ return layerOn('line') && grown(billE) > 0.2; })})});
 // --- The count, top left ----------------------------------------------
 
 function tally(){
@@ -827,7 +802,7 @@ function tally(){
   D.deaths.forEach(function(x){ if(now >= day(x.date)){ builders += x.n || 1; } });
   var emptied = ['khuraybah', 'sharma', 'gayal', 'maqna'].filter(function(id){ var e = evictedBy(id); return e && now >= e.t; }).length;
   var letters = (now >= byId('letter1').t ? 1 : 0) + (now >= letter2.t ? 29 : 0);
-  var rows = [['Buildings gone', g ? g.toLocaleString('en-US') : '0', 'red'], ['Villages evicted', String(emptied), 'gold'], ['Killed resisting', now >= killedAt ? '1' : '0', 'red'],
+  var rows = [['Buildings no longer visible', g ? g.toLocaleString('en-US') : '0', 'red'], ['Villages evicted', String(emptied), 'gold'], ['Killed resisting', now >= killedAt ? '1' : '0', 'red'],
     ['Arrested (named by UN)', String(held), 'gold'], ['Sentenced to death', String(deaths), 'red'], ['Released', String(out), 'green'], ['Died building NEOM (reported)', String(builders), 'gray'], ['UN letters sent', String(letters), 'blue']];
   if(now >= billE.t){ rows.push(['Spent on NEOM', '$50–64 bn', 'gold']); }
   $('tally').innerHTML = rows.map(function(r){ return '<div><span>' + r[0] + '</span><b class="' + r[2] + '">' + r[1] + '</b></div>'; }).join('');
@@ -836,13 +811,12 @@ function tally(){
 // --- Layer list --------------------------------------------------------
 
 var LAYERS = [
-  ['homes', 'Buildings in the villages', [['gone', 'Gone from satellite pictures', COL.gone, 'dot'], ['stands', 'Still standing', COL.stands, 'dot'], ['unclear', 'Unclear in 2020', COL.unclear, 'dot']]],
+  ['homes', 'Buildings in the villages', [['gone', 'No longer visible in later pictures', COL.gone, 'dot'], ['stands', 'Still standing', COL.stands, 'dot'], ['unclear', 'Unclear in 2020', COL.unclear, 'dot']]],
   ['evict', 'Evictions', [[null, 'Told to leave', 'threat', 'img'], [null, 'Evicted', 'evict', 'img'], [null, 'Moved to', COL.reloc, 'sw'], [null, 'Relocation site', 'resettle', 'img']]],
   ['people', 'People', [[null, 'Killed', COL.killed, 'dot'], [null, 'Taken to prison', COL.arrest, 'sw'], [null, 'Prison', 'prison', 'img'], [null, 'Court', 'court', 'img'], [null, 'Released', '#9be564', 'sw']]],
-  ['exec', 'Executions', [[null, 'Where executions are announced', 'exec', 'img'], [null, 'Likeliest place, if carried out', COL.exec, 'dot']]],
   ['deaths', 'Died building NEOM', [[null, 'Worker or staff death, place approximate', 'death', 'img']]],
   ['letters', 'Letters', [[null, 'Letter from UN experts', COL.letter, 'sw'], [null, 'Saudi reply', COL.reply, 'sw'], [null, 'Letter from rights groups', COL.ngo, 'sw']]],
-  ['line', 'NEOM and The Line', [[null, 'Trench, reported 120 km', COL.cut, 'sw'], [null, 'Deepest cut, about 20 km', '#000', 'gash'], [null, '2.4 km expected by 2030', COL.stretch, 'sw'], [null, 'Rail tunnels, cancelled', COL.tunnel, 'sw'], [null, 'The Line, planned', COL.plan, 'sw'], [null, 'NEOM, approximate', COL.zone, 'sw']]],
+  ['line', 'NEOM and The Line', [[null, 'Trench, reported 120 km', COL.cut, 'sw'], [null, 'Deepest cut, about 20 km', '#000', 'gash'], [null, '2.4 km expected by 2030', COL.stretch, 'sw'], [null, 'Rail tunnels, contracts terminated', COL.tunnel, 'sw'], [null, 'The Line, planned', COL.plan, 'sw'], [null, 'NEOM, approximate', COL.zone, 'sw']]],
   ['places', 'Place names', []]];
 $('key').innerHTML = LAYERS.map(function(l){
   return '<label><input type="checkbox" data-layer="' + l[0] + '" checked> ' + l[1] + '</label><div class="cats">' + l[2].map(function(c){
@@ -1016,14 +990,14 @@ picker.setInputAction(onPoint, C.ScreenSpaceEventType.LEFT_CLICK);
 //
 // Every place a step is about, in story order. Picking one flies there and
 // lists its steps in Details, so readers can go through the story by place.
-var KIND_KM = {village:6, resettle:8, city:25, anchor:40, prison:3, court:2, fund:2, un:2, exec:25, hidden:25};
+var KIND_KM = {village:6, resettle:8, city:25, anchor:40, prison:3, court:2, fund:2, un:2, hidden:25};
 var PLACE_KM = {alqst:2}, PLACE_PITCH = -55, NOT_LISTED = {three:1};
 var byPlace = {}, placeOrder = [], reached = -1, placeNames = {};
 events.forEach(function(e, i){
   [].concat(e.focus || [], e.hl || []).forEach(function(id){
     var p = D.places[id];
     if(!p || NOT_LISTED[id]){ return; }
-    // Two ids for one name (Tabuk, and the executions announced in Tabuk) list once.
+    // Two ids for one name list once.
     if(placeNames[p.name] && placeNames[p.name] !== id){ id = placeNames[p.name]; }
     placeNames[p.name] = id;
     if(!byPlace[id]){ byPlace[id] = []; placeOrder.push(id); }

@@ -297,30 +297,6 @@
    "lon": 46.64,
    "kind": "court",
    "note": "shown in Riyadh; exact building not used"
-  },
-  "deera": {
-   "name": "Deera Square, Riyadh",
-   "lat": 24.6309,
-   "lon": 46.7118,
-   "kind": "exec"
-  },
-  "xtabuk": {
-   "name": "Tabuk",
-   "lat": 28.385,
-   "lon": 36.555,
-   "kind": "exec"
-  },
-  "xmecca": {
-   "name": "Mecca",
-   "lat": 21.4,
-   "lon": 39.85,
-   "kind": "exec"
-  },
-  "xeast": {
-   "name": "Eastern Province",
-   "lat": 26.43,
-   "lon": 50.1,
-   "kind": "exec"
   }
  },
  "firms": [
@@ -506,14 +482,6 @@
    "name": "Dezeen: Saudi Arabia denies NEOM abuses in reply to UN",
    "url": "https://www.dezeen.com/?p=1954455"
   },
-  "neomwiki": {
-   "name": "Wikipedia: NEOM",
-   "url": "https://en.wikipedia.org/wiki/Neom"
-  },
-  "linewiki": {
-   "name": "Wikipedia: The Line",
-   "url": "https://en.wikipedia.org/wiki/The_Line,_Saudi_Arabia"
-  },
   "archinect2026": {
    "name": "Archinect, reporting Semafor, May 2026",
    "url": "https://archinect.com/news/article/150546973/neom-halts-construction-of-the-line-until-after-2030"
@@ -646,22 +614,6 @@
    "name": "Railway Pro: Neom cancels Webuild high-speed line",
    "url": "https://www.railwaypro.com/wp/neom-cancels-high-speed-railway-built-by-webuild/"
   },
-  "okaz2026": {
-   "name": "Okaz: execution in Tabuk region, 13 Jul 2026 (Arabic)",
-   "url": "https://www.okaz.com.sa/local/na/2256788"
-  },
-  "khaleej2026": {
-   "name": "Khaleej Times: five executed for terrorism, Eastern Province, Oct 2026",
-   "url": "https://www.khaleejtimes.com/gulf/saudi-arabia-executes-convicted-terrorism-eastern-province"
-  },
-  "deerawiki": {
-   "name": "Wikipedia: Deera Square",
-   "url": "https://en.wikipedia.org/wiki/Deera_Square"
-  },
-  "cpwiki": {
-   "name": "Wikipedia: Capital punishment in Saudi Arabia",
-   "url": "https://en.wikipedia.org/wiki/Capital_punishment_in_Saudi_Arabia"
-  },
   "ytabuanas": {
    "name": "YouTube: Abu Anas al-Huwaiti, “The Howeitat against displacement in NEOM”, 2020",
    "url": "https://www.youtube.com/watch?v=0kt4fyZxsWc"
@@ -701,6 +653,30 @@
   "hrw2024": {
    "name": "Human Rights Watch, 4 Dec 2024: Die First, and I’ll Pay You Later",
    "url": "https://www.hrw.org/report/2024/12/04/die-first-and-ill-pay-you-later/saudi-arabias-giga-projects-built-widespread"
+  },
+  "pif2017": {
+   "name": "PIF press release, 24 Oct 2017: NEOM announced",
+   "url": "https://www.pif.gov.sa/fr/news-and-insights/press-releases/2017/neom-the-destination-for-the-future/"
+  },
+  "neom2021": {
+   "name": "NEOM newsroom, 10 Jan 2021: The Line announced",
+   "url": "https://neom.com/en-us/newsroom/hrh-prince-announces-the-line"
+  },
+  "ft2025": {
+   "name": "Financial Times: The Line (interactive), 2025",
+   "url": "https://ig.ft.com/saudi-neom-line/"
+  },
+  "heise2025": {
+   "name": "heise, 11 Nov 2025: Megaproject The Line has likely failed",
+   "url": "https://www.heise.de/en/news/Megaproject-The-Line-has-likely-failed-11074023.html"
+  },
+  "semafor2026halt": {
+   "name": "Semafor, 22 May 2026: NEOM halts work on The Line until after 2030",
+   "url": "https://www.semafor.com/article/05/22/2026/saudis-neom-halts-work-on-the-line-until-after-2030"
+  },
+  "sg2026pif": {
+   "name": "Saudi Gazette, Apr 2026: PIF governor: no projects cancelled in NEOM",
+   "url": "https://saudigazette.com.sa/article/660565"
   }
  },
  "events": [
@@ -737,7 +713,7 @@
    ],
    "img": "21485",
    "title": "Three villages",
-   "text": "al-Khuraybah, Sharma and Gayal: about 20,000 people, the UN was told. Each white dot is a building, from the open map Overture Maps.",
+   "text": "al-Khuraybah, Sharma and Gayal: about 20,000 people, a reported estimate the UN was given, not a count from the buildings. Each white dot is a building, from the open map Overture Maps.",
    "src": [
     "un2023",
     "overture"
@@ -776,7 +752,7 @@
    "title": "A $500 billion dream",
    "text": "In Riyadh, Crown Prince Mohammed bin Salman announces NEOM: a new region of futuristic cities, about the size of Belgium. The Howeitat villages are inside it.",
    "src": [
-    "neomwiki"
+    "pif2017"
    ],
    "hl": [
     "riyadh"
@@ -1163,9 +1139,9 @@
    ],
    "plan": true,
    "title": "The Line",
-   "text": "The Crown Prince unveils NEOM's centerpiece: a city in a straight line, 170 km long and 200 m wide, for 9 million people, with no cars. It runs right past the villages.",
+   "text": "The Crown Prince unveils NEOM's centerpiece: a belt of communities 170 km long, for a million people, with no cars or streets. It runs right past the villages. Designs shown in 2022 make it a 200 m wide wall for 9 million.",
    "src": [
-    "linewiki"
+    "neom2021"
    ]
   },
   {
@@ -1181,7 +1157,6 @@
    "title": "Digging starts",
    "text": "Earthworks begin. A trench is cut along the line, eventually about 120 km long, the Wall Street Journal reports. The deepest cut, at the western end by the Gulf of Aqaba, is about 20 km.",
    "src": [
-    "linewiki",
     "wsj2026vision",
     "measured"
    ],
@@ -1270,7 +1245,7 @@
   {
    "id": "death",
    "date": "2022-08-05",
-   "shown": "5 August 2022",
+   "shown": "August or October 2022",
    "chapter": "Sentences",
    "view": "kingdom",
    "focus": [
@@ -1284,7 +1259,7 @@
     "mahmoud": "35 years"
    },
    "title": "Sentenced to death",
-   "text": "The terrorism court in Riyadh sentences Shadly, Ibrahim and Atallah al-Huwaiti to death; ALQST dates it 2 October. Abdelnasser gets 27 years, Mahmoud 35. Their crime, the UN was told: speaking out against the evictions.",
+   "text": "The terrorism court in Riyadh sentences Shadly, Ibrahim and Atallah al-Huwaiti to death. The UN letter dates it 5 August 2022; ALQST, 2 October. Abdelnasser gets 27 years, Mahmoud 35. Their crime, the UN was told: speaking out against the evictions.",
    "src": [
     "un2023",
     "alqst2022"
@@ -1647,8 +1622,8 @@
   },
   {
    "id": "stop",
-   "date": "2025-09-16",
-   "shown": "16 September 2025",
+   "date": "2025-11-11",
+   "shown": "By November 2025",
    "chapter": "For nothing",
    "view": "trench",
    "focus": [
@@ -1656,9 +1631,10 @@
    ],
    "img": "3692",
    "title": "Work stops",
-   "text": "The fund suspends work on The Line, reports say. The 170 km city has none of its towers. What exists is the trench.",
+   "text": "Work on The Line has stopped, the Financial Times and heise report. The 170 km city has none of its towers. What exists is the trench.",
    "src": [
-    "linewiki"
+    "ft2025",
+    "heise2025"
    ],
    "hl": [
     "gayal"
@@ -1670,8 +1646,8 @@
    "shown": "December 2025",
    "chapter": "For nothing",
    "view": "line",
-   "title": "Tunnels cancelled",
-   "text": "NEOM ends the contract for a 12.5 km rail tunnel under The Line, held by Hyundai, Samsung and Archirodon. The second tunnel contract, with FCC and China State Construction, is cancelled too, and so is Webuild’s high-speed line to Oxagon.",
+   "title": "Tunnel contracts terminated",
+   "text": "NEOM ends the contract for a 12.5 km rail tunnel under The Line, held by Hyundai, Samsung and Archirodon. The second tunnel contract, with FCC and China State Construction, is terminated too, and so is Webuild’s high-speed line to Oxagon.",
    "src": [
     "zawya2026",
     "meed2026",
@@ -1687,7 +1663,7 @@
    "view": "region",
    "kind": "press",
    "title": "No skiing either",
-   "text": "Contracts are cancelled at Trojena, the $38 billion ski resort in the mountains, including a $5 billion dam 30% built.",
+   "text": "Contracts are terminated at Trojena, the $38 billion ski resort in the mountains, including a $5 billion dam 30% built.",
    "src": [
     "wsj2026ski",
     "wsj2026vision"
@@ -1716,8 +1692,10 @@
     "khuraybah"
    ],
    "title": "Halted until after 2030",
-   "text": "NEOM halts The Line until after 2030, Semafor reports. Saudi officials avoid the word “cancelled”.",
+   "text": "NEOM halts The Line until after 2030, Semafor reports. In April the wealth fund’s governor said no NEOM project had been cancelled, only postponed.",
    "src": [
+    "semafor2026halt",
+    "sg2026pif",
     "archinect2026"
    ]
   },
@@ -1734,33 +1712,9 @@
    ],
    "money": true,
    "title": "The bill",
-   "text": "$64 billion spent on NEOM so far, Semafor reports; others say $50 billion. Another $16 billion is set aside to pay contractors to walk away.",
+   "text": "$64 billion spent across NEOM so far, not only on The Line, Semafor reports. Another $16 billion is set aside to terminate contracts.",
    "src": [
-    "semafor2026",
-    "linewiki"
-   ]
-  },
-  {
-   "id": "axe",
-   "date": "2026-11-09",
-   "shown": "November 2026",
-   "chapter": "For nothing",
-   "view": "kingdom",
-   "title": "Where they could die",
-   "text": "Saudi Arabia executes by sword. In 2026 it announced executions in Tabuk, Mecca and the Eastern Province. If the Supreme Court agrees, the likeliest place is Tabuk region, home to the men: our guess.",
-   "src": [
-    "cpwiki",
-    "okaz2026",
-    "khaleej2026",
-    "deerawiki"
-   ],
-   "likely": "xtabuk",
-   "focus": [
-    "xtabuk",
-    "supreme"
-   ],
-   "hl": [
-    "xtabuk"
+    "semafor2026"
    ]
   },
   {
