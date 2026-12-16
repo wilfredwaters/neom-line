@@ -393,6 +393,100 @@ function label(text, o){
 var info = {};                                    // what pointing at an entity shows in Details
 function add(o, about){ var e = viewer.entities.add(o); if(about){ info[e.id] = about; } return e; }
 function layerOn(k){ return !off[k]; }
+
+// --- Labels never overlap ------------------------------------------------
+//
+// Several times a second the labels on screen are placed in turn. Each keeps
+// its spot if it is free, else stacks to the nearest free row above or below,
+// with a thin leader line back to its place. With none free it hides until
+// there is room. Labels only stack: one moved sideways loses its place.
+//
+//   ● [Bechtel]           ● [Bechtel]
+//   ●[BCG] overlap ──▶    ●─┐
+//                           [BCG]
+var PLACE_MS = 120, LABEL_GAP = 4, PAD_X = 7, PAD_Y = 5, lastPlace = 0;   // PAD: Cesium's label background padding
+var SLOTS = [[0, 0], [0, -1], [0, 1], [0, -2], [0, 2], [0, -3], [0, 3], [0, -4], [0, 4], [0, -5], [0, 5]];   // rows: [_, up or down]
+function labelSize(L, t){
+  var text = String(C.Property.getValueOrUndefined(L.text, t) || ''), px = +((C.Property.getValueOrUndefined(L.font, t) || '14px').match(/(\d+)px/) || [0, 14])[1];
+  var lines = text.split('\n'), w = Math.max.apply(null, lines.map(function(l){ return l.length; })) * px * 0.62;
+  return {w:w, h:lines.length * px * 1.25};
+}
+function labelBox(L, t, at, off, size){
+  var hO = C.Property.getValueOrDefault(L.horizontalOrigin, t, C.HorizontalOrigin.CENTER), vO = C.Property.getValueOrDefault(L.verticalOrigin, t, C.VerticalOrigin.CENTER);
+  var x = at.x + off.x, y = at.y + off.y;
+  x -= hO === C.HorizontalOrigin.RIGHT ? size.w : hO === C.HorizontalOrigin.CENTER ? size.w / 2 : 0;
+  y -= vO === C.VerticalOrigin.TOP ? 0 : vO === C.VerticalOrigin.CENTER ? size.h / 2 : size.h;
+  return {x:x - PAD_X, y:y - PAD_Y, w:size.w + 2 * PAD_X, h:size.h + 2 * PAD_Y};
+}
+// The panels drawn over the map count as taken: no label goes under them.
+var OVER_IDS = ['clock', 'places', 'tally', 'nav', 'tools'];
+function overlays(){
+  var box = viewer.container.getBoundingClientRect();
+  return OVER_IDS.map(function(id){ return $(id); }).filter(function(el){ return el && el.offsetParent; }).map(function(el){
+    var r = el.getBoundingClientRect();
+    return {x:r.left - box.left, y:r.top - box.top, w:r.width, h:r.height};
+  });
+}
+function hits(a, b){ return a.x < b.x + b.w + LABEL_GAP && b.x < a.x + a.w + LABEL_GAP && a.y < b.y + b.h + LABEL_GAP && b.y < a.y + a.h + LABEL_GAP; }
+function placeLabels(){
+  var t = viewer.clock.currentTime, cam = scene.camera.positionWC, taken = overlays();
+  viewer.entities.values.forEach(function(ent){
+    var L = ent.label;
+    if(!L){ return; }
+    var p = ent._place;
+    if(!p){
+      // First visit: keep the label's own show and offset, and add ours.
+      var own = L.show, base = C.Property.getValueOrDefault(L.pixelOffset, t, new C.Cartesian2(0, 0));
+      p = ent._place = {own:own, base:C.Cartesian2.clone(base), slot:0, hide:false};
+      L.show = new C.CallbackProperty(function(time){ return C.Property.getValueOrDefault(own, time, true) && !p.hide; }, false);
+    }
+    var pos = ent.position && ent.position.getValue(t), dd = C.Property.getValueOrUndefined(L.distanceDisplayCondition, t);
+    if(!pos || !C.Property.getValueOrDefault(p.own, t, true)){ return; }
+    var dist = C.Cartesian3.distance(cam, pos);
+    if(dd && (dist < dd.near || dist > dd.far)){ return; }
+    var at = C.SceneTransforms.worldToWindowCoordinates(scene, pos);
+    if(!at){ return; }
+    var size = labelSize(L, t), order = [p.slot].concat(SLOTS.map(function(x, i){ return i; }).filter(function(i){ return i !== p.slot; }));
+    var got = -1, box;
+    for(var k = 0; k < order.length && got < 0; k++){
+      var sl = SLOTS[order[k]], off = {x:p.base.x, y:p.base.y + sl[1] * (size.h + 2 * PAD_Y + LABEL_GAP)};
+      box = labelBox(L, t, at, off, size);
+      if(!taken.some(function(b){ return hits(box, b); })){ got = order[k]; }
+    }
+    p.hide = got < 0;
+    if(got < 0){ return; }
+    taken.push(box);
+    p.box = {dy:box.y - at.y, dx:box.x - at.x, w:box.w, h:box.h, col:C.Property.getValueOrUndefined(L.fillColor, t)};
+    if(got !== p.slot || !L._placed){
+      p.slot = got; L._placed = true;
+      L.pixelOffset = new C.Cartesian2(p.base.x, p.base.y + SLOTS[got][1] * (size.h + 2 * PAD_Y + LABEL_GAP));
+    }
+  });
+}
+// Leader lines, on a canvas over the map, redrawn every frame.
+var leaders = document.createElement('canvas');
+leaders.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:1';
+viewer.container.appendChild(leaders);
+function drawLeaders(){
+  var w = viewer.container.clientWidth, h = viewer.container.clientHeight, r = window.devicePixelRatio || 1, t = viewer.clock.currentTime;
+  if(leaders.width !== w * r || leaders.height !== h * r){ leaders.width = w * r; leaders.height = h * r; leaders.style.width = w + 'px'; leaders.style.height = h + 'px'; }
+  var g = leaders.getContext('2d');
+  g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); g.lineWidth = 1.5;
+  viewer.entities.values.forEach(function(ent){
+    var p = ent._place;
+    if(!p || !p.slot || p.hide || !p.box || !ent.label.show.getValue(t)){ return; }
+    var pos = ent.position.getValue(t), at = pos && C.SceneTransforms.worldToWindowCoordinates(scene, pos);
+    if(!at){ return; }
+    var b = p.box, y = b.dy < 0 ? at.y + b.dy + b.h : at.y + b.dy, x = Math.max(at.x + b.dx, Math.min(at.x, at.x + b.dx + b.w));
+    g.strokeStyle = b.col ? b.col.toCssColorString() : '#fff';
+    g.beginPath(); g.moveTo(at.x, at.y); g.lineTo(x, y); g.stroke();
+  });
+}
+scene.postRender.addEventListener(function(){
+  var ms = performance.now();
+  if(ms - lastPlace >= PLACE_MS){ lastPlace = ms; placeLabels(); }
+  drawLeaders();
+});
 // Labels draw over everything, so anything on the far side of the Earth is hidden.
 var eye = null;
 scene.preRender.addEventListener(function(sc){ eye = new C.EllipsoidalOccluder(C.Ellipsoid.WGS84, sc.camera.positionWC); });
@@ -770,6 +864,7 @@ function replyHtml(r){ return r ? r.g.map(function(g){ return '<a href="' + UN_R
 // Geneva to it, while the replies are told: the letter went, nothing came back.
 var NOREPLY = C.Color.fromCssColorString(COL.noreply);
 function silentNow(){ return replies === cur(); }
+
 function noReplyAt(lon, lat, words, about, own){
   var pos = C.Cartesian3.fromDegrees(lon, lat);
   var seen = live(function(){ return layerOn('letters') && now >= replies.t && facing(pos); });
