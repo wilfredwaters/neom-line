@@ -1178,7 +1178,16 @@ function listPlaces(){
   [].concat(e.focus || [], e.hl || []).forEach(function(id){ here[placeNames[(D.places[id] || {}).name] || id] = 1; });
   Array.prototype.forEach.call(box.children, function(b){ b.setAttribute('aria-current', !!here[b.dataset.id]); });
 }
-$('placeList').addEventListener('click', function(ev){ var b = ev.target.closest('button'); if(b){ goPlace(b.dataset.id); } });
+$('placeList').addEventListener('click', function(ev){ var b = ev.target.closest('button'); if(b){ clearTimeout(hoverPlace); goPlace(b.dataset.id); } });
+// Pointing at a name does the same after a short rest, so sweeping down the
+// list does not send the camera to every place on the way.
+var HOVER_PLACE_MS = 250, hoverPlace = 0;
+$('placeList').addEventListener('mouseover', function(ev){
+  var b = ev.target.closest('button');
+  clearTimeout(hoverPlace);
+  if(b && lastPick !== 'place:' + b.dataset.id){ hoverPlace = setTimeout(function(){ goPlace(b.dataset.id); }, HOVER_PLACE_MS); }
+});
+$('placeList').addEventListener('mouseleave', function(){ clearTimeout(hoverPlace); });
 $('placesBtn').onclick = function(){
   var open = $('placeList').hidden;
   $('placeList').hidden = !open;
