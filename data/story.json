@@ -155,6 +155,12 @@
    "lon": -37,
    "km": 6500,
    "pitch": -90
+  },
+  "replies_europe": {
+   "lat": 46.2265,
+   "lon": 6.1406,
+   "km": 2900,
+   "pitch": -90
   }
  },
  "places": {
@@ -1638,9 +1644,9 @@
      "lon": 85
     },
     {
-     "view": "tour_europe",
+     "view": "replies_europe",
      "at": 0.25,
-     "lon": 20
+     "lon": 6.1406
     },
     {
      "view": "repliesusa",
