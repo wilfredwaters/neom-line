@@ -137,6 +137,18 @@
    "lon": 35.85,
    "km": 16000,
    "pitch": -90
+  },
+  "ngo_east": {
+   "lat": 20,
+   "lon": 15,
+   "km": 14000,
+   "pitch": -90
+  },
+  "ngo_world": {
+   "lat": 25,
+   "lon": -40,
+   "km": 17000,
+   "pitch": -90
   }
  },
  "places": {
@@ -1099,7 +1111,7 @@
    "view": "london",
    "kind": "ngo",
    "title": "Consultants asked to speak",
-   "text": "Rights groups led by ALQST, based in London, write to NEOM’s consultants: Boston Consulting Group in Boston, and McKinsey and Oliver Wyman in London. Condemn the abuses, or step back. Only one firm replied, ALQST says, and none stepped back.",
+   "text": "Twelve rights groups led by ALQST, based in London, write to NEOM’s consultants: Boston Consulting Group in Boston, and McKinsey and Oliver Wyman in London. Condemn the abuses, or step back. Only one firm replied, ALQST says, and none stepped back.",
    "src": [
     "alqstletter2020",
     "alqst2023report"
@@ -1134,10 +1146,103 @@
    "hl": [
     "alqst"
    ],
-   "then": {
-    "view": "atlantic",
-    "at": 0.45
-   }
+   "signers": [
+    {
+     "org": "Americans for Democracy and Human Rights in Bahrain (ADHRB)",
+     "short": "ADHRB",
+     "city": "Washington",
+     "lat": 38.9072,
+     "lon": -77.0369
+    },
+    {
+     "org": "Cairo Institute for Human Rights Studies (CIHRS)",
+     "short": "CIHRS",
+     "city": "Tunis",
+     "lat": 36.8065,
+     "lon": 10.1815
+    },
+    {
+     "org": "CIVICUS",
+     "short": "CIVICUS",
+     "city": "Johannesburg",
+     "lat": -26.2041,
+     "lon": 28.0473
+    },
+    {
+     "org": "CODEPINK",
+     "short": "CODEPINK",
+     "city": "Venice, Los Angeles",
+     "lat": 33.985,
+     "lon": -118.4695
+    },
+    {
+     "org": "European Centre for Democracy and Human Rights (ECDHR)",
+     "short": "ECDHR",
+     "city": "Brussels",
+     "lat": 50.8503,
+     "lon": 4.3517
+    },
+    {
+     "org": "European-Saudi Organisation for Human Rights (ESOHR)",
+     "short": "ESOHR",
+     "city": "Berlin",
+     "lat": 52.52,
+     "lon": 13.405
+    },
+    {
+     "org": "Freedom Forward",
+     "short": "Freedom Forward",
+     "city": "Washington",
+     "lat": 38.9072,
+     "lon": -77.0369
+    },
+    {
+     "org": "Gulf Centre for Human Rights (GCHR)",
+     "short": "GCHR",
+     "city": "Beirut",
+     "lat": 33.8938,
+     "lon": 35.5018
+    },
+    {
+     "org": "International Service for Human Rights (ISHR)",
+     "short": "ISHR",
+     "city": "Geneva",
+     "lat": 46.2044,
+     "lon": 6.1432
+    },
+    {
+     "org": "Just Foreign Policy",
+     "short": "Just Foreign Policy",
+     "city": "Washington",
+     "lat": 38.9072,
+     "lon": -77.0369
+    },
+    {
+     "org": "MENA Rights Group",
+     "short": "MENA Rights Group",
+     "city": "Geneva",
+     "lat": 46.2044,
+     "lon": 6.1432
+    }
+   ],
+   "tour": [
+    {
+     "view": "london",
+     "at": 0,
+     "lon": -0.14
+    },
+    {
+     "view": "ngo_east",
+     "at": 0.3,
+     "lon": 15
+    },
+    {
+     "view": "ngo_world",
+     "at": 0.62,
+     "lon": -40
+    }
+   ],
+   "min_s": 24
   },
   {
    "id": "letter1",

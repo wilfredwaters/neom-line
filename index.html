@@ -768,11 +768,13 @@ function replyHtml(r){ return r ? r.g.map(function(g){ return '<a href="' + UN_R
 // Geneva to it, while the replies are told: the letter went, nothing came back.
 var NOREPLY = C.Color.fromCssColorString(COL.noreply);
 function silentNow(){ return replies === cur(); }
-function noReplyAt(lon, lat, words, about){
+function noReplyAt(lon, lat, words, about, own){
   var pos = C.Cartesian3.fromDegrees(lon, lat);
   var seen = live(function(){ return layerOn('letters') && now >= replies.t && facing(pos); });
   add({position:pos, point:{pixelSize:20, color:C.Color.TRANSPARENT, outlineColor:live(function(){ return silentNow() || allLit() ? NOREPLY : OLD_COL; }), outlineWidth:3, disableDepthTestDistance:Infinity, show:seen},
-    label:words ? label(words, {font:'600 12px sans-serif', col:'#ff8a80', plate:true, v:C.VerticalOrigin.TOP, y:14, near:new C.DistanceDisplayCondition(0, 6e7), show:live(function(){ return seen.getValue() && silentNow(); })}) : undefined}, about);
+    label:words ? label(words, {font:'600 12px sans-serif', col:'#ff8a80', plate:true, v:C.VerticalOrigin.TOP, y:14, near:new C.DistanceDisplayCondition(own ? 2e6 : 0, 6e7), show:live(function(){ return seen.getValue() && silentNow(); })}) : undefined}, about);
+  // Close up, each ring names its own recipient.
+  if(own){ add({position:pos, label:label('No reply: ' + own, {font:'600 12px sans-serif', col:'#ff8a80', plate:true, v:C.VerticalOrigin.TOP, y:14, near:new C.DistanceDisplayCondition(0, 2e6), show:live(function(){ return seen.getValue() && silentNow(); })})}, about); }
   add({polyline:{positions:arc(ll('geneva'), [lon, lat], ARC_RISE * 1.25), width:5, arcType:C.ArcType.NONE,   // above the letters, so it shows at the end
     material:new C.PolylineDashMaterialProperty({color:NOREPLY, gapColor:C.Color.TRANSPARENT, dashLength:14}),
     show:live(function(){ return layerOn('letters') && (silentNow() || allLit()); })}}, about);   // kept at the end: who never answered
@@ -797,7 +799,7 @@ Object.keys(places2).forEach(function(c){
   });
   // Those with no reply on record: one ring each, the city's names on the first.
   var silent = to.filter(function(t){ return !t.who.reply; });
-  silent.forEach(function(t, j){ noReplyAt(t.who.lon, t.who.lat, j ? '' : 'No reply: ' + silent.map(function(x){ return x.name; }).join(', '), t.about); });
+  silent.forEach(function(t, j){ noReplyAt(t.who.lon, t.who.lat, j ? '' : 'No reply: ' + silent.map(function(x){ return x.name; }).join(', '), t.about, silent.length > 1 ? t.name : ''); });
   function lit(){ return letter2 === cur() || replies === cur() && to.some(function(t){ return t.who.reply; }) || allLit() || lines.indexOf(hover) >= 0 || dots.indexOf(hover) >= 0; }
   var words = c + ': ' + [k.state ? k.state.name.replace(/^the /, '') + ' govt' : '', k.firms.length ? (k.firms.length > 1 ? k.firms.length + ' firms' : k.firms[0].name) : ''].filter(Boolean).join(' + ');
   var blue = C.Color.fromCssColorString(COL.letter);
@@ -834,7 +836,6 @@ add({position:at('geneva'), point:{pixelSize:10, color:C.Color.fromCssColorStrin
 // Each arc rises in proportion to its own length: a few streets across London
 // stay low. With `then`, the near firms are drawn while the camera is close,
 // the `late` ones after it pulls back.
-var NEAR_DONE = 0.8;   // the near arcs finish by this share of the close-up
 var NGO_RISE = 0.12;   // peak height as a share of the longest arc's length
 function arcPeak(a, b, peak){
   var g = new C.EllipsoidGeodesic(C.Cartographic.fromDegrees(a[0], a[1]), C.Cartographic.fromDegrees(b[0], b[1])), pts = [];
@@ -850,17 +851,44 @@ var ALQST_FROM = byId('firms2020'), ALQST_AT = at('alqst');
 add({position:ALQST_AT, point:{pixelSize:9, color:C.Color.fromCssColorString(COL.ngo), outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity, show:live(function(){ return layerOn('letters') && grown(ALQST_FROM) > 0 && facing(ALQST_AT); })},
   label:label('ALQST, London', {font:'600 12px sans-serif', col:'#ffe3a3', plate:true, y:-30, near:new C.DistanceDisplayCondition(0, 2e7), show:live(function(){ return layerOn('letters') && grown(ALQST_FROM) > 0 && facing(ALQST_AT); })})},
   {title:'ALQST for Human Rights', html:'<p>Saudi rights group founded in 2014. Registered office: Devon House, 167–169 Great Portland Street, London. It led the 2020 letters to NEOM’s consultants and has reported on the Howeitat evictions, trials and death sentences.</p><p><a href="https://find-and-update.company-information.service.gov.uk/company/09093387" target="_blank" rel="noopener">Companies House</a></p>'});
+// Every signatory writes: an arc from its headquarters city to each firm.
+// On a toured step, ALQST's letters across London draw close up, the rest of
+// Europe, Africa and the Middle East from afar, and every arc to the Americas
+// or from them over the Atlantic last, so both ends are always in view.
+function ngoStop(e, sender, x){ return x.late || sender.lon < -30 ? 2 : sender.alqst ? 0 : 1; }
+function stopWin(e, i){ var a = e.tour[i].at, b = i + 1 < e.tour.length ? e.tour[i + 1].at : 1; return [a + 0.08 * (b - a), a + 0.75 * (b - a)]; }
 events.forEach(function(e){
-  var to = e.ngoletters || [], from = ll('alqst');
+  var to = e.ngoletters || [];
   if(!to.length){ return; }
-  var split = e.then ? e.then.at : 0;
-  to.forEach(function(x){
-    var peak = NGO_RISE * geoDist(from, [x.lon, x.lat]), win = !split ? null : x.late ? [split, split + (1 - split) * GROW_SHARE] : [0, split * NEAR_DONE];
-    var where = C.Cartesian3.fromDegrees(x.lon, x.lat), about = {title:x.to, html:'<p>' + esc(e.shown + ': ' + e.text) + '</p><p>' + [].concat(e.src).map(cite).join(' · ') + '</p>'};
+  var senders = [{short:'ALQST', org:'ALQST for Human Rights', city:'London', lon:ll('alqst')[0], lat:ll('alqst')[1], alqst:true}].concat(e.signers || []);
+  var byCity = {};
+  senders.forEach(function(g){ (byCity[g.city] = byCity[g.city] || []).push(g); });
+  var signedBy = '<p>Signed by ' + senders.length + ' groups: ' + senders.map(function(g){ return esc(g.org) + ' (' + esc(g.city) + ')'; }).join(', ') + '. Each is placed at its headquarters city.</p>';
+  var about = {title:'Open letter, ' + e.shown, html:'<p>' + esc(e.shown + ': ' + e.text) + '</p>' + signedBy + '<p>' + [].concat(e.src).map(cite).join(' · ') + '</p>'};
+  senders.forEach(function(g){
+    var j = byCity[g.city].indexOf(g);   // groups in one city part on the way
+    to.forEach(function(x){
+      var peak = NGO_RISE * geoDist([g.lon, g.lat], [x.lon, x.lat]) * (1 + 0.18 * j);
+      var win = e.tour ? stopWin(e, ngoStop(e, g, x)) : null;
+      arrow(e, arcPeak([g.lon, g.lat], [x.lon, x.lat], peak), COL.ngo, 'letters', 8, about, win);
+    });
+  });
+  // The signatories' cities, ALQST's office excepted (marked above).
+  Object.keys(byCity).forEach(function(c){
+    var gs = byCity[c].filter(function(g){ return !g.alqst; });
+    if(!gs.length){ return; }
+    var where = C.Cartesian3.fromDegrees(gs[0].lon, gs[0].lat), win = e.tour ? stopWin(e, ngoStop(e, gs[0], {})) : null;
     var seen = live(function(){ return layerOn('letters') && drawn(e, win) > 0 && facing(where); });
-    arrow(e, arcPeak(from, [x.lon, x.lat], peak), COL.ngo, 'letters', 8, about, win);
     add({position:where, point:{pixelSize:8, color:C.Color.fromCssColorString(COL.ngo), outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity, show:seen},
-      label:label(x.to, {font:'600 12px sans-serif', col:'#ffe3a3', plate:true, h:x.left ? C.HorizontalOrigin.RIGHT : C.HorizontalOrigin.LEFT, x:x.left ? -10 : 10, y:x.y || 0, v:C.VerticalOrigin.CENTER, near:new C.DistanceDisplayCondition(0, 6e7), show:live(function(){ return layerOn('letters') && events[eventAt(s)] === e && facing(where); })})}, about);
+      label:label(c + ': ' + gs.map(function(g){ return g.short; }).join(', '), {font:'600 12px sans-serif', col:'#ffe3a3', plate:true, y:-16, near:new C.DistanceDisplayCondition(0, 6e7), show:live(function(){ return seen.getValue() && events[eventAt(s)] === e; })})},
+      {title:'Signed in ' + c, html:'<ul>' + gs.map(function(g){ return '<li>' + esc(g.org) + '</li>'; }).join('') + '</ul>' + about.html});
+  });
+  // The firms written to.
+  to.forEach(function(x){
+    var where = C.Cartesian3.fromDegrees(x.lon, x.lat), win = e.tour ? stopWin(e, x.late ? 2 : 0) : null;
+    var seen = live(function(){ return layerOn('letters') && drawn(e, win) > 0 && facing(where); });
+    add({position:where, point:{pixelSize:8, color:C.Color.fromCssColorString(COL.ngo), outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity, show:seen},
+      label:label(x.to, {font:'600 12px sans-serif', col:'#ffe3a3', plate:true, h:x.left ? C.HorizontalOrigin.RIGHT : C.HorizontalOrigin.LEFT, x:x.left ? -10 : 10, y:x.y || 0, v:C.VerticalOrigin.CENTER, near:new C.DistanceDisplayCondition(0, 6e7), show:live(function(){ return layerOn('letters') && events[eventAt(s)] === e && facing(where); })})}, {title:x.to, html:about.html});
   });
 });
 
