@@ -252,7 +252,7 @@ var PHONE_PX = 700, SNAPS = [0.3, 0.52, 0.8], MAP_MIN = 0.15, MAP_MAX = 0.9, TAP
 var STEPS = 64, ARC_RISE = 0.18;
 // Eviction colors follow the Phnom Penh map: threat purple, eviction orange,
 // relocation site yellow star, the move itself a line to the star.
-var COL = {gone:'#ff3b30', goneBefore:'#8e2a22', stands:'#ffffff', unclear:'#8a8f96', arrest:'#d0a2ff', letter:'#6db3ff', reply:'#b0b0b0', ngo:'#f6bd60',
+var COL = {gone:'#ff3b30', goneBefore:'#8e2a22', stands:'#ffffff', unclear:'#8a8f96', arrest:'#d0a2ff', letter:'#6db3ff', reply:'#f28cc0', ngo:'#f6bd60',
   plan:'#ffffff', cut:'#ff6a00', killed:'#ff3b30', zone:'#ffb703', money:'#ffb703',
   threat:'#b388ff', evict:'#ff7a1a', resettle:'#ffd166', reloc:'#3dd6c6', prison:'#d0a2ff', court:'#e9d8a6', death:'#b8bcc2', tunnel:'#ff9e6b', stretch:'#7cf2ff'};
 var LINE_PLAN = [[34.664, 28.159], [36.39, 28.002]];                    // the 170 km city as planned
@@ -740,19 +740,29 @@ var letter2 = byId('letter2'), places2 = {};
 function cityOf(name, lon, lat){ return places2[name] = places2[name] || {name:name, lon:lon, lat:lat, state:null, firms:[]}; }
 D.states.forEach(function(st){ cityOf(st.city, st.lon, st.lat).state = st; });
 D.firms.forEach(function(f){ cityOf(f.city, f.lon, f.lat).firms.push(f); });
+// A reply to the UN, where one came: a link to it, with the date the UN received it.
+var UN_REPLY = 'https://spcommreports.ohchr.org/TMResultsBase/DownLoadFile?gId=', replies = byId('replies');
+var REPLY_DAY = new Intl.DateTimeFormat('en-GB', {timeZone:'UTC', day:'numeric', month:'short', year:'numeric'});
+function replyHtml(r){ return r ? r.g.map(function(g){ return '<a href="' + UN_REPLY + g + '" target="_blank" rel="noopener">Reply, received ' + REPLY_DAY.format(new Date(r.date)) + '</a>'; }).join(' · ') : '<span class="lbl">No reply on the UN’s record</span>'; }
 function cityHtml(k){
-  return '<p>On 28 April 2023 UN experts wrote to:</p><ul>' + (k.state ? '<li>' + letterLink(k.state.g, 'the government of ' + k.state.name + ' (' + k.state.ref + ')') + '<br><span class="lbl">' + esc(k.state.where) + '</span></li>' : '')
-    + k.firms.map(function(f){ return '<li>' + letterLink(f.g, f.name) + '<br><span class="lbl">' + esc(f.where) + '</span></li>'; }).join('') + '</ul><p class="lbl">A letter asks questions; it is not a finding. Each link opens the letter, a PDF on the UN site. Governments are placed at their foreign ministry, firms at their headquarters in 2023.</p>';
+  return '<p>On 28 April 2023 UN experts wrote to:</p><ul>' + (k.state ? '<li>' + letterLink(k.state.g, 'the government of ' + k.state.name + ' (' + k.state.ref + ')') + '<br><span class="lbl">' + esc(k.state.where) + '</span><br>' + replyHtml(k.state.reply) + '</li>' : '')
+    + k.firms.map(function(f){ return '<li>' + letterLink(f.g, f.name) + '<br><span class="lbl">' + esc(f.where) + '</span><br>' + replyHtml(f.reply) + '</li>'; }).join('') + '</ul><p class="lbl">A letter asks questions; it is not a finding. Each link opens the letter, a PDF on the UN site. Governments are placed at their foreign ministry, firms at their headquarters in 2023.</p>';
 }
 Object.keys(places2).forEach(function(c){
   var k = places2[c], about = {title:c, html:cityHtml(k)};
   // One arc per letter, each to its recipient's own address: the government's
   // foreign ministry or the firm's headquarters. Arcs to one city rise higher
   // each time, so they part on the way.
-  var to = (k.state ? [{who:k.state, name:k.state.name.replace(/^the /, '') + ' government', gov:true, about:{title:'UN letter to the government of ' + k.state.name, html:'<p>' + letterLink(k.state.g, 'the government of ' + k.state.name + ' (' + k.state.ref + ')') + '</p><p class="lbl">' + esc(k.state.where) + '</p>'}}] : [])
-    .concat(k.firms.map(function(f){ return {who:f, name:f.name, about:{title:'UN letter to ' + f.name, html:'<p>' + letterLink(f.g, f.name) + '</p><p class="lbl">' + esc(f.where) + '</p>'}}; }));
+  var to = (k.state ? [{who:k.state, name:k.state.name.replace(/^the /, '') + ' government', gov:true, about:{title:'UN letter to the government of ' + k.state.name, html:'<p>' + letterLink(k.state.g, 'the government of ' + k.state.name + ' (' + k.state.ref + ')') + '</p><p class="lbl">' + esc(k.state.where) + '</p><p>' + replyHtml(k.state.reply) + '</p>'}}] : [])
+    .concat(k.firms.map(function(f){ return {who:f, name:f.name, about:{title:'UN letter to ' + f.name, html:'<p>' + letterLink(f.g, f.name) + '</p><p class="lbl">' + esc(f.where) + '</p><p>' + replyHtml(f.reply) + '</p>'}}; }));
   var lines = to.map(function(t, j){ return arrow(letter2, arc(ll('geneva'), [t.who.lon, t.who.lat], ARC_RISE * (1 + 0.4 * j)), COL.letter, 'letters', 0, t.about); }), dots = [];
-  function lit(){ return letter2 === cur() || allLit() || lines.indexOf(hover) >= 0 || dots.indexOf(hover) >= 0; }
+  // Replies fly back to Geneva, lower than the letters so the two stay apart.
+  to.forEach(function(t, j){
+    var r = t.who.reply;
+    // Replies from the Americas draw after the camera turns to the Atlantic.
+    if(r){ lines.push(arrow(replies, arc([t.who.lon, t.who.lat], ll('geneva'), ARC_RISE * 0.55 * (1 + 0.4 * j)), COL.reply, 'letters', 0, {title:t.name + ' replies to the UN', html:'<p>' + replyHtml(r) + '</p><p class="lbl">' + esc(t.who.where) + '</p>'}, t.who.lon < -30 ? [replies.then.at + 0.05, 0.95] : [0, replies.then.at - 0.05])); }
+  });
+  function lit(){ return letter2 === cur() || replies === cur() && to.some(function(t){ return t.who.reply; }) || allLit() || lines.indexOf(hover) >= 0 || dots.indexOf(hover) >= 0; }
   var words = c + ': ' + [k.state ? k.state.name.replace(/^the /, '') + ' govt' : '', k.firms.length ? (k.firms.length > 1 ? k.firms.length + ' firms' : k.firms[0].name) : ''].filter(Boolean).join(' + ');
   var blue = C.Color.fromCssColorString(COL.letter);
   // A dot at each address. From afar the first names the city; close up each names its recipient.
@@ -774,7 +784,7 @@ events.forEach(function(e){
     if(!LETTER_TO[k]){ return; }
     arrow(e, arc(ll('geneva'), ll(LETTER_TO[k])), COL.letter, 'letters', 11, {title:'UN letter to the ' + SAU_LETTERS[k].t.split(',')[0], html:'<p>' + letterLink(SAU_LETTERS[k].g, SAU_LETTERS[k].t) + '</p>'}, null, [null, SAU_LETTERS[k].t.split(',')[0]]);
   });
-  if(e.reply){ arrow(e, arc(ll('riyadh'), ll('geneva'), 0.1), COL.reply, 'letters', 9, {title:'Saudi Arabia replies', text:'27 pages rejecting the experts’ concerns (ALQST, Dezeen).'}, null, ['Saudi government, Riyadh', null]); }
+  if(e.reply){ arrow(e, arc(ll('riyadh'), ll('geneva'), 0.1), COL.reply, 'letters', 9, {title:'Saudi Arabia replies', html:'<p>27 pages rejecting the experts’ concerns (ALQST, Dezeen).</p><p>' + replyHtml({date:'2023-06-26', g:[37585]}) + ' · ' + replyHtml({date:'2023-07-10', g:[37607]}) + '</p>'}, null, ['Saudi government, Riyadh', null]); }
 });
 add({position:at('geneva'), point:{pixelSize:10, color:C.Color.fromCssColorString(COL.letter), outlineColor:C.Color.WHITE, outlineWidth:2, disableDepthTestDistance:Infinity, show:live(function(){ return layerOn('letters') && grown(byId('letter1')) > 0; })},
   label:label('UN experts, Geneva', {col:'#cfe6ff', plate:true, near:new C.DistanceDisplayCondition(5e5, 6e7), show:live(function(){ return layerOn('letters') && grown(byId('letter1')) > 0; })})},
@@ -944,7 +954,7 @@ var LAYERS = [
   ['evict', 'Evictions', [[null, 'Told to leave', 'threat', 'img'], [null, 'Evicted', 'evict', 'img'], [null, 'Moved to', COL.reloc, 'sw'], [null, 'Relocation site', 'resettle', 'img']]],
   ['people', 'People', [[null, 'Killed', COL.killed, 'dot'], [null, 'Taken to prison', COL.arrest, 'sw'], [null, 'Prison', 'prison', 'img'], [null, 'Court', 'court', 'img'], [null, 'Released', '#9be564', 'sw']]],
   ['deaths', 'Died building NEOM', [[null, 'Worker or staff death, place approximate', 'death', 'img']]],
-  ['letters', 'Letters', [[null, 'Letter from UN experts', COL.letter, 'sw'], [null, 'Saudi reply', COL.reply, 'sw'], [null, 'Letter from rights groups', COL.ngo, 'sw']]],
+  ['letters', 'Letters', [[null, 'Letter from UN experts', COL.letter, 'sw'], [null, 'Reply to the UN', COL.reply, 'sw'], [null, 'Letter from rights groups', COL.ngo, 'sw']]],
   ['line', 'NEOM and The Line', [[null, 'Trench, reported 120 km', COL.cut, 'sw'], [null, 'Deepest cut, about 20 km', '#000', 'gash'], [null, '2.4 km expected by 2030', COL.stretch, 'sw'], [null, 'Rail tunnels, contracts terminated', COL.tunnel, 'sw'], [null, 'The Line, planned', COL.plan, 'sw'], [null, 'NEOM, approximate', COL.zone, 'sw']]],
   ['places', 'Place names', []]];
 $('key').innerHTML = LAYERS.map(function(l){

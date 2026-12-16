@@ -101,6 +101,12 @@
    "lon": -0.142,
    "km": 4.5,
    "pitch": -55
+  },
+  "replies": {
+   "lat": 20,
+   "lon": 80,
+   "km": 15000,
+   "pitch": -90
   }
  },
  "places": {
@@ -325,7 +331,13 @@
    "lat": 40.5601,
    "lon": -75.5815,
    "g": 28032,
-   "where": "1940 Air Products Boulevard, Trexlertown"
+   "where": "1940 Air Products Boulevard, Trexlertown",
+   "reply": {
+    "date": "2023-06-27",
+    "g": [
+     37593
+    ]
+   }
   },
   {
    "id": "bechtel",
@@ -352,7 +364,13 @@
    "lat": -27.4667,
    "lon": 153.0279,
    "g": 28035,
-   "where": "Level 14, 100 Creek Street"
+   "where": "Level 14, 100 Creek Street",
+   "reply": {
+    "date": "2023-06-27",
+    "g": [
+     37587
+    ]
+   }
   },
   {
    "id": "cscec",
@@ -379,7 +397,13 @@
    "lat": 37.578,
    "lon": 126.9875,
    "g": 28043,
-   "where": "Hyundai Building, 75 Yulgok-ro"
+   "where": "Hyundai Building, 75 Yulgok-ro",
+   "reply": {
+    "date": "2023-07-10",
+    "g": [
+     37605
+    ]
+   }
   },
   {
    "id": "keller",
@@ -397,7 +421,13 @@
    "lat": 52.5295,
    "lon": 13.4126,
    "g": 28022,
-   "where": "Saarbrücker Straße 24"
+   "where": "Saarbrücker Straße 24",
+   "reply": {
+    "date": "2023-06-26",
+    "g": [
+     37589
+    ]
+   }
   },
   {
    "id": "mckinsey",
@@ -451,7 +481,13 @@
    "lat": 52.3575,
    "lon": 4.8976,
    "g": 28050,
-   "where": "Stadhouderskade 113"
+   "where": "Stadhouderskade 113",
+   "reply": {
+    "date": "2023-05-17",
+    "g": [
+     37524
+    ]
+   }
   },
   {
    "id": "zaha",
@@ -460,7 +496,13 @@
    "lat": 51.5245,
    "lon": -0.1071,
    "g": 28051,
-   "where": "10 Bowling Green Lane, Clerkenwell"
+   "where": "10 Bowling Green Lane, Clerkenwell",
+   "reply": {
+    "date": "2023-06-27",
+    "g": [
+     37592
+    ]
+   }
   }
  ],
  "sources": {
@@ -699,6 +741,18 @@
   "neomline": {
    "name": "NEOM: THE LINE (retrieved 16 Dec 2026)",
    "url": "https://www.neom.com/en-us/regions/theline"
+  },
+  "uncomms": {
+   "name": "UN special procedures communications database: the 28 Apr 2023 letters and replies",
+   "url": "https://spcommreports.ohchr.org/Tmsearch/TMDocuments"
+  },
+  "unsaureply": {
+   "name": "Saudi reply to UA SAU 2/2023, part 1 (UN, received 26 Jun 2023)",
+   "url": "https://spcommreports.ohchr.org/TMResultsBase/DownLoadFile?gId=37585"
+  },
+  "unsaureply2": {
+   "name": "Saudi reply, part 2 (UN, received 10 Jul 2023)",
+   "url": "https://spcommreports.ohchr.org/TMResultsBase/DownLoadFile?gId=37607"
   }
  },
  "events": [
@@ -1401,6 +1455,29 @@
    ]
   },
   {
+   "id": "replies",
+   "date": "2023-06-26",
+   "shown": "May 2023 to January 2024",
+   "chapter": "The UN warns the world",
+   "view": "replies",
+   "focus": [
+    "geneva"
+   ],
+   "kind": "un",
+   "title": "Who writes back",
+   "text": "Seven of the eight governments reply to the UN: Germany, South Korea, Spain, the Netherlands, Australia, the United Kingdom and the United States. So do 6 of the 18 firms: UNStudio, LAVA, Air Products, Bureau Proberts, Zaha Hadid Architects and Hyundai E&C. China, the fund, NEOM's board and the other 12 firms do not, the UN's database shows.",
+   "src": [
+    "uncomms"
+   ],
+   "hl": [
+    "geneva"
+   ],
+   "then": {
+    "view": "atlantic",
+    "at": 0.5
+   }
+  },
+  {
    "id": "reply",
    "date": "2023-08-15",
    "shown": "August 2023",
@@ -1415,7 +1492,9 @@
    "text": "Saudi Arabia answers in 27 pages. It rejects the experts' concerns and says the men were convicted of terrorism.",
    "src": [
     "alqstreply",
-    "dezeen2023"
+    "dezeen2023",
+    "unsaureply",
+    "unsaureply2"
    ],
    "hl": [
     "riyadh"
@@ -1876,7 +1955,13 @@
    "lon": -77.0485,
    "g": 28021,
    "ref": "UA USA 10/2023",
-   "where": "Department of State, 2201 C Street NW"
+   "where": "Department of State, 2201 C Street NW",
+   "reply": {
+    "date": "2024-01-02",
+    "g": [
+     38050
+    ]
+   }
   },
   {
    "id": "esp",
@@ -1886,7 +1971,13 @@
    "lon": -3.706,
    "g": 28023,
    "ref": "UA ESP 3/2023",
-   "where": "Ministry of Foreign Affairs, Palacio de Santa Cruz"
+   "where": "Ministry of Foreign Affairs, Palacio de Santa Cruz",
+   "reply": {
+    "date": "2023-06-23",
+    "g": [
+     37581
+    ]
+   }
   },
   {
    "id": "aus",
@@ -1896,7 +1987,13 @@
    "lon": 149.1313,
    "g": 28028,
    "ref": "UA AUS 1/2023",
-   "where": "Department of Foreign Affairs and Trade, John McEwen Crescent, Barton (street, approximate)"
+   "where": "Department of Foreign Affairs and Trade, John McEwen Crescent, Barton (street, approximate)",
+   "reply": {
+    "date": "2023-06-28",
+    "g": [
+     37623
+    ]
+   }
   },
   {
    "id": "chn",
@@ -1916,7 +2013,13 @@
    "lon": 13.3999,
    "g": 28038,
    "ref": "UA DEU 2/2023",
-   "where": "Federal Foreign Office, Werderscher Markt 1"
+   "where": "Federal Foreign Office, Werderscher Markt 1",
+   "reply": {
+    "date": "2023-06-22",
+    "g": [
+     37576
+    ]
+   }
   },
   {
    "id": "nld",
@@ -1926,7 +2029,13 @@
    "lon": 4.3229,
    "g": 28039,
    "ref": "UA NLD 1/2023",
-   "where": "Ministry of Foreign Affairs, Rijnstraat 8, The Hague"
+   "where": "Ministry of Foreign Affairs, Rijnstraat 8, The Hague",
+   "reply": {
+    "date": "2023-06-26",
+    "g": [
+     37586
+    ]
+   }
   },
   {
    "id": "kor",
@@ -1936,7 +2045,13 @@
    "lon": 126.975,
    "g": 28040,
    "ref": "UA KOR 3/2023",
-   "where": "Ministry of Foreign Affairs, 60 Sajik-ro 8-gil"
+   "where": "Ministry of Foreign Affairs, 60 Sajik-ro 8-gil",
+   "reply": {
+    "date": "2023-06-21",
+    "g": [
+     37575
+    ]
+   }
   },
   {
    "id": "gbr",
@@ -1946,7 +2061,13 @@
    "lon": -0.1278,
    "g": 28041,
    "ref": "UA GBR 11/2023",
-   "where": "Foreign, Commonwealth and Development Office, King Charles Street"
+   "where": "Foreign, Commonwealth and Development Office, King Charles Street",
+   "reply": {
+    "date": "2023-08-08",
+    "g": [
+     37640
+    ]
+   }
   }
  ],
  "deaths": [
