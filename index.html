@@ -375,7 +375,7 @@ function facing(pos){ return !eye || eye.isPointVisible(pos); }
 // The last step lights everything again.
 var OLD_COL = C.Color.fromCssColorString('#9aa0a6').withAlpha(0.5);   // an arrow from an earlier step
 var OLD_TINT = new C.Color(0.62, 0.62, 0.62, 0.5);                     // a symbol from an earlier step
-var OLD_WIDTH = 0.6;                                                    // its arrow, as a share of the width
+var ARC_PX = 4, ARROW_PX = 20;                                          // every arc's line and arrowhead, as in the Saudi executions app
 var hover = null;                                                       // the entity under the pointer
 function cur(){ return events[eventAt(s)]; }
 function allLit(){ return cur() === events[events.length - 1]; }
@@ -542,14 +542,53 @@ function arc(a, b, rise){
   return pts;
 }
 function ll(id){ var p = D.places[id]; return [p.lon, p.lat]; }
-// An arrow along `pts`, drawn while event `e` is told and kept after it.
-// `about` is what pointing at it shows in Details.
-function arrow(e, pts, col, layer, width, about, win){
-  var c = C.Color.fromCssColorString(col), w = width || 11, ent;
-  function lit(){ return e === cur() || allLit() || hover === ent; }
-  ent = add({polyline:{width:live(function(){ return lit() ? w : w * OLD_WIDTH; }), arcType:C.ArcType.NONE, material:new C.PolylineArrowMaterialProperty(live(function(){ return lit() ? c : OLD_COL; })),
+// An arrow along `pts`, drawn while event `e` is told and kept after it:
+// a 4 px line with a 20 px arrowhead at its tip. `about` is what pointing at
+// it shows in Details. `ends` names its origin and destination, shown at
+// each end while it is lit; null where a mark there already names the place.
+//
+//   Origin ●─────────────▶ Destination
+function arrowImage(){
+  // A white arrowhead pointing right with a black edge; tinted per arc.
+  var cv = document.createElement('canvas'); cv.width = cv.height = 64;
+  var x = cv.getContext('2d');
+  x.beginPath(); x.moveTo(60, 32); x.lineTo(10, 8); x.lineTo(22, 32); x.lineTo(10, 56); x.closePath();
+  x.lineJoin = 'round'; x.lineWidth = 8; x.strokeStyle = '#000'; x.stroke(); x.fillStyle = '#fff'; x.fill();
+  return cv.toDataURL();
+}
+var ARROW_IMG = arrowImage();
+// One label per place and text, lit while any arrow that uses it is lit.
+var endLabels = {};
+function endLabel(key, pos, text, col, below, layer, ready, lit){
+  var l = endLabels[key];
+  if(!l){
+    l = endLabels[key] = {uses:[]};
+    add({position:pos, label:label(text, {font:'600 12px sans-serif', col:col, plate:true, v:below ? C.VerticalOrigin.TOP : C.VerticalOrigin.BOTTOM, y:below ? 14 : -14,
+      near:new C.DistanceDisplayCondition(0, 2e7),
+      show:live(function(){ return layerOn(layer) && facing(pos) && l.uses.some(function(u){ return u.ready() && u.lit(); }); })})});
+  }
+  l.uses.push({ready:ready, lit:lit});
+}
+function arrow(e, pts, col, layer, width, about, win, ends){
+  var c = C.Color.fromCssColorString(col), ent, head;
+  function lit(){ return e === cur() || allLit() || hover === ent || hover === head; }
+  function tip(){ return Math.max(1, Math.round(drawn(e, win) * (pts.length - 1))); }
+  var tint = live(function(){ return lit() ? c : OLD_COL; });
+  ent = add({polyline:{width:ARC_PX, arcType:C.ArcType.NONE, material:new C.ColorMaterialProperty(tint),
     show:live(function(){ return layerOn(layer) && drawn(e, win) > 0.04; }),
-    positions:live(function(){ return pts.slice(0, Math.max(2, Math.round(drawn(e, win) * (pts.length - 1)) + 1)); })}}, about);
+    positions:live(function(){ return pts.slice(0, tip() + 1); })}}, about);
+  head = add({position:live(function(){ return pts[tip()]; }),
+    billboard:{image:ARROW_IMG, width:ARROW_PX, height:ARROW_PX, color:tint, disableDepthTestDistance:Infinity,
+      rotation:live(function(){
+        var n = tip(), w1 = C.SceneTransforms.worldToWindowCoordinates(scene, pts[n]), w0 = C.SceneTransforms.worldToWindowCoordinates(scene, pts[Math.max(0, n - 2)]);
+        return w0 && w1 ? Math.atan2(-(w1.y - w0.y), w1.x - w0.x) : 0;
+      }),
+      show:live(function(){ return layerOn(layer) && drawn(e, win) > 0.04 && facing(pts[tip()]); })}}, about);
+  if(ends){
+    var hue = col, a = pts[0], b = pts[pts.length - 1];
+    if(ends[0]){ endLabel(ends[0] + '@' + a, a, ends[0], hue, false, layer, function(){ return drawn(e, win) > 0.04; }, lit); }
+    if(ends[1]){ endLabel(ends[1] + '@' + b, b, ends[1], hue, true, layer, function(){ return drawn(e, win) >= 0.97; }, lit); }
+  }
   return ent;
 }
 // A symbol that appears with event `e` and stays.
@@ -592,27 +631,36 @@ var firstMove = {};
 events.forEach(function(e){
   (e.relocate || []).forEach(function(m){
     var from = D.places[m[0]], to = D.places[m[1]];
-    arrow(e, arc(ll(m[0]), ll(m[1]), 0.1), COL.reloc, 'evict', 7, {title:'Moved: ' + (from.kind === 'hidden' ? 'the three villages' : from.name) + ' to ' + to.name, text:e.shown + '. ' + (RESETTLE_ABOUT[m[1]] || '')});
+    var fromName = from.kind === 'hidden' ? 'the three villages' : from.name;
+    arrow(e, arc(ll(m[0]), ll(m[1]), 0.1), COL.reloc, 'evict', 7, {title:'Moved: ' + fromName + ' to ' + to.name, text:e.shown + '. ' + (RESETTLE_ABOUT[m[1]] || '')}, null, [from.kind === 'hidden' ? null : 'From ' + fromName, to.name]);   // the three villages are labeled already
     firstMove[m[1]] = firstMove[m[1]] || e;
   });
 });
 Object.keys(firstMove).forEach(function(id){
-  mark(firstMove[id], at(id, 50), 'resettle', D.places[id].name, 'evict', {title:D.places[id].name + ': relocation', text:RESETTLE_ABOUT[id]}, {px:24, col:'#ffe8a3', place:id, near:new C.DistanceDisplayCondition(0, 1.5e6)});
+  mark(firstMove[id], at(id, 50), 'resettle', '', 'evict', {title:D.places[id].name + ': relocation', text:RESETTLE_ABOUT[id]}, {px:24, col:'#ffe8a3', place:id, near:new C.DistanceDisplayCondition(0, 1.5e6)});
 });
 
 // --- People: arrests, prisons, courts, releases ---------------------------
 
-// Arrests: from home to each prison in turn.
+// Arrests: from home to each prison in turn. A prison names itself.
+var PRISONS = ['jeddah', 'tabukgid', 'tarfiyah'];
 Object.keys(D.arrests).forEach(function(who){
   var a = D.arrests[who], e = events.filter(function(x){ return (x.arrests || []).indexOf(who) >= 0; })[0], stops = [a.from].concat(a.path), pts = [];
   for(var k = 1; k < stops.length; k++){ pts = pts.concat(arc(ll(stops[k - 1]), ll(stops[k]), 0.08)); }
-  arrow(e, pts, COL.arrest, 'people', 7, {title:'Arrest: ' + a.name, text:e.shown + '. ' + e.title + '. Taken to ' + a.path.map(function(x){ return D.places[x].name; }).join(', then ') + '.' + (a.note ? ' (' + a.note + '.)' : '')});
+  arrow(e, pts, COL.arrest, 'people', 7, {title:'Arrest: ' + a.name, text:e.shown + '. ' + e.title + '. Taken to ' + a.path.map(function(x){ return D.places[x].name; }).join(', then ') + '.' + (a.note ? ' (' + a.note + '.)' : '')}, null,
+    [a.name.split(' ')[0] + ', ' + D.places[a.from].name, PRISONS.indexOf(a.path[a.path.length - 1]) >= 0 ? null : D.places[a.path[a.path.length - 1]].name]);
   a.e = e;
 });
 var sentences = events.filter(function(e){ return e.sentence; });
 var releases = events.filter(function(e){ return e.released; });
 function sentenceOf(who){ var r = ''; sentences.forEach(function(e){ if(now >= e.t && e.sentence[who]){ r = e.sentence[who]; } }); return r; }
 function freed(who){ return releases.some(function(e){ return now >= e.t && e.released.indexOf(who) >= 0; }); }
+// A prison is lit while an arrest into it, or a release from it, is told.
+function arcTold(id){
+  var e = cur();
+  return Object.keys(D.arrests).some(function(w){ var a = D.arrests[w], last = a.path[a.path.length - 1];
+    return a.e === e && a.path.indexOf(id) >= 0 || last === id && (e.released || []).indexOf(w) >= 0; });
+}
 function heldAt(id){
   var list = [];
   Object.keys(D.arrests).forEach(function(who){
@@ -622,11 +670,11 @@ function heldAt(id){
   return list;
 }
 // Prisons: a barred square that stays once anyone has been held there.
-['jeddah', 'tabukgid', 'tarfiyah'].forEach(function(id){
+PRISONS.forEach(function(id){
   var p = D.places[id], first = Infinity;
   Object.keys(D.arrests).forEach(function(w){ var a = D.arrests[w]; if(a.path.indexOf(id) >= 0){ first = Math.min(first, a.e.t); } });
   var ent, seen = live(function(){ return layerOn('people') && now >= first; });
-  function lit(){ return newSince(first) || inStep(id) || allLit() || hover === ent; }
+  function lit(){ return newSince(first) || inStep(id) || allLit() || hover === ent || arcTold(id); }
   ent = add({position:at(id, 60), billboard:Object.assign(sym('prison', 30), {show:seen, color:live(function(){ return lit() ? C.Color.WHITE : OLD_TINT; })}),
     label:label('', {plate:true, col:'#e8d4ff', h:C.HorizontalOrigin.LEFT, v:C.VerticalOrigin.CENTER, x:20, y:0, near:new C.DistanceDisplayCondition(0, 6e6), show:live(function(){ return seen.getValue() && lit(); })})},
     {title:p.name, text:function(){ var l = heldAt(id); return 'Prison. Held here last, as the UN letter tells it: ' + (l.join(', ') || 'none now') + '.' + (p.note ? ' Place ' + p.note + '.' : ''); }})
@@ -644,7 +692,7 @@ releases.forEach(function(e){
   e.released.forEach(function(who){
     var a = D.arrests[who], last = a.path[a.path.length - 1];
     arrow(e, arc(ll(last), [ll(last)[0] - 0.9, ll(last)[1] + 0.5], 0.2), '#9be564', 'people', 7,
-      {title:a.name + ': released', text:e.shown + '. Released, ALQST reports. Which prison he left is not published: the arrow starts where the UN letter last places him.'});
+      {title:a.name + ': released', text:e.shown + '. Released, ALQST reports. Which prison he left is not published: the arrow starts where the UN letter last places him.'}, null, [null, a.name.split(' ')[0] + ' released']);
   });
 });
 
@@ -663,7 +711,7 @@ events.filter(function(e){ return e.mark === 'london'; }).forEach(function(e, i)
     label:label('London', {near:new C.DistanceDisplayCondition(5e5, 2e7), show:live(function(){ return layerOn('people') && grown(e) > 0 && facing(at('london')); })})},
     {title:'London', text:'Where Alya al-Huwaiti, who shared his videos, says she was threatened (BBC, April 2020), and where Col. Rabih Alenezi now lives in exile (BBC, May 2024).'});
 });
-arrow(byId('colonel'), arc(ll('tabuk'), ll('london'), 0.15), '#f4a261', 'people', 7, {title:'Col. Rabih Alenezi goes into exile', text:'He told the BBC he refused the order to clear al-Khuraybah, and left Saudi Arabia for Britain in 2023.'});
+arrow(byId('colonel'), arc(ll('tabuk'), ll('london'), 0.15), '#f4a261', 'people', 7, {title:'Col. Rabih Alenezi goes into exile', text:'He told the BBC he refused the order to clear al-Khuraybah, and left Saudi Arabia for Britain in 2023.'}, null, ['Tabuk', null]);
 
 // --- UN letters, and Saudi Arabia's reply ----------------------------------
 //
@@ -694,9 +742,9 @@ var LETTER_TO = {sau2020:'riyadh', sau2023:'riyadh', pif:'pif', neomco:'neomco'}
 events.forEach(function(e){
   (e.letters || []).forEach(function(k){
     if(!LETTER_TO[k]){ return; }
-    arrow(e, arc(ll('geneva'), ll(LETTER_TO[k])), COL.letter, 'letters', 11, {title:'UN letter to the ' + SAU_LETTERS[k].t.split(',')[0], html:'<p>' + letterLink(SAU_LETTERS[k].g, SAU_LETTERS[k].t) + '</p>'});
+    arrow(e, arc(ll('geneva'), ll(LETTER_TO[k])), COL.letter, 'letters', 11, {title:'UN letter to the ' + SAU_LETTERS[k].t.split(',')[0], html:'<p>' + letterLink(SAU_LETTERS[k].g, SAU_LETTERS[k].t) + '</p>'}, null, [null, SAU_LETTERS[k].t.split(',')[0]]);
   });
-  if(e.reply){ arrow(e, arc(ll('riyadh'), ll('geneva'), 0.1), COL.reply, 'letters', 9, {title:'Saudi Arabia replies', text:'27 pages rejecting the experts’ concerns (ALQST, Dezeen).'}); }
+  if(e.reply){ arrow(e, arc(ll('riyadh'), ll('geneva'), 0.1), COL.reply, 'letters', 9, {title:'Saudi Arabia replies', text:'27 pages rejecting the experts’ concerns (ALQST, Dezeen).'}, null, ['Saudi government, Riyadh', null]); }
 });
 add({position:at('geneva'), point:{pixelSize:10, color:C.Color.fromCssColorString(COL.letter), outlineColor:C.Color.WHITE, outlineWidth:2, disableDepthTestDistance:Infinity, show:live(function(){ return layerOn('letters') && grown(byId('letter1')) > 0; })},
   label:label('UN experts, Geneva', {col:'#cfe6ff', plate:true, near:new C.DistanceDisplayCondition(5e5, 6e7), show:live(function(){ return layerOn('letters') && grown(byId('letter1')) > 0; })})},
