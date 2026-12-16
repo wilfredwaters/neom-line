@@ -773,9 +773,9 @@ function noReplyAt(lon, lat, words, about){
   var seen = live(function(){ return layerOn('letters') && now >= replies.t && facing(pos); });
   add({position:pos, point:{pixelSize:20, color:C.Color.TRANSPARENT, outlineColor:live(function(){ return silentNow() || allLit() ? NOREPLY : OLD_COL; }), outlineWidth:3, disableDepthTestDistance:Infinity, show:seen},
     label:words ? label(words, {font:'600 12px sans-serif', col:'#ff8a80', plate:true, v:C.VerticalOrigin.TOP, y:14, near:new C.DistanceDisplayCondition(0, 6e7), show:live(function(){ return seen.getValue() && silentNow(); })}) : undefined}, about);
-  add({polyline:{positions:arc(ll('geneva'), [lon, lat], ARC_RISE * 0.3), width:3, arcType:C.ArcType.NONE,
-    material:new C.PolylineDashMaterialProperty({color:NOREPLY, gapColor:C.Color.TRANSPARENT, dashLength:10}),
-    show:live(function(){ return layerOn('letters') && silentNow(); })}}, about);
+  add({polyline:{positions:arc(ll('geneva'), [lon, lat], ARC_RISE * 1.25), width:5, arcType:C.ArcType.NONE,   // above the letters, so it shows at the end
+    material:new C.PolylineDashMaterialProperty({color:NOREPLY, gapColor:C.Color.TRANSPARENT, dashLength:14}),
+    show:live(function(){ return layerOn('letters') && (silentNow() || allLit()); })}}, about);   // kept at the end: who never answered
 }
 function cityHtml(k){
   return '<p>On 28 April 2023 UN experts wrote to:</p><ul>' + (k.state ? '<li>' + letterLink(k.state.g, 'the government of ' + k.state.name + ' (' + k.state.ref + ')') + '<br><span class="lbl">' + esc(k.state.where) + '</span><br>' + replyHtml(k.state.reply) + '</li>' : '')

@@ -131,6 +131,12 @@
    "lon": -55,
    "km": 16000,
    "pitch": -90
+  },
+  "neomglobe": {
+   "lat": 27.95,
+   "lon": 35.85,
+   "km": 16000,
+   "pitch": -90
   }
  },
  "places": {
@@ -1886,7 +1892,7 @@
    "date": "2026-12-13",
    "shown": "Today",
    "chapter": "For nothing",
-   "view": "region",
+   "view": "neomglobe",
    "focus": [
     "khuraybah",
     "sharma",
