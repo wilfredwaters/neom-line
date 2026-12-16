@@ -503,7 +503,7 @@
    "url": "https://livingatlas.arcgis.com/wayback/"
   },
   "measured": {
-   "name": "measured by us on Esri imagery",
+   "name": "measured by us on Esri imagery (method in About)",
    "url": ""
   },
   "bbc2020": {
@@ -677,6 +677,10 @@
   "sg2026pif": {
    "name": "Saudi Gazette, Apr 2026: PIF governor: no projects cancelled in NEOM",
    "url": "https://saudigazette.com.sa/article/660565"
+  },
+  "neomline": {
+   "name": "NEOM: THE LINE (retrieved 16 Dec 2026)",
+   "url": "https://www.neom.com/en-us/regions/theline"
   }
  },
  "events": [
@@ -796,7 +800,7 @@
     "gayal"
    ],
    "title": "Told to leave",
-   "text": "The province tells the people of al-Khuraybah, Sharma and Gayal they will be evicted for NEOM. At a public meeting on 7 January they say no. Within two weeks committees put up signs: register your land, and give it up.",
+   "text": "The province tells the people of al-Khuraybah, Sharma and Gayal they will be evicted for NEOM, the UN was told. At a public meeting on 7 January they say no. Within two weeks committees put up signs: register your land, and give it up.",
    "src": [
     "un2020",
     "un2023",
@@ -829,7 +833,7 @@
     "amud"
    ],
    "title": "Raids",
-   "text": "Special Forces raid the homes of people who refuse, sometimes more than 40 armored vehicles at a time. At least 20 are arrested. Families start to leave. Asking to rebuild nearby is refused; most end up between Tabuk and Duba, many in Tabuk’s poorer districts.",
+   "text": "Special Forces raid the homes of people who refuse, the UN and ALQST were told, sometimes more than 40 armored vehicles at a time. At least 20 are arrested. Families start to leave. Asking to rebuild nearby is refused; most end up between Tabuk and Duba, many in Tabuk’s poorer districts.",
    "src": [
     "un2020",
     "alqst2023report",
@@ -909,7 +913,7 @@
    ],
    "mark": "killed",
    "title": "Shot dead at home",
-   "text": "At about 5:40 a.m. dozens of Special Forces with armored trucks surround his house and open fire. He is killed in his home. It is the day after he refused the land registry.",
+   "text": "At about 5:40 a.m. dozens of Special Forces with armored trucks surround his house and open fire, the UN experts were told. He is killed in his home. It is the day after he refused the land registry.",
    "src": [
     "un2020",
     "bbc2020",
@@ -1197,8 +1201,8 @@
     "gayal"
    ],
    "img": "26083",
-   "title": "Homes disappear",
-   "text": "Satellite pictures show empty plots where houses stood. Red shapes are buildings gone from the pictures. More than half of Gayal is gone.",
+   "title": "Homes vanish from the pictures",
+   "text": "In the satellite pictures Esri published in February 2022, many buildings no longer stand out from the ground. Red shapes: buildings no longer visible, a change in the pictures, not proof of demolition. More than half of Gayal's buildings no longer show.",
    "src": [
     "wayback",
     "overture"
@@ -1279,8 +1283,8 @@
     "sharma"
    ],
    "img": "44988",
-   "title": "Sharma goes",
-   "text": "The next pictures show most of Sharma's houses gone.",
+   "title": "Sharma fades",
+   "text": "In the next pictures, published October 2022, most of Sharma's buildings no longer show.",
    "src": [
     "wayback",
     "overture"
@@ -1317,7 +1321,7 @@
    "view": "kingdom",
    "kind": "ngo",
    "title": "Two more death sentences",
-   "text": "Suleiman and Eid al-Huwaiti have also been sentenced to death, by a military court, after disappearing in custody, ALQST reports. Five Howeitat men now face execution.",
+   "text": "Suleiman and Eid al-Huwaiti have also been sentenced to death, by a military court, after disappearing in custody, ALQST reports. Five Howeitat men now face execution: three in the UN letter, two more by ALQST’s account.",
    "src": [
     "alqst2023report"
    ],
@@ -1411,7 +1415,7 @@
    "img": "12457",
    "kind": "press",
    "title": "The last houses",
-   "text": "The last 15 or so houses of al-Khuraybah are torn down. One family stays: Abdul Rahim al-Huwaiti’s mother and sister, while his brothers are in prison.",
+   "text": "The last 15 or so houses of al-Khuraybah are torn down, ALQST reports. One family stays: Abdul Rahim al-Huwaiti’s mother and sister, while his brothers are in prison.",
    "src": [
     "alqst2025"
    ],
@@ -1478,7 +1482,7 @@
    ],
    "img": "56450",
    "title": "Almost nothing left",
-   "text": "By 2024 the pictures show the three villages nearly cleared.",
+   "text": "In the pictures published October 2024, few of the three villages’ buildings still show.",
    "src": [
     "wayback"
    ]
@@ -1547,7 +1551,7 @@
    "view": "region",
    "kind": "press",
    "title": "Over $50 billion spent",
-   "text": "More than $50 billion is spent, and a draft board paper puts the full cost by 2080 at $8.8 trillion: over 25 years of Saudi budgets.",
+   "text": "More than $50 billion is spent, the Wall Street Journal reports, and a draft board paper it saw puts the full cost by 2080 at $8.8 trillion: over 25 years of Saudi budgets.",
    "src": [
     "wsj2025wrong"
    ]
@@ -1582,7 +1586,7 @@
    "view": "khuraybah",
    "kind": "ngo",
    "title": "The last house",
-   "text": "At night, with the local governor present, security forces raid Abdul Rahim’s house, the last one standing, and force out his mother and sister at gunpoint. al-Khuraybah is empty.",
+   "text": "At night, ALQST reports, with the local governor present, security forces raid Abdul Rahim’s house, the last one standing, and force out his mother and sister at gunpoint. al-Khuraybah is empty.",
    "src": [
     "alqst2025",
     "ytfamily"
@@ -1613,8 +1617,8 @@
     "gayal"
    ],
    "img": "52304",
-   "title": "Gone",
-   "text": "About 1,150 buildings are gone from the three villages. Most were homes.",
+   "title": "Gone from the pictures",
+   "text": "At least 1,150 buildings in the three villages no longer show in the satellite pictures; a hand check suggests the test misses many more. Most were homes. The UN was told homes were demolished; the pictures alone cannot prove it.",
    "src": [
     "wayback",
     "overture"
@@ -1692,11 +1696,12 @@
     "khuraybah"
    ],
    "title": "Halted until after 2030",
-   "text": "NEOM halts The Line until after 2030, Semafor reports. In April the wealth fund’s governor said no NEOM project had been cancelled, only postponed.",
+   "text": "NEOM halts The Line until after 2030, Semafor reports. NEOM’s own website does not mention a halt: it still calls The Line “a multigenerational multiphased development”. In April the wealth fund’s governor said no NEOM project had been cancelled, only postponed.",
    "src": [
     "semafor2026halt",
     "sg2026pif",
-    "archinect2026"
+    "archinect2026",
+    "neomline"
    ]
   },
   {
@@ -1731,7 +1736,7 @@
     "duba"
    ],
    "title": "What is left",
-   "text": "Three villages erased. One man shot dead at home. Five men on death row; no execution has been reported. A trench in the desert, for archaeologists to puzzle over centuries from now.",
+   "text": "Three villages emptied, the UN was told, their buildings gone from the satellite pictures. One man shot dead at home. Five men sentenced to death, by the UN’s and ALQST’s accounts; no execution has been reported. A trench in the desert, for archaeologists to puzzle over centuries from now.",
    "src": [
     "un2023",
     "alqst2025",

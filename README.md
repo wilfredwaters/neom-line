@@ -1,12 +1,13 @@
 # Erased for The Line: NEOM and the Howeitat
 
-A replay of what UN human rights experts told Saudi Arabia about NEOM, 2017 to today: three
-Howeitat villages cleared, one man killed, five men reportedly sentenced to death (three in
+A replay of what UN human rights experts told Saudi Arabia about NEOM, 2017 to today: forced
+evictions and demolitions reported in three Howeitat villages, one man killed, five men reportedly sentenced to death (three in
 the UN letter of 2023, two more reported by ALQST), and The Line halted until at least after
-2030. Semafor reports about $64 billion spent across NEOM, not on The Line alone. Play it as a story, or scroll the two UN letters and the map
+2030, as Semafor reports (NEOM's own site does not mention a halt). Semafor reports about $64 billion spent across NEOM, not on The Line alone. Play it as a story, or scroll the two UN letters and the map
 follows the paragraph you read.
 
-Static page, CesiumJS from a CDN. Serve the folder (`python3 -m http.server`) and open
+Static page, CesiumJS from a CDN (pinned, with integrity hashes). `tour.js` is the guided-tour engine shared with
+DeKalb's Empty Seats and Put to Death; `tour-steps.js` holds this app's steps. Serve the folder (`python3 -m http.server`) and open
 `index.html`. `index.html#7.5` opens halfway through the 8th event; `#letters` opens the letters.
 
 ## Data
@@ -20,14 +21,21 @@ Static page, CesiumJS from a CDN. Serve the folder (`python3 -m http.server`) an
 | `data/change.json`, `data/when.json` | each footprint against Esri Wayback pictures, 2020 to 2026 | `tools/change.py`, `tools/when.py` |
 | `data/buildings.json` | footprints with their fate | see `tools/` |
 | Maqna's buildings in `data/buildings.json` | the same test, Overture release 2026-11-18.0 | `tools/add_village.py maqna` |
+| `data/overture_maqna.csv` | Maqna's Overture buildings, same release | query not recorded |
+| `data/validation_sample.csv` | a blind hand check of 60 footprints | `tools/validate_sample.py` |
 | `data.js` | all of the above for the page | `python3 tools/build.py` |
+
+Inputs, checksums, versions and exact commands: `PROVENANCE.md`. Checks on every push:
+`.github/workflows/check.yml` (build, compile, JavaScript syntax, `tests/test_score.py`).
 
 How a building is judged no longer visible: in each Wayback picture (zoom 17) we compare the footprint's
 mean color with a ring just outside it. A contrast above 28 means a building stands out. A
 footprint that stood out in the picture published 30 Jan 2020 and stops for good is no longer
 visible from the first picture in which it stops; a picture whose tile failed to load counts as
 missing data, never as absence. That is a change in the imagery, not proof of demolition.
-Automatic, not yet validated against a hand-checked sample, and wrong for some single buildings.
+Automatic, with a threshold set by eye. A blind hand check of 60 footprints (PROVENANCE.md): of 36 judged
+no longer visible, 27 looked gone, 3 standing, 6 unclear; of 24 judged unchanged, 13 looked gone. The red
+count is a floor; the white dots overstate what still stands.
 The 20,000 people is a reported estimate given to the UN, not a count from the buildings.
 
 The tools need numpy and Pillow (`tools/requirements.txt`). Without installing them:
