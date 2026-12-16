@@ -81,6 +81,7 @@ a{color:#8fc1ff}
 .cats button{display:flex;gap:8px;align-items:center;padding:1px 0;border:0;background:none;font-size:12px;text-align:left}
 .cats button[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
 .sw{flex:none;width:18px;height:4px;border-radius:2px}
+.sw.thin{height:2px}
 .ring{flex:none;width:13px;height:13px;border-radius:50%;-webkit-mask:radial-gradient(circle,transparent 3.5px,#000 4px);mask:radial-gradient(circle,transparent 3.5px,#000 4px)}
 .gash{flex:none;width:18px;height:6px;box-sizing:border-box;border:1px solid #ff6a00;border-radius:1px}
 .dot{flex:none;width:9px;height:9px;border-radius:50%;margin:0 4px 0 5px}
@@ -604,17 +605,18 @@ function endLabel(key, pos, text, col, below, layer, ready, lit){
   }
   l.uses.push({ready:ready, lit:lit});
 }
-function arrow(e, pts, col, layer, width, about, win, ends){
+function arrow(e, pts, col, layer, width, about, win, ends, px){   // px: a thinner line, for a lesser link
   var c = C.Color.fromCssColorString(col), ent, head;
-  function lit(){ return e === cur() || allLit() || hover === ent || hover === head; }
+  // A thin line has done its work once its stage is over: it dims, so the next stage reads clearly.
+  function lit(){ return hover === ent || hover === head || allLit() || e === cur() && !(px && win && playing && (s - e.s) / e.d > win[1] + 0.1); }
   function tip(){ return Math.max(1, Math.round(drawn(e, win) * (pts.length - 1))); }
   var tint = live(function(){ return lit() ? c : OLD_COL; });
   (e.arcEnds = e.arcEnds || []).push(pts[0], pts[pts.length - 1]);
-  ent = add({polyline:{width:ARC_PX, arcType:C.ArcType.NONE, material:new C.ColorMaterialProperty(tint),
+  ent = add({polyline:{width:px || ARC_PX, arcType:C.ArcType.NONE, material:new C.ColorMaterialProperty(tint),
     show:live(function(){ return layerOn(layer) && drawn(e, win) > 0.04; }),
     positions:live(function(){ return pts.slice(0, tip() + 1); })}}, about);
   head = add({position:live(function(){ return pts[tip()]; }),
-    billboard:{image:ARROW_IMG, width:ARROW_PX, height:ARROW_PX, color:tint, disableDepthTestDistance:Infinity,
+    billboard:{image:ARROW_IMG, width:px ? ARROW_PX * 0.7 : ARROW_PX, height:px ? ARROW_PX * 0.7 : ARROW_PX, color:tint, disableDepthTestDistance:Infinity,
       rotation:live(function(){
         var n = tip(), w1 = C.SceneTransforms.worldToWindowCoordinates(scene, pts[n]), w0 = C.SceneTransforms.worldToWindowCoordinates(scene, pts[Math.max(0, n - 2)]);
         return w0 && w1 ? Math.atan2(-(w1.y - w0.y), w1.x - w0.x) : 0;
@@ -851,33 +853,33 @@ var ALQST_FROM = byId('firms2020'), ALQST_AT = at('alqst');
 add({position:ALQST_AT, point:{pixelSize:9, color:C.Color.fromCssColorString(COL.ngo), outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity, show:live(function(){ return layerOn('letters') && grown(ALQST_FROM) > 0 && facing(ALQST_AT); })},
   label:label('ALQST, London', {font:'600 12px sans-serif', col:'#ffe3a3', plate:true, y:-30, near:new C.DistanceDisplayCondition(0, 2e7), show:live(function(){ return layerOn('letters') && grown(ALQST_FROM) > 0 && facing(ALQST_AT); })})},
   {title:'ALQST for Human Rights', html:'<p>Saudi rights group founded in 2014. Registered office: Devon House, 167–169 Great Portland Street, London. It led the 2020 letters to NEOM’s consultants and has reported on the Howeitat evictions, trials and death sentences.</p><p><a href="https://find-and-update.company-information.service.gov.uk/company/09093387" target="_blank" rel="noopener">Companies House</a></p>'});
-// Every signatory writes: an arc from its headquarters city to each firm.
-// On a toured step, ALQST's letters across London draw close up, the rest of
-// Europe, Africa and the Middle East from afar, and every arc to the Americas
-// or from them over the Atlantic last, so both ends are always in view.
-function ngoStop(e, sender, x){ return x.late || sender.lon < -30 ? 2 : sender.alqst ? 0 : 1; }
+// A joint letter: the other signatories sign on (thin gold arcs into ALQST's
+// office, seen from afar), then ALQST sends it (thick arcs): across London
+// close up, then over the Atlantic to Boston. Toured, so both ends are in view.
+var SIGN_PX = 2;
 function stopWin(e, i){ var a = e.tour[i].at, b = i + 1 < e.tour.length ? e.tour[i + 1].at : 1; return [a + 0.08 * (b - a), a + 0.75 * (b - a)]; }
 events.forEach(function(e){
   var to = e.ngoletters || [];
   if(!to.length){ return; }
-  var senders = [{short:'ALQST', org:'ALQST for Human Rights', city:'London', lon:ll('alqst')[0], lat:ll('alqst')[1], alqst:true}].concat(e.signers || []);
+  var lead = ll('alqst'), signers = e.signers || [];
+  var senders = [{short:'ALQST', org:'ALQST for Human Rights', city:'London', lon:lead[0], lat:lead[1], alqst:true}].concat(signers);
   var byCity = {};
   senders.forEach(function(g){ (byCity[g.city] = byCity[g.city] || []).push(g); });
-  var signedBy = '<p>Signed by ' + senders.length + ' groups: ' + senders.map(function(g){ return esc(g.org) + ' (' + esc(g.city) + ')'; }).join(', ') + '. Each is placed at its headquarters city.</p>';
+  var signedBy = '<p>Sent by ALQST in the names of ' + senders.length + ' groups: ' + senders.map(function(g){ return esc(g.org) + ' (' + esc(g.city) + ')'; }).join(', ') + '. Each is placed at its headquarters city.</p>';
   var about = {title:'Open letter, ' + e.shown, html:'<p>' + esc(e.shown + ': ' + e.text) + '</p>' + signedBy + '<p>' + [].concat(e.src).map(cite).join(' · ') + '</p>'};
-  senders.forEach(function(g){
+  signers.forEach(function(g){
     var j = byCity[g.city].indexOf(g);   // groups in one city part on the way
-    to.forEach(function(x){
-      var peak = NGO_RISE * geoDist([g.lon, g.lat], [x.lon, x.lat]) * (1 + 0.18 * j);
-      var win = e.tour ? stopWin(e, ngoStop(e, g, x)) : null;
-      arrow(e, arcPeak([g.lon, g.lat], [x.lon, x.lat], peak), COL.ngo, 'letters', 8, about, win);
-    });
+    arrow(e, arcPeak([g.lon, g.lat], lead, NGO_RISE * geoDist([g.lon, g.lat], lead) * (1 + 0.18 * j)), COL.ngo, 'letters', 0,
+      {title:g.org + ' signs on', html:signedBy}, e.tour ? stopWin(e, 0) : null, null, SIGN_PX);
+  });
+  to.forEach(function(x){
+    arrow(e, arcPeak(lead, [x.lon, x.lat], NGO_RISE * geoDist(lead, [x.lon, x.lat])), COL.ngo, 'letters', 8, about, e.tour ? stopWin(e, x.late ? 2 : 1) : null);
   });
   // The signatories' cities, ALQST's office excepted (marked above).
   Object.keys(byCity).forEach(function(c){
     var gs = byCity[c].filter(function(g){ return !g.alqst; });
     if(!gs.length){ return; }
-    var where = C.Cartesian3.fromDegrees(gs[0].lon, gs[0].lat), win = e.tour ? stopWin(e, ngoStop(e, gs[0], {})) : null;
+    var where = C.Cartesian3.fromDegrees(gs[0].lon, gs[0].lat), win = e.tour ? stopWin(e, 0) : null;
     var seen = live(function(){ return layerOn('letters') && drawn(e, win) > 0 && facing(where); });
     add({position:where, point:{pixelSize:8, color:C.Color.fromCssColorString(COL.ngo), outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity, show:seen},
       label:label(c + ': ' + gs.map(function(g){ return g.short; }).join(', '), {font:'600 12px sans-serif', col:'#ffe3a3', plate:true, y:-16, near:new C.DistanceDisplayCondition(0, 6e7), show:live(function(){ return seen.getValue() && events[eventAt(s)] === e; })})},
@@ -885,7 +887,7 @@ events.forEach(function(e){
   });
   // The firms written to.
   to.forEach(function(x){
-    var where = C.Cartesian3.fromDegrees(x.lon, x.lat), win = e.tour ? stopWin(e, x.late ? 2 : 0) : null;
+    var where = C.Cartesian3.fromDegrees(x.lon, x.lat), win = e.tour ? stopWin(e, x.late ? 2 : 1) : null;
     var seen = live(function(){ return layerOn('letters') && drawn(e, win) > 0 && facing(where); });
     add({position:where, point:{pixelSize:8, color:C.Color.fromCssColorString(COL.ngo), outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity, show:seen},
       label:label(x.to, {font:'600 12px sans-serif', col:'#ffe3a3', plate:true, h:x.left ? C.HorizontalOrigin.RIGHT : C.HorizontalOrigin.LEFT, x:x.left ? -10 : 10, y:x.y || 0, v:C.VerticalOrigin.CENTER, near:new C.DistanceDisplayCondition(0, 6e7), show:live(function(){ return layerOn('letters') && events[eventAt(s)] === e && facing(where); })})}, {title:x.to, html:about.html});
@@ -1023,7 +1025,7 @@ var LAYERS = [
   ['evict', 'Evictions', [[null, 'Told to leave', 'threat', 'img'], [null, 'Evicted', 'evict', 'img'], [null, 'Moved to', COL.reloc, 'sw'], [null, 'Relocation site', 'resettle', 'img']]],
   ['people', 'People', [[null, 'Killed', COL.killed, 'dot'], [null, 'Taken to prison', COL.arrest, 'sw'], [null, 'Prison', 'prison', 'img'], [null, 'Court', 'court', 'img'], [null, 'Released', '#9be564', 'sw']]],
   ['deaths', 'Died building NEOM', [[null, 'Worker or staff death, place approximate', 'death', 'img']]],
-  ['letters', 'Letters', [[null, 'Letter from UN experts', COL.letter, 'sw'], [null, 'Reply to the UN', COL.reply, 'sw'], [null, 'No reply to the UN (2023)', COL.noreply, 'ring'], [null, 'Letter from rights groups', COL.ngo, 'sw']]],
+  ['letters', 'Letters', [[null, 'Letter from UN experts', COL.letter, 'sw'], [null, 'Reply to the UN', COL.reply, 'sw'], [null, 'No reply to the UN (2023)', COL.noreply, 'ring'], [null, 'Letter from rights groups', COL.ngo, 'sw'], [null, 'Group signing on to it', COL.ngo, 'sw thin']]],
   ['line', 'NEOM and The Line', [[null, 'Trench, reported 120 km', COL.cut, 'sw'], [null, 'Deepest cut, about 20 km', '#000', 'gash'], [null, '2.4 km expected by 2030', COL.stretch, 'sw'], [null, 'Rail tunnels, contracts terminated', COL.tunnel, 'sw'], [null, 'The Line, planned', COL.plan, 'sw'], [null, 'NEOM, approximate', COL.zone, 'sw']]],
   ['places', 'Place names', []]];
 $('key').innerHTML = LAYERS.map(function(l){
