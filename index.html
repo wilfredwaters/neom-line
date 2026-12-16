@@ -81,6 +81,7 @@ a{color:#8fc1ff}
 .cats button{display:flex;gap:8px;align-items:center;padding:1px 0;border:0;background:none;font-size:12px;text-align:left}
 .cats button[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
 .sw{flex:none;width:18px;height:4px;border-radius:2px}
+.ring{flex:none;width:13px;height:13px;border-radius:50%;-webkit-mask:radial-gradient(circle,transparent 3.5px,#000 4px);mask:radial-gradient(circle,transparent 3.5px,#000 4px)}
 .gash{flex:none;width:18px;height:6px;box-sizing:border-box;border:1px solid #ff6a00;border-radius:1px}
 .dot{flex:none;width:9px;height:9px;border-radius:50%;margin:0 4px 0 5px}
 /* Right panel: the story card, or the UN letters, and details. */
@@ -252,7 +253,7 @@ var PHONE_PX = 700, SNAPS = [0.3, 0.52, 0.8], MAP_MIN = 0.15, MAP_MAX = 0.9, TAP
 var STEPS = 64, ARC_RISE = 0.18;
 // Eviction colors follow the Phnom Penh map: threat purple, eviction orange,
 // relocation site yellow star, the move itself a line to the star.
-var COL = {gone:'#ff3b30', goneBefore:'#8e2a22', stands:'#ffffff', unclear:'#8a8f96', arrest:'#d0a2ff', letter:'#6db3ff', reply:'#f28cc0', ngo:'#f6bd60',
+var COL = {gone:'#ff3b30', goneBefore:'#8e2a22', stands:'#ffffff', unclear:'#8a8f96', arrest:'#d0a2ff', letter:'#6db3ff', reply:'#f28cc0', noreply:'#ff5a4f', ngo:'#f6bd60',
   plan:'#ffffff', cut:'#ff6a00', killed:'#ff3b30', zone:'#ffb703', money:'#ffb703',
   threat:'#b388ff', evict:'#ff7a1a', resettle:'#ffd166', reloc:'#3dd6c6', prison:'#d0a2ff', court:'#e9d8a6', death:'#b8bcc2', tunnel:'#ff9e6b', stretch:'#7cf2ff'};
 var LINE_PLAN = [[34.664, 28.159], [36.39, 28.002]];                    // the 170 km city as planned
@@ -744,6 +745,19 @@ D.firms.forEach(function(f){ cityOf(f.city, f.lon, f.lat).firms.push(f); });
 var UN_REPLY = 'https://spcommreports.ohchr.org/TMResultsBase/DownLoadFile?gId=', replies = byId('replies');
 var REPLY_DAY = new Intl.DateTimeFormat('en-GB', {timeZone:'UTC', day:'numeric', month:'short', year:'numeric'});
 function replyHtml(r){ return r ? r.g.map(function(g){ return '<a href="' + UN_REPLY + g + '" target="_blank" rel="noopener">Reply, received ' + REPLY_DAY.format(new Date(r.date)) + '</a>'; }).join(' · ') : '<span class="lbl">No reply on the UN’s record</span>'; }
+// No reply: a hollow red ring at the address, and a dotted red line from
+// Geneva to it, while the replies are told: the letter went, nothing came back.
+var NOREPLY = C.Color.fromCssColorString(COL.noreply);
+function silentNow(){ return replies === cur(); }
+function noReplyAt(lon, lat, words, about){
+  var pos = C.Cartesian3.fromDegrees(lon, lat);
+  var seen = live(function(){ return layerOn('letters') && now >= replies.t && facing(pos); });
+  add({position:pos, point:{pixelSize:20, color:C.Color.TRANSPARENT, outlineColor:live(function(){ return silentNow() || allLit() ? NOREPLY : OLD_COL; }), outlineWidth:3, disableDepthTestDistance:Infinity, show:seen},
+    label:words ? label(words, {font:'600 12px sans-serif', col:'#ff8a80', plate:true, v:C.VerticalOrigin.TOP, y:14, near:new C.DistanceDisplayCondition(0, 6e7), show:live(function(){ return seen.getValue() && silentNow(); })}) : undefined}, about);
+  add({polyline:{positions:arc(ll('geneva'), [lon, lat], ARC_RISE * 0.3), width:3, arcType:C.ArcType.NONE,
+    material:new C.PolylineDashMaterialProperty({color:NOREPLY, gapColor:C.Color.TRANSPARENT, dashLength:10}),
+    show:live(function(){ return layerOn('letters') && silentNow(); })}}, about);
+}
 function cityHtml(k){
   return '<p>On 28 April 2023 UN experts wrote to:</p><ul>' + (k.state ? '<li>' + letterLink(k.state.g, 'the government of ' + k.state.name + ' (' + k.state.ref + ')') + '<br><span class="lbl">' + esc(k.state.where) + '</span><br>' + replyHtml(k.state.reply) + '</li>' : '')
     + k.firms.map(function(f){ return '<li>' + letterLink(f.g, f.name) + '<br><span class="lbl">' + esc(f.where) + '</span><br>' + replyHtml(f.reply) + '</li>'; }).join('') + '</ul><p class="lbl">A letter asks questions; it is not a finding. Each link opens the letter, a PDF on the UN site. Governments are placed at their foreign ministry, firms at their headquarters in 2023.</p>';
@@ -762,6 +776,9 @@ Object.keys(places2).forEach(function(c){
     // Replies from the Americas draw after the camera turns to the Atlantic.
     if(r){ lines.push(arrow(replies, arc([t.who.lon, t.who.lat], ll('geneva'), ARC_RISE * 0.55 * (1 + 0.4 * j)), COL.reply, 'letters', 0, {title:t.name + ' replies to the UN', html:'<p>' + replyHtml(r) + '</p><p class="lbl">' + esc(t.who.where) + '</p>'}, t.who.lon < -30 ? [replies.then.at + 0.05, 0.95] : [0, replies.then.at - 0.05])); }
   });
+  // Those with no reply on record: one ring each, the city's names on the first.
+  var silent = to.filter(function(t){ return !t.who.reply; });
+  silent.forEach(function(t, j){ noReplyAt(t.who.lon, t.who.lat, j ? '' : 'No reply: ' + silent.map(function(x){ return x.name; }).join(', '), t.about); });
   function lit(){ return letter2 === cur() || replies === cur() && to.some(function(t){ return t.who.reply; }) || allLit() || lines.indexOf(hover) >= 0 || dots.indexOf(hover) >= 0; }
   var words = c + ': ' + [k.state ? k.state.name.replace(/^the /, '') + ' govt' : '', k.firms.length ? (k.firms.length > 1 ? k.firms.length + ' firms' : k.firms[0].name) : ''].filter(Boolean).join(' + ');
   var blue = C.Color.fromCssColorString(COL.letter);
@@ -779,6 +796,10 @@ Object.keys(places2).forEach(function(c){
 });
 var SAU_LETTERS = {sau2020:{g:25483, t:'Saudi government, AL SAU 11/2020 (10 Aug 2020)'}, sau2023:{g:27993, t:'Saudi government, UA SAU 2/2023'}, pif:{g:27998, t:'Public Investment Fund, UA OTH 27/2023'}, neomco:{g:27999, t:'NEOM’s board, UA OTH 28/2023'}};
 var LETTER_TO = {sau2020:'riyadh', sau2023:'riyadh', pif:'pif', neomco:'neomco'};
+['pif', 'neomco'].forEach(function(k){
+  var p = D.places[LETTER_TO[k]], who = SAU_LETTERS[k].t.split(',')[0];
+  noReplyAt(p.lon, p.lat, 'No reply: ' + who, {title:who + ': no reply', html:'<p>' + letterLink(SAU_LETTERS[k].g, SAU_LETTERS[k].t) + '</p><p>' + replyHtml(null) + '</p>'});
+});
 events.forEach(function(e){
   (e.letters || []).forEach(function(k){
     if(!LETTER_TO[k]){ return; }
@@ -943,6 +964,7 @@ function counts(){
   var letters = (now >= byId('letter1').t ? 1 : 0) + (now >= letter2.t ? 29 : 0);
   var rows = [['Buildings no longer visible (at least)', g ? g.toLocaleString('en-US') : '0', 'red'], ['Villages evicted', String(emptied), 'gold'], ['Killed resisting', now >= killedAt ? '1' : '0', 'red'],
     ['Arrested (named by UN)', String(held), 'gold'], ['Sentenced to death (UN, ALQST)', String(deaths), 'red'], ['Released', String(out), 'green'], ['Died building NEOM (reported)', String(builders), 'gray'], ['UN letters sent', String(letters), 'blue']];
+  if(now >= replies.t){ rows.push(['No reply to the UN (2023 letters)', '15 of 29', 'red']); }
   if(now >= billE.t){ rows.push(['Spent on NEOM (reported)', '$50–64 bn', 'gold']); }
   return rows;
 }
@@ -954,7 +976,7 @@ var LAYERS = [
   ['evict', 'Evictions', [[null, 'Told to leave', 'threat', 'img'], [null, 'Evicted', 'evict', 'img'], [null, 'Moved to', COL.reloc, 'sw'], [null, 'Relocation site', 'resettle', 'img']]],
   ['people', 'People', [[null, 'Killed', COL.killed, 'dot'], [null, 'Taken to prison', COL.arrest, 'sw'], [null, 'Prison', 'prison', 'img'], [null, 'Court', 'court', 'img'], [null, 'Released', '#9be564', 'sw']]],
   ['deaths', 'Died building NEOM', [[null, 'Worker or staff death, place approximate', 'death', 'img']]],
-  ['letters', 'Letters', [[null, 'Letter from UN experts', COL.letter, 'sw'], [null, 'Reply to the UN', COL.reply, 'sw'], [null, 'Letter from rights groups', COL.ngo, 'sw']]],
+  ['letters', 'Letters', [[null, 'Letter from UN experts', COL.letter, 'sw'], [null, 'Reply to the UN', COL.reply, 'sw'], [null, 'No reply to the UN (2023)', COL.noreply, 'ring'], [null, 'Letter from rights groups', COL.ngo, 'sw']]],
   ['line', 'NEOM and The Line', [[null, 'Trench, reported 120 km', COL.cut, 'sw'], [null, 'Deepest cut, about 20 km', '#000', 'gash'], [null, '2.4 km expected by 2030', COL.stretch, 'sw'], [null, 'Rail tunnels, contracts terminated', COL.tunnel, 'sw'], [null, 'The Line, planned', COL.plan, 'sw'], [null, 'NEOM, approximate', COL.zone, 'sw']]],
   ['places', 'Place names', []]];
 $('key').innerHTML = LAYERS.map(function(l){
