@@ -90,6 +90,9 @@ a{color:#8fc1ff}
 #card .when{font:700 15px/1.3 Georgia,serif;color:var(--gold);margin-top:3px}
 #card h2{font:700 24px/1.15 Georgia,serif;margin:4px 0 8px}
 #card p{margin:0 0 8px;font-size:16px;line-height:1.5}
+#card h3{margin:10px 0 2px;font-size:14px}
+#card ol{margin:0 0 6px;padding-left:24px;font-size:14px;line-height:1.45}
+#card ol.silent li::marker{color:var(--red)}
 #card .src{font-size:12px}
 .tag{margin-left:6px;padding:1px 7px;border-radius:9px;background:var(--blue);color:#111;white-space:nowrap;text-transform:none;letter-spacing:0}
 .tag.press{background:#c9c9c9}.tag.map{background:#7ae0c3}
@@ -1031,7 +1034,26 @@ var YT_EMBED = 'https://www.youtube-nocookie.com/embed/';
 function card(e){
   var v = e.video ? '<div class="vid"><iframe src="' + YT_EMBED + e.video.yt + '?' + (playing ? '' : 'autoplay=1&') + 'rel=0' + (e.video.start ? '&start=' + e.video.start : '') + '" title="' + esc(e.video.label) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><div class="vlab">' + esc(e.video.label) + '</div>' : '';
   var go = e.link ? '<a class="go" href="' + e.link.url + '" target="_blank" rel="noopener">&#9654; ' + esc(e.link.label) + '</a>' : '';
-  $('card').innerHTML = '<div class="l">' + esc(e.chapter) + (e.kind ? ' <b class="tag ' + e.kind + '">' + TAG[e.kind] + '</b>' : '') + '</div><div class="when">' + esc(e.shown) + '</div><h2>' + esc(e.title) + '</h2><p>' + esc(e.text) + '</p>' + v + go + '<div class="src lbl">' + e.src.map(cite).join(' · ') + '</div>';
+  $('card').innerHTML = '<div class="l">' + esc(e.chapter) + (e.kind ? ' <b class="tag ' + e.kind + '">' + TAG[e.kind] + '</b>' : '') + '</div><div class="when">' + esc(e.shown) + '</div><h2>' + esc(e.title) + '</h2><p>' + esc(e.text) + '</p>' + (e.id === 'replies' ? replyLists() : '') + v + go + '<div class="src lbl">' + e.src.map(cite).join(' · ') + '</div>';
+}
+// "Who stays silent": four numbered lists. A name links to its reply, or,
+// with none on the UN's record, to the UN's letter it left unanswered.
+function replyLists(){
+  var gov = D.states.map(function(x){ return {name:x.name.replace(/^the /, ''), g:x.g, reply:x.reply}; })
+    .concat([{name:'Saudi Arabia', g:SAU_LETTERS.sau2023.g, reply:{date:'2023-06-26', g:[37585, 37607]}}]);
+  var firms = D.firms.map(function(x){ return {name:x.name, g:x.g, reply:x.reply}; })
+    .concat([{name:'Public Investment Fund (Saudi state fund)', g:SAU_LETTERS.pif.g}, {name:'NEOM Company, its board', g:SAU_LETTERS.neomco.g}]);
+  function byName(a, b){ return a.name.localeCompare(b.name); }
+  function byDate(a, b){ return a.reply.date < b.reply.date ? -1 : 1; }
+  function silentLi(x){ return '<li><a href="' + UN_PDF + x.g + '" target="_blank" rel="noopener">' + esc(x.name) + '</a></li>'; }
+  function replyLi(x){ return '<li><a href="' + UN_REPLY + x.reply.g[0] + '" target="_blank" rel="noopener">' + esc(x.name) + '</a> <span class="lbl">' + REPLY_DAY.format(new Date(x.reply.date)) + (x.reply.g.length > 1 ? ', <a href="' + UN_REPLY + x.reply.g[1] + '" target="_blank" rel="noopener">part 2</a>' : '') + '</span></li>'; }
+  function list(title, items, cls, li){ return '<h3>' + title + ' (' + items.length + ')</h3><ol' + (cls ? ' class="' + cls + '"' : '') + '>' + items.map(li).join('') + '</ol>'; }
+  var no = function(x){ return !x.reply; }, yes = function(x){ return !!x.reply; };
+  return list('Governments that did not reply', gov.filter(no).sort(byName), 'silent', silentLi)
+    + list('Firms and funds that did not reply', firms.filter(no).sort(byName), 'silent', silentLi)
+    + '<p class="lbl" style="font-size:12px">Each name above links to the UN’s letter to it. Each name below links to its reply, dated as the UN received it.</p>'
+    + list('Governments that replied', gov.filter(yes).sort(byDate), '', replyLi)
+    + list('Firms that replied', firms.filter(yes).sort(byDate), '', replyLi);
 }
 var chapterNames = [];
 events.forEach(function(e){ if(chapterNames.indexOf(e.chapter) < 0){ chapterNames.push(e.chapter); } });
