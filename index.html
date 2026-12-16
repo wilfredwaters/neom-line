@@ -741,22 +741,31 @@ function cityOf(name, lon, lat){ return places2[name] = places2[name] || {name:n
 D.states.forEach(function(st){ cityOf(st.city, st.lon, st.lat).state = st; });
 D.firms.forEach(function(f){ cityOf(f.city, f.lon, f.lat).firms.push(f); });
 function cityHtml(k){
-  return '<p>On 28 April 2023 UN experts wrote to:</p><ul>' + (k.state ? '<li>' + letterLink(k.state.g, 'the government of ' + k.state.name + ' (' + k.state.ref + ')') + '</li>' : '')
-    + k.firms.map(function(f){ return '<li>' + letterLink(f.g, f.name) + '</li>'; }).join('') + '</ul><p class="lbl">A letter asks questions; it is not a finding. Each link opens the letter, a PDF on the UN site.</p>';
+  return '<p>On 28 April 2023 UN experts wrote to:</p><ul>' + (k.state ? '<li>' + letterLink(k.state.g, 'the government of ' + k.state.name + ' (' + k.state.ref + ')') + '<br><span class="lbl">' + esc(k.state.where) + '</span></li>' : '')
+    + k.firms.map(function(f){ return '<li>' + letterLink(f.g, f.name) + '<br><span class="lbl">' + esc(f.where) + '</span></li>'; }).join('') + '</ul><p class="lbl">A letter asks questions; it is not a finding. Each link opens the letter, a PDF on the UN site. Governments are placed at their foreign ministry, firms at their headquarters in 2023.</p>';
 }
 Object.keys(places2).forEach(function(c){
-  var k = places2[c], where = C.Cartesian3.fromDegrees(k.lon, k.lat), about = {title:c, html:cityHtml(k)};
-  // One arc per letter: a city with a government and a firm gets two, each
-  // rising higher than the last so they part on the way.
-  var to = (k.state ? [{title:'UN letter to the government of ' + k.state.name, html:'<p>' + letterLink(k.state.g, 'the government of ' + k.state.name + ' (' + k.state.ref + ')') + '</p>'}] : [])
-    .concat(k.firms.map(function(f){ return {title:'UN letter to ' + f.name, html:'<p>' + letterLink(f.g, f.name) + '</p>'}; }));
-  var lines = to.map(function(t, j){ return arrow(letter2, arc(ll('geneva'), [k.lon, k.lat], ARC_RISE * (1 + 0.4 * j)), COL.letter, 'letters', 0, t); }), dot;
-  var seen = live(function(){ return layerOn('letters') && grown(letter2) >= 1 && facing(where); });
-  function lit(){ return letter2 === cur() || allLit() || lines.indexOf(hover) >= 0 || hover === dot; }
+  var k = places2[c], about = {title:c, html:cityHtml(k)};
+  // One arc per letter, each to its recipient's own address: the government's
+  // foreign ministry or the firm's headquarters. Arcs to one city rise higher
+  // each time, so they part on the way.
+  var to = (k.state ? [{who:k.state, name:k.state.name.replace(/^the /, '') + ' government', gov:true, about:{title:'UN letter to the government of ' + k.state.name, html:'<p>' + letterLink(k.state.g, 'the government of ' + k.state.name + ' (' + k.state.ref + ')') + '</p><p class="lbl">' + esc(k.state.where) + '</p>'}}] : [])
+    .concat(k.firms.map(function(f){ return {who:f, name:f.name, about:{title:'UN letter to ' + f.name, html:'<p>' + letterLink(f.g, f.name) + '</p><p class="lbl">' + esc(f.where) + '</p>'}}; }));
+  var lines = to.map(function(t, j){ return arrow(letter2, arc(ll('geneva'), [t.who.lon, t.who.lat], ARC_RISE * (1 + 0.4 * j)), COL.letter, 'letters', 0, t.about); }), dots = [];
+  function lit(){ return letter2 === cur() || allLit() || lines.indexOf(hover) >= 0 || dots.indexOf(hover) >= 0; }
   var words = c + ': ' + [k.state ? k.state.name.replace(/^the /, '') + ' govt' : '', k.firms.length ? (k.firms.length > 1 ? k.firms.length + ' firms' : k.firms[0].name) : ''].filter(Boolean).join(' + ');
   var blue = C.Color.fromCssColorString(COL.letter);
-  dot = add({position:where, point:{pixelSize:k.state ? 11 : 8, color:live(function(){ return lit() ? blue : OLD_COL; }), outlineColor:k.state ? C.Color.WHITE : C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity, show:seen},
-    label:label(words, {font:'600 12px sans-serif', col:'#cfe6ff', plate:true, near:new C.DistanceDisplayCondition(2e6, 6e7), show:live(function(){ return seen.getValue() && lit(); })})}, about);
+  // A dot at each address. From afar the first names the city; close up each names its recipient.
+  to.forEach(function(t, j){
+    var where = C.Cartesian3.fromDegrees(t.who.lon, t.who.lat);
+    var seen = live(function(){ return layerOn('letters') && grown(letter2) >= 1 && facing(where); });
+    var ent = add({position:where, point:{pixelSize:t.gov ? 11 : 8, color:live(function(){ return lit() ? blue : OLD_COL; }), outlineColor:t.gov ? C.Color.WHITE : C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity, show:seen},
+      label:label(j ? t.name : words, {font:'600 12px sans-serif', col:'#cfe6ff', plate:true, near:new C.DistanceDisplayCondition(j || to.length < 2 ? 0 : 2e6, j ? 2e6 : 6e7), show:live(function(){ return seen.getValue() && lit(); })})}, j ? t.about : about);
+    dots.push(ent);
+    if(!j && to.length > 1){
+      add({position:where, label:label(t.name, {font:'600 12px sans-serif', col:'#cfe6ff', plate:true, near:new C.DistanceDisplayCondition(0, 2e6), show:live(function(){ return seen.getValue() && lit(); })})}, t.about);
+    }
+  });
 });
 var SAU_LETTERS = {sau2020:{g:25483, t:'Saudi government, AL SAU 11/2020 (10 Aug 2020)'}, sau2023:{g:27993, t:'Saudi government, UA SAU 2/2023'}, pif:{g:27998, t:'Public Investment Fund, UA OTH 27/2023'}, neomco:{g:27999, t:'NEOM’s board, UA OTH 28/2023'}};
 var LETTER_TO = {sau2020:'riyadh', sau2023:'riyadh', pif:'pif', neomco:'neomco'};

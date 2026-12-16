@@ -304,145 +304,163 @@
    "id": "aecom",
    "name": "AECOM",
    "city": "Dallas",
-   "lat": 32.7767,
-   "lon": -96.797,
-   "g": 28030
+   "lat": 32.9294,
+   "lon": -96.8187,
+   "g": 28030,
+   "where": "One Galleria Tower, 13355 Noel Road"
   },
   {
    "id": "aedas",
    "name": "Aedas",
    "city": "Hong Kong",
-   "lat": 22.2793,
-   "lon": 114.1628,
-   "g": 28031
+   "lat": 22.2862,
+   "lon": 114.2134,
+   "g": 28031,
+   "where": "One Island East, 18 Westlands Road, Quarry Bay"
   },
   {
    "id": "airproducts",
    "name": "Air Products",
    "city": "Allentown",
-   "lat": 40.6023,
-   "lon": -75.4714,
-   "g": 28032
+   "lat": 40.5601,
+   "lon": -75.5815,
+   "g": 28032,
+   "where": "1940 Air Products Boulevard, Trexlertown"
   },
   {
    "id": "bechtel",
    "name": "Bechtel",
    "city": "Reston",
-   "lat": 38.9586,
-   "lon": -77.357,
-   "g": 28033
+   "lat": 38.9545,
+   "lon": -77.3575,
+   "g": 28033,
+   "where": "12011 Sunset Hills Road"
   },
   {
    "id": "bcg",
    "name": "Boston Consulting Group",
    "city": "Boston",
-   "lat": 42.3601,
-   "lon": -71.0589,
-   "g": 28034
+   "lat": 42.351,
+   "lon": -71.0435,
+   "g": 28034,
+   "where": "200 Pier 4 Boulevard (approximate)"
   },
   {
    "id": "proberts",
    "name": "Bureau Proberts",
    "city": "Brisbane",
-   "lat": -27.4698,
-   "lon": 153.0251,
-   "g": 28035
+   "lat": -27.4667,
+   "lon": 153.0279,
+   "g": 28035,
+   "where": "Level 14, 100 Creek Street"
   },
   {
    "id": "cscec",
    "name": "China State Construction",
    "city": "Beijing",
-   "lat": 39.9042,
-   "lon": 116.4074,
-   "g": 28042
+   "lat": 39.9359,
+   "lon": 116.327,
+   "g": 28042,
+   "where": "15 Sanlihe Road (street, approximate)"
   },
   {
    "id": "fcc",
    "name": "FCC Construcción",
    "city": "Madrid",
-   "lat": 40.4168,
-   "lon": -3.7038,
-   "g": 28024
+   "lat": 40.5065,
+   "lon": -3.6715,
+   "g": 28024,
+   "where": "Avenida del Camino de Santiago 40, Las Tablas (approximate)"
   },
   {
    "id": "hyundai",
    "name": "Hyundai E&C",
    "city": "Seoul",
-   "lat": 37.5665,
-   "lon": 126.978,
-   "g": 28043
+   "lat": 37.578,
+   "lon": 126.9875,
+   "g": 28043,
+   "where": "Hyundai Building, 75 Yulgok-ro"
   },
   {
    "id": "keller",
    "name": "Keller",
    "city": "London",
-   "lat": 51.5072,
-   "lon": -0.1276,
-   "g": 28044
+   "lat": 51.5197,
+   "lon": -0.1812,
+   "g": 28044,
+   "where": "2 Kingdom Street, Paddington"
   },
   {
    "id": "lava",
    "name": "LAVA",
    "city": "Berlin",
-   "lat": 52.52,
-   "lon": 13.405,
-   "g": 28022
+   "lat": 52.5295,
+   "lon": 13.4126,
+   "g": 28022,
+   "where": "Saarbrücker Straße 24"
   },
   {
    "id": "mckinsey",
    "name": "McKinsey",
    "city": "New York",
-   "lat": 40.7128,
-   "lon": -74.006,
-   "g": 28045
+   "lat": 40.711,
+   "lon": -74.0116,
+   "g": 28045,
+   "where": "3 World Trade Center, 175 Greenwich Street"
   },
   {
    "id": "morphosis",
    "name": "Morphosis",
-   "city": "Los Angeles",
-   "lat": 34.0522,
-   "lon": -118.2437,
-   "g": 28046
+   "city": "Culver City",
+   "lat": 34.0277,
+   "lon": -118.3841,
+   "g": 28046,
+   "where": "3440 Wesley Street, Culver City"
   },
   {
    "id": "oliverwyman",
    "name": "Oliver Wyman",
    "city": "New York",
-   "lat": 40.758,
-   "lon": -73.9855,
-   "g": 28047
+   "lat": 40.7569,
+   "lon": -73.982,
+   "g": 28047,
+   "where": "1166 Avenue of the Americas"
   },
   {
    "id": "samsung",
    "name": "Samsung C&T",
    "city": "Seoul",
-   "lat": 37.5172,
-   "lon": 127.0473,
-   "g": 28048
+   "lat": 37.5495,
+   "lon": 127.1754,
+   "g": 28048,
+   "where": "26 Sangil-ro 6-gil, Gangdong-gu (street)"
   },
   {
    "id": "solarwater",
    "name": "Solar Water",
    "city": "London",
-   "lat": 51.515,
-   "lon": -0.09,
-   "g": 28049
+   "lat": 51.5281,
+   "lon": -0.0773,
+   "g": 28049,
+   "where": "9 Perseverance Works, Kingsland Road (registered office, 2023)"
   },
   {
    "id": "unstudio",
    "name": "UNStudio",
    "city": "Amsterdam",
-   "lat": 52.3676,
-   "lon": 4.9041,
-   "g": 28050
+   "lat": 52.3575,
+   "lon": 4.8976,
+   "g": 28050,
+   "where": "Stadhouderskade 113"
   },
   {
    "id": "zaha",
    "name": "Zaha Hadid Architects",
    "city": "London",
-   "lat": 51.5246,
-   "lon": -0.0786,
-   "g": 28051
+   "lat": 51.5245,
+   "lon": -0.1071,
+   "g": 28051,
+   "where": "10 Bowling Green Lane, Clerkenwell"
   }
  ],
  "sources": {
@@ -1854,73 +1872,81 @@
    "id": "usa",
    "name": "United States",
    "city": "Washington",
-   "lat": 38.9072,
-   "lon": -77.0369,
+   "lat": 38.8945,
+   "lon": -77.0485,
    "g": 28021,
-   "ref": "UA USA 10/2023"
+   "ref": "UA USA 10/2023",
+   "where": "Department of State, 2201 C Street NW"
   },
   {
    "id": "esp",
    "name": "Spain",
    "city": "Madrid",
-   "lat": 40.4168,
-   "lon": -3.7038,
+   "lat": 40.4144,
+   "lon": -3.706,
    "g": 28023,
-   "ref": "UA ESP 3/2023"
+   "ref": "UA ESP 3/2023",
+   "where": "Ministry of Foreign Affairs, Palacio de Santa Cruz"
   },
   {
    "id": "aus",
    "name": "Australia",
    "city": "Canberra",
-   "lat": -35.2809,
-   "lon": 149.13,
+   "lat": -35.3105,
+   "lon": 149.1313,
    "g": 28028,
-   "ref": "UA AUS 1/2023"
+   "ref": "UA AUS 1/2023",
+   "where": "Department of Foreign Affairs and Trade, John McEwen Crescent, Barton (street, approximate)"
   },
   {
    "id": "chn",
    "name": "China",
    "city": "Beijing",
-   "lat": 39.9042,
-   "lon": 116.4074,
+   "lat": 39.9201,
+   "lon": 116.4295,
    "g": 28029,
-   "ref": "UA CHN 3/2023"
+   "ref": "UA CHN 3/2023",
+   "where": "Ministry of Foreign Affairs, Chaoyangmen Nandajie"
   },
   {
    "id": "deu",
    "name": "Germany",
    "city": "Berlin",
-   "lat": 52.52,
-   "lon": 13.405,
+   "lat": 52.514,
+   "lon": 13.3999,
    "g": 28038,
-   "ref": "UA DEU 2/2023"
+   "ref": "UA DEU 2/2023",
+   "where": "Federal Foreign Office, Werderscher Markt 1"
   },
   {
    "id": "nld",
    "name": "the Netherlands",
-   "city": "Amsterdam",
-   "lat": 52.3676,
-   "lon": 4.9041,
+   "city": "The Hague",
+   "lat": 52.08,
+   "lon": 4.3229,
    "g": 28039,
-   "ref": "UA NLD 1/2023"
+   "ref": "UA NLD 1/2023",
+   "where": "Ministry of Foreign Affairs, Rijnstraat 8, The Hague"
   },
   {
    "id": "kor",
    "name": "South Korea",
    "city": "Seoul",
-   "lat": 37.5665,
-   "lon": 126.978,
+   "lat": 37.5736,
+   "lon": 126.975,
    "g": 28040,
-   "ref": "UA KOR 3/2023"
+   "ref": "UA KOR 3/2023",
+   "where": "Ministry of Foreign Affairs, 60 Sajik-ro 8-gil"
   },
   {
    "id": "gbr",
    "name": "the United Kingdom",
    "city": "London",
-   "lat": 51.5072,
-   "lon": -0.1276,
+   "lat": 51.5022,
+   "lon": -0.1278,
    "g": 28041,
-   "ref": "UA GBR 11/2023"
+   "ref": "UA GBR 11/2023",
+   "where": "Foreign, Commonwealth and Development Office, King Charles Street"
   }
  ],
  "deaths": [
