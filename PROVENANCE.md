@@ -18,6 +18,12 @@ Wayback releases used (id, published): 21485 30 Jan 2020 (baseline); 20753 18 No
 taken weeks to months before Esri publishes it. Every tile loaded: `change.json` and `when.json` hold no
 missing scores (a footprint touching a failed tile is recorded as no score, never as gone).
 
+UN letter recipients, 28 April 2023 (`story.json`, `states` and `firms`): each placed at its own address,
+in `where`. Governments at their foreign ministry; firms at their headquarters in 2023, from company pages and
+registers found by web search on 16 Dec 2026, geocoded with OpenStreetMap Nominatim the same day. Marked
+approximate where only the street geocoded (Canberra, CSCEC, Samsung C&T) or the building did not (FCC, BCG).
+Solar Water's 2023 registered office is from third-party register copies, not Companies House itself.
+
 The Maqna query is not recorded: `tools/fetch_buildings.sql` covers the three villages only. Its file is
 kept so the result can be rebuilt without it.
 
