@@ -285,7 +285,8 @@ events.forEach(function(e, i){
   e.i = i;
   e.t = day(e.date);
   e.s = total;
-  e.d = i === 0 ? FIRST_D : Math.max(MIN_D, (e.title.length + e.text.length) / READ_CPS);
+  e.d = (i === 0 ? FIRST_D : Math.max(MIN_D, (e.title.length + e.text.length) / READ_CPS)) * (e.slow || 1);   // `slow`: a step given more time
+  e.d = Math.max(e.d, e.min_s || 0);                                      // `min_s`: at least this long, s
   total += e.d;
 });
 function eventAt(s){ for(var i = events.length - 1; i > 0; i--){ if(events[i].s <= s){ return i; } } return 0; }
@@ -313,7 +314,13 @@ function drawn(e, win){
 // An event with `then` changes view part way through its slot. Any other
 // event with arcs is seen whole: when its named view leaves an arc's origin
 // or destination out, the camera frames every end at once instead.
+// With `tour`, the camera moves through stops in turn, each from its share `at`.
 function viewOf(e){
+  if(e.tour){
+    var f = events[eventAt(s)] === e ? (s - e.s) / e.d : 0, v = e.tour[0].view;
+    e.tour.forEach(function(t){ if(f >= t.at){ v = t.view; } });
+    return v;
+  }
   if(e.then){ return events[eventAt(s)] === e && s - e.s >= e.d * e.then.at ? e.then.view : e.view; }
   if(e.fit === undefined){ e.fit = fitView(e); }
   return e.fit || e.view;
@@ -561,6 +568,15 @@ function arc(a, b, rise){
   return pts;
 }
 function ll(id){ var p = D.places[id]; return [p.lon, p.lat]; }
+// On a toured step, an arc draws while the camera is at the drawing stop
+// nearest its far end in longitude (stops with `look` only look).
+function tourWin(e, lon){
+  if(!e.tour){ return null; }
+  var best = -1, bestD = 999;
+  e.tour.forEach(function(t, i){ var dl = Math.abs(((lon - t.lon) % 360 + 540) % 360 - 180); if(!t.look && dl < bestD){ best = i; bestD = dl; } });
+  var a = e.tour[best].at, b = best + 1 < e.tour.length ? e.tour[best + 1].at : 1;
+  return [a + 0.08 * (b - a), a + 0.75 * (b - a)];
+}
 // An arrow along `pts`, drawn while event `e` is told and kept after it:
 // a 4 px line with a 20 px arrowhead at its tip. `about` is what pointing at
 // it shows in Details. `ends` names its origin and destination, shown at
@@ -772,12 +788,12 @@ Object.keys(places2).forEach(function(c){
   // each time, so they part on the way.
   var to = (k.state ? [{who:k.state, name:k.state.name.replace(/^the /, '') + ' government', gov:true, about:{title:'UN letter to the government of ' + k.state.name, html:'<p>' + letterLink(k.state.g, 'the government of ' + k.state.name + ' (' + k.state.ref + ')') + '</p><p class="lbl">' + esc(k.state.where) + '</p><p>' + replyHtml(k.state.reply) + '</p>'}}] : [])
     .concat(k.firms.map(function(f){ return {who:f, name:f.name, about:{title:'UN letter to ' + f.name, html:'<p>' + letterLink(f.g, f.name) + '</p><p class="lbl">' + esc(f.where) + '</p><p>' + replyHtml(f.reply) + '</p>'}}; }));
-  var lines = to.map(function(t, j){ return arrow(letter2, arc(ll('geneva'), [t.who.lon, t.who.lat], ARC_RISE * (1 + 0.4 * j)), COL.letter, 'letters', 0, t.about); }), dots = [];
+  var lines = to.map(function(t, j){ return arrow(letter2, arc(ll('geneva'), [t.who.lon, t.who.lat], ARC_RISE * (1 + 0.4 * j)), COL.letter, 'letters', 0, t.about, tourWin(letter2, t.who.lon)); }), dots = [];
   // Replies fly back to Geneva, lower than the letters so the two stay apart.
   to.forEach(function(t, j){
     var r = t.who.reply;
-    // Replies from the Americas draw after the camera turns to the Atlantic.
-    if(r){ lines.push(arrow(replies, arc([t.who.lon, t.who.lat], ll('geneva'), ARC_RISE * 0.55 * (1 + 0.4 * j)), COL.reply, 'letters', 0, {title:t.name + ' replies to the UN', html:'<p>' + replyHtml(r) + '</p><p class="lbl">' + esc(t.who.where) + '</p>'}, t.who.lon < -30 ? [replies.then.at + 0.05, 0.95] : [0, replies.then.at - 0.05])); }
+    // Each reply draws while the camera is over its part of the world.
+    if(r){ lines.push(arrow(replies, arc([t.who.lon, t.who.lat], ll('geneva'), ARC_RISE * 0.55 * (1 + 0.4 * j)), COL.reply, 'letters', 0, {title:t.name + ' replies to the UN', html:'<p>' + replyHtml(r) + '</p><p class="lbl">' + esc(t.who.where) + '</p>'}, tourWin(replies, t.who.lon))); }
   });
   // Those with no reply on record: one ring each, the city's names on the first.
   var silent = to.filter(function(t){ return !t.who.reply; });
@@ -806,7 +822,7 @@ var LETTER_TO = {sau2020:'riyadh', sau2023:'riyadh', pif:'pif', neomco:'neomco'}
 events.forEach(function(e){
   (e.letters || []).forEach(function(k){
     if(!LETTER_TO[k]){ return; }
-    arrow(e, arc(ll('geneva'), ll(LETTER_TO[k])), COL.letter, 'letters', 11, {title:'UN letter to the ' + SAU_LETTERS[k].t.split(',')[0], html:'<p>' + letterLink(SAU_LETTERS[k].g, SAU_LETTERS[k].t) + '</p>'}, null, [null, SAU_LETTERS[k].t.split(',')[0]]);
+    arrow(e, arc(ll('geneva'), ll(LETTER_TO[k])), COL.letter, 'letters', 11, {title:'UN letter to the ' + SAU_LETTERS[k].t.split(',')[0], html:'<p>' + letterLink(SAU_LETTERS[k].g, SAU_LETTERS[k].t) + '</p>'}, tourWin(e, ll(LETTER_TO[k])[0]), [null, SAU_LETTERS[k].t.split(',')[0]]);
   });
   if(e.reply){ arrow(e, arc(ll('riyadh'), ll('geneva'), 0.1), COL.reply, 'letters', 9, {title:'Saudi Arabia replies', html:'<p>27 pages rejecting the experts’ concerns (ALQST, Dezeen).</p><p>' + replyHtml({date:'2023-06-26', g:[37585]}) + ' · ' + replyHtml({date:'2023-07-10', g:[37607]}) + '</p>'}, null, ['Saudi government, Riyadh', null]); }
 });

@@ -113,6 +113,24 @@
    "lon": -37.74,
    "km": 7000,
    "pitch": -90
+  },
+  "tour_europe": {
+   "lat": 40,
+   "lon": 20,
+   "km": 8000,
+   "pitch": -90
+  },
+  "tour_asia": {
+   "lat": 15,
+   "lon": 85,
+   "km": 15000,
+   "pitch": -90
+  },
+  "tour_americas": {
+   "lat": 42,
+   "lon": -55,
+   "km": 16000,
+   "pitch": -90
   }
  },
  "places": {
@@ -1439,6 +1457,24 @@
    "ref": "UA SAU 2/2023",
    "hl": [
     "geneva"
+   ],
+   "slow": 2,
+   "tour": [
+    {
+     "view": "tour_europe",
+     "at": 0,
+     "lon": 20
+    },
+    {
+     "view": "tour_asia",
+     "at": 0.33,
+     "lon": 85
+    },
+    {
+     "view": "tour_americas",
+     "at": 0.66,
+     "lon": -55
+    }
    ]
   },
   {
@@ -1465,7 +1501,7 @@
    "date": "2023-06-26",
    "shown": "May 2023 to January 2024",
    "chapter": "The UN warns the world",
-   "view": "replies",
+   "view": "tour_asia",
    "focus": [
     "geneva"
    ],
@@ -1478,10 +1514,30 @@
    "hl": [
     "geneva"
    ],
-   "then": {
-    "view": "repliesusa",
-    "at": 0.5
-   }
+   "tour": [
+    {
+     "view": "tour_asia",
+     "at": 0,
+     "lon": 85
+    },
+    {
+     "view": "tour_europe",
+     "at": 0.25,
+     "lon": 20
+    },
+    {
+     "view": "repliesusa",
+     "at": 0.5,
+     "lon": -38
+    },
+    {
+     "view": "tour_americas",
+     "at": 0.75,
+     "lon": -55,
+     "look": true
+    }
+   ],
+   "min_s": 28
   },
   {
    "id": "reply",
