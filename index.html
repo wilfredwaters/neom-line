@@ -306,8 +306,23 @@ function drawn(e, win){
   if(!playing && events[eventAt(s)] === e){ return 1; }
   return Math.max(0, Math.min(1, ((s - e.s) / e.d - win[0]) / (win[1] - win[0])));
 }
-// An event with `then` changes view part way through its slot.
-function viewOf(e){ return e.then && events[eventAt(s)] === e && s - e.s >= e.d * e.then.at ? e.then.view : e.view; }
+// An event with `then` changes view part way through its slot. Any other
+// event with arcs is seen whole: when its named view leaves an arc's origin
+// or destination out, the camera frames every end at once instead.
+function viewOf(e){
+  if(e.then){ return events[eventAt(s)] === e && s - e.s >= e.d * e.then.at ? e.then.view : e.view; }
+  if(e.fit === undefined){ e.fit = fitView(e); }
+  return e.fit || e.view;
+}
+var FIT_IN = 0.45;      // an end farther than this share of the view's range from its center is out of frame
+var FIT_RANGE = 2.6;    // camera range as a multiple of the ends' bounding radius
+function fitView(e){
+  var v = D.views[e.view], c = C.Cartesian3.fromDegrees(v.lon, v.lat), ends = e.arcEnds || [];
+  if(!ends.some(function(p){ return C.Cartesian3.distance(c, p) > v.km * 1000 * FIT_IN; })){ return null; }
+  var b = C.BoundingSphere.fromPoints(ends), g = C.Cartographic.fromCartesian(b.center);
+  if(!g){ return null; }
+  return {lon:C.Math.toDegrees(g.longitude), lat:C.Math.toDegrees(g.latitude), km:Math.max(v.km, b.radius * FIT_RANGE / 1000), pitch:Math.min(v.pitch, -70)};
+}
 function byId(id){ return events.filter(function(e){ return e.id === id; })[0]; }
 
 // --- Globe ----------------------------------------------------------
@@ -574,6 +589,7 @@ function arrow(e, pts, col, layer, width, about, win, ends){
   function lit(){ return e === cur() || allLit() || hover === ent || hover === head; }
   function tip(){ return Math.max(1, Math.round(drawn(e, win) * (pts.length - 1))); }
   var tint = live(function(){ return lit() ? c : OLD_COL; });
+  (e.arcEnds = e.arcEnds || []).push(pts[0], pts[pts.length - 1]);
   ent = add({polyline:{width:ARC_PX, arcType:C.ArcType.NONE, material:new C.ColorMaterialProperty(tint),
     show:live(function(){ return layerOn(layer) && drawn(e, win) > 0.04; }),
     positions:live(function(){ return pts.slice(0, tip() + 1); })}}, about);
@@ -710,6 +726,7 @@ events.filter(function(e){ return e.mark === 'london'; }).forEach(function(e, i)
   add({position:at('london'), point:{pixelSize:9, color:C.Color.fromCssColorString('#f4a261'), outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity, show:live(function(){ return layerOn('people') && grown(e) > 0 && facing(at('london')); })},
     label:label('London', {near:new C.DistanceDisplayCondition(5e5, 2e7), show:live(function(){ return layerOn('people') && grown(e) > 0 && facing(at('london')); })})},
     {title:'London', text:'Where Alya al-Huwaiti, who shared his videos, says she was threatened (BBC, April 2020), and where Col. Rabih Alenezi now lives in exile (BBC, May 2024).'});
+  arrow(e, arc(ll('khuraybah'), ll('london'), 0.15), '#f4a261', 'people', 7, {title:'His videos reach London', text:'Alya al-Huwaiti, in London, shares his videos; she says she is threatened with Khashoggi’s fate (BBC, April 2020).'}, null, ['al-Khuraybah', null]);
 });
 arrow(byId('colonel'), arc(ll('tabuk'), ll('london'), 0.15), '#f4a261', 'people', 7, {title:'Col. Rabih Alenezi goes into exile', text:'He told the BBC he refused the order to clear al-Khuraybah, and left Saudi Arabia for Britain in 2023.'}, null, ['Tabuk', null]);
 
@@ -971,7 +988,7 @@ function cite(id){ var x = D.sources[id]; return x.url ? '<a href="' + x.url + '
 // The card: what happened, the video of it if there is one, and sources.
 var YT_EMBED = 'https://www.youtube-nocookie.com/embed/';
 function card(e){
-  var v = e.video ? '<div class="vid"><iframe src="' + YT_EMBED + e.video.yt + '?autoplay=1&rel=0' + (e.video.start ? '&start=' + e.video.start : '') + '" title="' + esc(e.video.label) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><div class="vlab">' + esc(e.video.label) + '</div>' : '';
+  var v = e.video ? '<div class="vid"><iframe src="' + YT_EMBED + e.video.yt + '?' + (playing ? '' : 'autoplay=1&') + 'rel=0' + (e.video.start ? '&start=' + e.video.start : '') + '" title="' + esc(e.video.label) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><div class="vlab">' + esc(e.video.label) + '</div>' : '';
   var go = e.link ? '<a class="go" href="' + e.link.url + '" target="_blank" rel="noopener">&#9654; ' + esc(e.link.label) + '</a>' : '';
   $('card').innerHTML = '<div class="l">' + esc(e.chapter) + (e.kind ? ' <b class="tag ' + e.kind + '">' + TAG[e.kind] + '</b>' : '') + '</div><div class="when">' + esc(e.shown) + '</div><h2>' + esc(e.title) + '</h2><p>' + esc(e.text) + '</p>' + v + go + '<div class="src lbl">' + e.src.map(cite).join(' · ') + '</div>';
 }
@@ -988,8 +1005,6 @@ function tell(i, instant){
   Array.from($('chapters').children).forEach(function(b){ b.setAttribute('aria-current', b.dataset.ch === e.chapter); });
   showPic(picFor(i), instant);
   if(follow){ fly(viewOf(e), instant ? 0 : FLY_S); }
-  // A video plays where it happened: the story waits for it.
-  if(e.video && playing){ setPlaying(false); say('Paused for the video. Press Play to go on.'); }
 }
 var lastPaint = -1;
 function draw(instant){
