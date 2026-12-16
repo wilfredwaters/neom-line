@@ -729,9 +729,13 @@ function cityHtml(k){
 }
 Object.keys(places2).forEach(function(c){
   var k = places2[c], where = C.Cartesian3.fromDegrees(k.lon, k.lat), about = {title:c, html:cityHtml(k)};
-  var line = arrow(letter2, arc(ll('geneva'), [k.lon, k.lat]), COL.letter, 'letters', k.state ? 10 : 8, about), dot;
+  // One arc per letter: a city with a government and a firm gets two, each
+  // rising higher than the last so they part on the way.
+  var to = (k.state ? [{title:'UN letter to the government of ' + k.state.name, html:'<p>' + letterLink(k.state.g, 'the government of ' + k.state.name + ' (' + k.state.ref + ')') + '</p>'}] : [])
+    .concat(k.firms.map(function(f){ return {title:'UN letter to ' + f.name, html:'<p>' + letterLink(f.g, f.name) + '</p>'}; }));
+  var lines = to.map(function(t, j){ return arrow(letter2, arc(ll('geneva'), [k.lon, k.lat], ARC_RISE * (1 + 0.4 * j)), COL.letter, 'letters', 0, t); }), dot;
   var seen = live(function(){ return layerOn('letters') && grown(letter2) >= 1 && facing(where); });
-  function lit(){ return letter2 === cur() || allLit() || hover === line || hover === dot; }
+  function lit(){ return letter2 === cur() || allLit() || lines.indexOf(hover) >= 0 || hover === dot; }
   var words = c + ': ' + [k.state ? k.state.name.replace(/^the /, '') + ' govt' : '', k.firms.length ? (k.firms.length > 1 ? k.firms.length + ' firms' : k.firms[0].name) : ''].filter(Boolean).join(' + ');
   var blue = C.Color.fromCssColorString(COL.letter);
   dot = add({position:where, point:{pixelSize:k.state ? 11 : 8, color:live(function(){ return lit() ? blue : OLD_COL; }), outlineColor:k.state ? C.Color.WHITE : C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity, show:seen},
