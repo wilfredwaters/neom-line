@@ -107,6 +107,12 @@
    "lon": 80,
    "km": 15000,
    "pitch": -90
+  },
+  "repliesusa": {
+   "lat": 51.06,
+   "lon": -37.74,
+   "km": 7000,
+   "pitch": -90
   }
  },
  "places": {
@@ -1473,7 +1479,7 @@
     "geneva"
    ],
    "then": {
-    "view": "atlantic",
+    "view": "repliesusa",
     "at": 0.5
    }
   },
