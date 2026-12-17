@@ -148,7 +148,9 @@ a{color:#8fc1ff}
   #card h2{font-size:21px}
   #clock{top:6px;font-size:16px;padding:3px 9px}
   #places{top:40px}
-  #tally{bottom:26px;left:6px;font-size:11px;min-width:0;padding:5px 8px}
+  /* The totals leave the map: under the controls, in two columns. */
+  #tally{position:static;margin:0 12px 8px;font-size:12px;min-width:0;padding:6px 10px;display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+  .reading #tally{display:none}
   #tools{top:6px;right:6px;width:96px;gap:3px}
   #tools button{font-size:11px;padding:4px 2px}
   #note{right:110px}
@@ -1571,6 +1573,13 @@ setTimeout(function(){
 // The language button: Arabic, or back to English.
 if(LANG === 'ar'){ $('langBtn').textContent = 'English'; $('langBtn').lang = 'en'; }
 $('langBtn').onclick = function(){ setLang(LANG === 'ar' ? 'en' : 'ar'); };
+// Phones: the totals sit under the controls, not over the map.
+(function(){
+  var narrow = matchMedia('(max-width:700px)'), t = $('tally'), home = t.parentNode, next = t.nextSibling;
+  function seat(){ if(narrow.matches){ $('sheet').insertBefore(t, $('right')); } else { home.insertBefore(t, next); } }
+  narrow.addEventListener('change', seat);
+  seat();
+})();
 window.APP = {seek:function(x){ seek(x); }, events:events, total:total, viewer:viewer,
   // Test hooks: every entity with a details card, and show one by id ('b12' for a building).
   infoKeys:function(){ return Object.keys(info); }, info:function(id){ lastPick = null; showInfo(id); },
