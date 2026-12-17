@@ -144,7 +144,7 @@ window.I18N = {
 "Close data attribution": "أغلق مصادر البيانات",
 "Col. Rabih Alenezi goes into exile": "العقيد ربيع العنزي يذهب إلى المنفى",
 "Col. Rabih Alenezi, now in exile in Britain, tells the BBC he was ordered to clear al-Khuraybah with lethal force and refused. ALQST counts {0} villagers detained; {1} still held, {2} on death row.": "العقيد ربيع العنزي، المقيم الآن في المنفى في بريطانيا، يقول لـBBC إنه أُمر بإخلاء الخريبة بالقوة المميتة فرفض. تحصي القسط {0} من القرويين المعتقلين؛ {1} لا يزالون محتجزين، و{2} محكوم عليهم بالإعدام.",
-"Companies House": "Companies House (سجل الشركات البريطاني)",
+"Companies House": "سجل الشركات البريطاني (Companies House)",
 "Consultants asked to speak": "مطالبة المستشارين بالكلام",
 "Contracts are terminated at Trojena, the ${0} billion ski resort in the mountains, including a ${1} billion dam {2}% built.": "إنهاء عقود في تروجينا، منتجع التزلج الجبلي بقيمة {0} مليار دولار، منها سد بقيمة {1} مليار دولار أُنجز {2}% منه.",
 "Could not get your location.": "تعذّر تحديد موقعك.",
