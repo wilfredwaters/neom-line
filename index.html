@@ -8,11 +8,16 @@
 <script>window.CESIUM_BASE_URL = 'https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/';</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Widgets/widgets.css" integrity="sha384-ghEeMdcWWzRv/BPeUcX835vcKDGrxvROXisl/Btpv3GeekBUXTSPVcFJpI1Tcrgp" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js" integrity="sha384-NjnfFmgGsZtIySUfjWCAj8vyIDsmBcVTfQir26MMRe9pYb7nAJQbnclZdJ0QaMSp" crossorigin="anonymous"></script>
+<script src="i18n-ar.js"></script>
+<script src="i18n.js" data-key="neom-line-lang" data-lang="ar"></script>
 <script src="dock.js"></script>
 <script src="data.js"></script>
 <script src="tour.js" defer></script>
 <script src="tour-steps.js" defer></script>
 <style>
+#langBtn{float:right;margin:2px 0 0 8px;padding:2px 8px;font-size:12px}
+html[dir=rtl] #langBtn{float:left;margin:2px 8px 0 0}
+html[dir=rtl] canvas, html[dir=rtl] #map{direction:ltr}
 :root{--bg:#0f1114;--fg:#eceae4;--muted:#a3a7ad;--line:#33373d;--panel:rgba(15,17,20,.9);--gold:#ffb703;--red:#ff3b30;--blue:#6db3ff;--panelH:84px;--mapH:52svh}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:14px/1.45 -apple-system,"Segoe UI",Arial,sans-serif}
 #map{position:absolute;top:0;left:0;right:0;bottom:var(--panelH)}
@@ -196,7 +201,7 @@ a{color:#8fc1ff}
   <div id="details"><div class="hd"><span class="l">Details: point at the map</span><button id="detMin" type="button" aria-expanded="true">Hide</button></div><div id="detIn"><p class="lbl">Point at a village, prison or firm to see more.</p></div></div>
 </div>
 <div id="side">
-  <a class="esj" href="https://wilfredwaters.github.io/gis-for-equity/">&larr; Other ESJ Apps</a>
+  <a class="esj" href="https://wilfredwaters.github.io/gis-for-equity/">&larr; Other ESJ Apps</a> <button id="langBtn" type="button" data-no-l lang="ar">العربية</button>
   <h1>Erased for The Line</h1>
   <p class="sub">UN experts reported forced evictions and demolitions in three Howeitat villages for Saudi Arabia's NEOM. What the UN told the world, 2017 to today, with satellite pictures. Content warning: a killing and death sentences.</p>
   <div class="l">Map layers</div>
@@ -385,7 +390,7 @@ scene.preRender.addEventListener(function(){
 function at(id, h){ var p = D.places[id]; return C.Cartesian3.fromDegrees(p.lon, p.lat, h || 0); }
 function label(text, o){
   o = o || {};
-  return {text:text, font:o.font || '600 14px sans-serif', fillColor:C.Color.fromCssColorString(o.col || '#fff'), outlineColor:C.Color.BLACK, outlineWidth:4,
+  return {text:typeof text === 'string' ? tr(text) : text, font:o.font || '600 14px sans-serif', fillColor:C.Color.fromCssColorString(o.col || '#fff'), outlineColor:C.Color.BLACK, outlineWidth:4,
     style:C.LabelStyle.FILL_AND_OUTLINE, verticalOrigin:o.v || C.VerticalOrigin.BOTTOM, horizontalOrigin:o.h || C.HorizontalOrigin.CENTER,
     pixelOffset:new C.Cartesian2(o.x || 0, o.y === undefined ? -10 : o.y), disableDepthTestDistance:Infinity,
     distanceDisplayCondition:o.near, show:o.show, showBackground:!!o.plate, backgroundColor:C.Color.fromCssColorString('#0f1114').withAlpha(0.8)};
@@ -632,7 +637,7 @@ function goneIn(v){
 VILLAGES.forEach(function(v){
   var p = D.places[v];
   // Gone out of every building there, standing and unclear included.
-  function words(){ var g = goneIn(v); return p.name + (g.n ? '\n' + g.n + ' of ' + g.every + ' buildings no longer visible' : ''); }
+  function words(){ var g = goneIn(v); return tr(p.name) + (g.n ? '\n' + tr(g.n + ' of ' + g.every + ' buildings no longer visible') : ''); }
   var top = -90;                                  // label above the village's northern edge, clear of its footprints
   D.buildings.forEach(function(b){ if(b.v === v){ for(var k = 1; k < b.p.length; k += 2){ top = Math.max(top, b.p[k]); } } });
   add({position:C.Cartesian3.fromDegrees(p.lon, top + 0.002, 30), label:label('', {plate:true, y:-14, near:new C.DistanceDisplayCondition(0, 140000), show:live(function(){ return layerOn('homes'); })})},
@@ -642,7 +647,7 @@ VILLAGES.forEach(function(v){
 // From afar the three villages share one label.
 function goneAll(){ var g = 0; D.buildings.forEach(function(b){ if(THREE.indexOf(b.v) >= 0 && b.k === 'erased' && now >= b.gt){ g++; } }); return g; }
 add({position:C.Cartesian3.fromDegrees(35.15, 28.06, 30), label:label('', {plate:true, col:'#ffd0cc', y:12, v:C.VerticalOrigin.TOP, near:new C.DistanceDisplayCondition(140000, 6e6), show:live(function(){ return layerOn('homes'); })})},
-  {title:'The three villages', text:'al-Khuraybah, Sharma and Gayal.'}).label.text = live(function(){ var g = goneAll(); return 'Howeitat villages' + (g ? ': ' + g.toLocaleString('en-US') + ' buildings no longer visible' : ''); });
+  {title:'The three villages', text:'al-Khuraybah, Sharma and Gayal.'}).label.text = live(function(){ var g = goneAll(); return tr('Howeitat villages' + (g ? ': ' + g.toLocaleString('en-US') + ' buildings no longer visible' : '')); });
 
 // Abdul Rahim al-Huwaiti: the mark stays once he is killed.
 var killedAt = byId('killed').t;
@@ -809,8 +814,8 @@ PRISONS.forEach(function(id){
   function lit(){ return newSince(first) || inStep(id) || allLit() || hover === ent || arcTold(id); }
   ent = add({position:at(id, 60), billboard:Object.assign(sym('prison', 30), {show:seen, color:live(function(){ return lit() ? C.Color.WHITE : OLD_TINT; })}),
     label:label('', {plate:true, col:'#e8d4ff', h:C.HorizontalOrigin.LEFT, v:C.VerticalOrigin.CENTER, x:20, y:0, near:new C.DistanceDisplayCondition(0, 6e6), show:live(function(){ return seen.getValue() && lit(); })})},
-    {title:p.name, text:function(){ var l = heldAt(id); return 'Prison. Held here last, as the UN letter tells it: ' + (l.join(', ') || 'none now') + '.' + (p.note ? ' Place ' + p.note + '.' : ''); }})
-  ent.label.text = live(function(){ var l = heldAt(id); return 'PRISON: ' + p.name + (l.length ? '\n' + l.join('\n') : ''); });
+    {title:p.name, text:function(){ var l = heldAt(id); return tr('Prison. Held here last, as the UN letter tells it:') + ' ' + (l.map(function(x){ return tr(x); }).join(LANG === 'ar' ? '، ' : ', ') || tr('none now')) + '.' + (p.note ? ' ' + tr('Place ' + p.note + '.') : ''); }})
+  ent.label.text = live(function(){ var l = heldAt(id); return tr('PRISON') + ': ' + tr(p.name) + (l.length ? '\n' + l.map(function(x){ return tr(x); }).join('\n') : ''); });
 });
 // Courts: sentencing, appeal, and the Supreme Court still to rule.
 [['court', 'death', 'Sentenced Shadly, Ibrahim and Atallah to death (UN: 5 Aug 2022; ALQST: 2 Oct 2022).'],
@@ -871,7 +876,7 @@ function noReplyAt(lon, lat, words, about, own){
   add({position:pos, point:{pixelSize:20, color:C.Color.TRANSPARENT, outlineColor:live(function(){ return silentNow() || allLit() ? NOREPLY : OLD_COL; }), outlineWidth:3, disableDepthTestDistance:Infinity, show:seen},
     label:words ? label(words, {font:'600 12px sans-serif', col:'#ff8a80', plate:true, v:C.VerticalOrigin.TOP, y:14, near:new C.DistanceDisplayCondition(own ? 2e6 : 0, 6e7), show:live(function(){ return seen.getValue() && silentNow(); })}) : undefined}, about);
   // Close up, each ring names its own recipient.
-  if(own){ add({position:pos, label:label('No reply: ' + own, {font:'600 12px sans-serif', col:'#ff8a80', plate:true, v:C.VerticalOrigin.TOP, y:14, near:new C.DistanceDisplayCondition(0, 2e6), show:live(function(){ return seen.getValue() && silentNow(); })})}, about); }
+  if(own){ add({position:pos, label:label(tr('No reply') + ': ' + tr(own), {font:'600 12px sans-serif', col:'#ff8a80', plate:true, v:C.VerticalOrigin.TOP, y:14, near:new C.DistanceDisplayCondition(0, 2e6), show:live(function(){ return seen.getValue() && silentNow(); })})}, about); }
   add({polyline:{positions:arc(ll('geneva'), [lon, lat], ARC_RISE * 1.25), width:5, arcType:C.ArcType.NONE,   // above the letters, so it shows at the end
     material:new C.PolylineDashMaterialProperty({color:NOREPLY, gapColor:C.Color.TRANSPARENT, dashLength:14}),
     show:live(function(){ return layerOn('letters') && (silentNow() || allLit()); })}}, about);   // kept at the end: who never answered
@@ -896,9 +901,9 @@ Object.keys(places2).forEach(function(c){
   });
   // Those with no reply on record: one ring each, the city's names on the first.
   var silent = to.filter(function(t){ return !t.who.reply; });
-  silent.forEach(function(t, j){ noReplyAt(t.who.lon, t.who.lat, j ? '' : 'No reply: ' + silent.map(function(x){ return x.name; }).join(', '), t.about, silent.length > 1 ? t.name : ''); });
+  silent.forEach(function(t, j){ noReplyAt(t.who.lon, t.who.lat, j ? '' : tr('No reply') + ': ' + silent.map(function(x){ return tr(x.name); }).join(LANG === 'ar' ? '، ' : ', '), t.about, silent.length > 1 ? t.name : ''); });
   function lit(){ return letter2 === cur() || replies === cur() && to.some(function(t){ return t.who.reply; }) || allLit() || lines.indexOf(hover) >= 0 || dots.indexOf(hover) >= 0; }
-  var words = c + ': ' + [k.state ? k.state.name.replace(/^the /, '') + ' govt' : '', k.firms.length ? (k.firms.length > 1 ? k.firms.length + ' firms' : k.firms[0].name) : ''].filter(Boolean).join(' + ');
+  var words = tr(c) + ': ' + [k.state ? tr(k.state.name.replace(/^the /, '') + ' govt') : '', k.firms.length ? (k.firms.length > 1 ? tr(k.firms.length + ' firms') : tr(k.firms[0].name)) : ''].filter(Boolean).join(' + ');
   var blue = C.Color.fromCssColorString(COL.letter);
   // A dot at each address. From afar the first names the city; close up each names its recipient.
   to.forEach(function(t, j){
@@ -916,7 +921,7 @@ var SAU_LETTERS = {sau2020:{g:25483, t:'Saudi government, AL SAU 11/2020 (10 Aug
 var LETTER_TO = {sau2020:'riyadh', sau2023:'riyadh', pif:'pif', neomco:'neomco'};
 ['pif', 'neomco'].forEach(function(k){
   var p = D.places[LETTER_TO[k]], who = SAU_LETTERS[k].t.split(',')[0];
-  noReplyAt(p.lon, p.lat, 'No reply: ' + who, {title:who + ': no reply', html:'<p>' + letterLink(SAU_LETTERS[k].g, SAU_LETTERS[k].t) + '</p><p>' + replyHtml(null) + '</p>'});
+  noReplyAt(p.lon, p.lat, tr('No reply') + ': ' + tr(who), {title:who + ': no reply', html:'<p>' + letterLink(SAU_LETTERS[k].g, SAU_LETTERS[k].t) + '</p><p>' + replyHtml(null) + '</p>'});
 });
 events.forEach(function(e){
   (e.letters || []).forEach(function(k){
@@ -977,7 +982,7 @@ events.forEach(function(e){
     var where = C.Cartesian3.fromDegrees(gs[0].lon, gs[0].lat), win = e.tour ? stopWin(e, 0) : null;
     var seen = live(function(){ return layerOn('letters') && drawn(e, win) > 0 && facing(where); });
     add({position:where, point:{pixelSize:8, color:C.Color.fromCssColorString(COL.ngo), outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity, show:seen},
-      label:label(c + ': ' + gs.map(function(g){ return g.short; }).join(', '), {font:'600 12px sans-serif', col:'#ffe3a3', plate:true, y:-16, near:new C.DistanceDisplayCondition(0, 6e7), show:live(function(){ return seen.getValue() && events[eventAt(s)] === e; })})},
+      label:label(tr(c) + ': ' + gs.map(function(g){ return tr(g.short); }).join(LANG === 'ar' ? '، ' : ', '), {font:'600 12px sans-serif', col:'#ffe3a3', plate:true, y:-16, near:new C.DistanceDisplayCondition(0, 6e7), show:live(function(){ return seen.getValue() && events[eventAt(s)] === e; })})},
       {title:'Signed in ' + c, html:'<ul>' + gs.map(function(g){ return '<li>' + esc(g.org) + '</li>'; }).join('') + '</ul>' + about.html});
   });
   // The firms written to.
@@ -1531,7 +1536,12 @@ setTimeout(function(){
   setPlaying(true);
 }, 1500);
 // For the tour (tour-steps.js): set the scene each step explains.
+// The language button: Arabic, or back to English.
+if(LANG === 'ar'){ $('langBtn').textContent = 'English'; $('langBtn').lang = 'en'; }
+$('langBtn').onclick = function(){ setLang(LANG === 'ar' ? 'en' : 'ar'); };
 window.APP = {seek:function(x){ seek(x); }, events:events, total:total, viewer:viewer,
+  // Test hooks: every entity with a details card, and show one by id ('b12' for a building).
+  infoKeys:function(){ return Object.keys(info); }, info:function(id){ lastPick = null; showInfo(id); },
   go:function(id){ setMode('story'); setPlaying(false); leavePlace(); setFollow(true); seek(byId(id).s); },
   reset:function(){ setMode('story'); setPlaying(false); setFollow(true); seek(events[events.length - 1].s); }};
 })();
