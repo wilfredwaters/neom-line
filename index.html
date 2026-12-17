@@ -132,6 +132,7 @@ a{color:#8fc1ff}
 #intro div{background:var(--panel);padding:16px 22px;border-radius:8px;text-align:center;max-width:440px;font:600 17px/1.4 Georgia,serif}
 #intro[hidden]{display:none}
 /* Phone: map on top, a drag bar, then everything else scrolls. */
+@media (hover:none) and (pointer:coarse){#nav{display:none}}
 @media (max-width:700px){
   html,body{overflow:hidden}
   body{display:flex;flex-direction:column;height:100svh}
@@ -151,8 +152,7 @@ a{color:#8fc1ff}
   #tools{top:6px;right:6px;width:96px;gap:3px}
   #tools button{font-size:11px;padding:4px 2px}
   #note{right:110px}
-  #nav{bottom:26px;right:6px;grid-template-columns:repeat(3,30px)}
-  #nav button{width:30px;height:30px;font-size:14px}
+  #nav{display:none}                            /* fingers pan, pinch and turn */
   .reading #sheet{display:flex;flex-direction:column;overflow:hidden}
   .reading #side,.reading #panel{display:none}
   .reading #right{flex:1;min-height:0}
