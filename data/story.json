@@ -807,6 +807,14 @@
   "unsaureply2": {
    "name": "Saudi reply, part 2 (UN, received 10 Jul 2023)",
    "url": "https://spcommreports.ohchr.org/TMResultsBase/DownLoadFile?gId=37607"
+  },
+  "putdeath": {
+   "name": "Put to Death: Saudi Press Agency statements, 2004–2026 (our record)",
+   "url": "https://wilfredwaters.github.io/saudi-executions/"
+  },
+  "amnesty2015": {
+   "name": "Amnesty International: Killing in the name of justice (2015)",
+   "url": "https://www.amnesty.org/en/documents/mde23/2092/2015/en/"
   }
  },
  "events": [
@@ -2003,6 +2011,30 @@
    "src": [
     "semafor2026"
    ]
+  },
+  {
+   "id": "axe",
+   "date": "2026-12-12",
+   "shown": "2004 to December 2026",
+   "chapter": "For nothing",
+   "view": "kingdom",
+   "title": "Where they could die",
+   "text": "The Saudi Press Agency announces executions and the region of each. In its record we found 2,736 people executed from 2004 to December 2026, 373 of them for terrorism, the charge the UN letter describes. Of those, 139 were executed in Riyadh region, where the men were tried, and 84 on days of mass executions across several regions; 11 in Tabuk region, the men's home. If the Supreme Court upholds the sentences, the record points to Riyadh. Beheading by sword is the usual method, Amnesty International says. No date has been announced.",
+   "src": [
+    "putdeath",
+    "amnesty2015",
+    "un2023",
+    "alqst2025"
+   ],
+   "likely": "Riyadh",
+   "focus": [
+    "supreme",
+    "tabuk"
+   ],
+   "hl": [
+    "supreme"
+   ],
+   "min_s": 22
   },
   {
    "id": "end",

@@ -1226,6 +1226,57 @@ scene.postRender.addEventListener(function(){
   });
 });
 
+// --- Executions: where Saudi Arabia announces them -------------------------
+//
+// From the Put to Death record of Saudi Press Agency statements (tools/executions.py). In their step the
+// years count up from 2004: each region's circle grows with everyone executed there (area), a dark core
+// with those executed for terrorism. Then the region where most terrorism executions took place pulses:
+// the likeliest place, by that record, if the sentences are carried out. The circles stay.
+var EX = D.executions, axeE = byId('axe'), EX_KM = 5.5;                 // circle radius: km per square root of a person
+var EX_COL = '#c1121f', EX_CORE = '#4a070c';
+var EX_NAMES = {'Riyadh':'Riyadh region', 'Makkah':'Mecca region', 'Madinah':'Medina region', 'Eastern Province':'Eastern Province', 'Qassim':'Qassim', 'Asir':'Asir',
+  'Tabuk':'Tabuk region', 'Hail':'Hail', 'Northern Borders':'Northern Borders', 'Jazan':'Jazan', 'Najran':'Najran', 'Al-Baha':'Al-Baha', 'Al-Jouf':'Al-Jouf'};
+function exYears(){ return grown(axeE) >= 1 ? EX.years.length : Math.max(1, Math.ceil(grown(axeE) * EX.years.length)); }   // years shown so far
+function exSum(r, key){ var n = 0, y = exYears(); for(var i = 0; i < y; i++){ n += EX.regions[r][key][i]; } return n; }
+function exOn(){ return layerOn('exec') && grown(axeE) > 0; }
+function exLit(){ return axeE === cur() || allLit(); }
+Object.keys(EX.regions).forEach(function(r){
+  var g = EX.regions[r];
+  if(g.lat == null || !g.all.some(Boolean)){ return; }
+  var pos = C.Cartesian3.fromDegrees(g.lon, g.lat, 0), about = {title:tr('Executions announced: {r}', {r:tr(EX_NAMES[r])}), text:function(){
+    return tr(sum(g.all) + ' people executed, ' + sum(g.terror) + ' of them for terrorism, in the Saudi Press Agency statements we found (2004–2026).'); }};
+  function sum(a){ return a.reduce(function(x, y){ return x + y; }, 0); }
+  function circ(key, col, alpha, out){
+    return add({position:pos, ellipse:{semiMajorAxis:live(function(){ return Math.max(1, EX_KM * 1000 * Math.sqrt(exSum(r, key))); }), semiMinorAxis:live(function(){ return Math.max(1, EX_KM * 1000 * Math.sqrt(exSum(r, key))); }),
+      height:0, material:new C.ColorMaterialProperty(live(function(){ return C.Color.fromCssColorString(col).withAlpha(exLit() ? alpha : alpha * 0.5); })), outline:!!out, outlineColor:C.Color.fromCssColorString('#ff6b6b'),
+      show:live(function(){ return exOn() && exSum(r, key) > 0; })}}, about);
+  }
+  circ('all', EX_COL, 0.4, true);
+  circ('terror', EX_CORE, 0.85, false);
+  add({position:C.Cartesian3.fromDegrees(g.lon, g.lat, 80), label:label(live(function(){
+      var a = exSum(r, 'all'), t = exSum(r, 'terror');
+      return tr(EX_NAMES[r]) + '\n' + tr(a + ' executed') + (t ? ' · ' + tr(t + ' for terrorism') : '');
+    }), {col:'#ffb3b8', plate:true, font:'600 13px sans-serif', near:new C.DistanceDisplayCondition(0, 6e6), show:live(function(){ return exOn() && exLit() && exSum(r, 'all') > 0; })})}, about);
+});
+// The years as they count, over the Empty Quarter, and what has no place on the map.
+add({position:C.Cartesian3.fromDegrees(50.2, 20.6, 80), label:label(live(function(){
+    var y = exYears(), n = 0, t = 0;
+    Object.keys(EX.regions).forEach(function(r){ for(var i = 0; i < y; i++){ n += EX.regions[r].all[i]; t += EX.regions[r].terror[i]; } });
+    return tr('2004–' + EX.years[y - 1] + ': ' + n + ' executed, ' + t + ' for terrorism');
+  }), {font:'700 18px Georgia,serif', col:'#ffb3b8', plate:true, near:new C.DistanceDisplayCondition(0, 8e6), show:live(function(){ return exOn() && axeE === cur(); })})});
+// The likeliest place, by the record: five slow pulses once the years have counted, then its label stays.
+var likely = EX.regions[axeE.likely], likelyAt = C.Cartesian3.fromDegrees(likely.lon, likely.lat, 0), likelyFrom = Infinity, likelyStep = null;
+scene.preRender.addEventListener(function(){
+  if(cur() !== likelyStep){ likelyStep = cur(); likelyFrom = Infinity; }
+  if(cur() === axeE && likelyFrom === Infinity && grown(axeE) >= 1){ likelyFrom = performance.now(); }
+});
+function likelyPulse(){ var t = performance.now() - likelyFrom; return exOn() && t >= 0 && t < 5 * Math.PI * 600; }
+add({position:likelyAt, ellipse:{semiMajorAxis:live(function(){ return 160000 + 70000 * Math.abs(Math.sin(performance.now() / 600)); }), semiMinorAxis:live(function(){ return 160000 + 70000 * Math.abs(Math.sin(performance.now() / 600)); }),
+  height:0, material:C.Color.WHITE.withAlpha(0), outline:true, outlineColor:C.Color.fromCssColorString('#ffffff'), outlineWidth:2, show:live(likelyPulse)}});
+add({position:C.Cartesian3.fromDegrees(likely.lon, likely.lat - 1.6, 80), label:label('Likeliest place, by the record,\nif the sentences are carried out', {col:'#fff', plate:true, v:C.VerticalOrigin.TOP, y:0,
+  near:new C.DistanceDisplayCondition(0, 6e6), show:live(function(){ return exOn() && grown(axeE) >= 1 && exLit(); })})},
+  {title:'If the death sentences are carried out', text:axeE.text});
+
 // --- The Line ---------------------------------------------------------
 
 var planE = byId('line'), digE = byId('dig'), billE = byId('bill'), tunE = byId('tunnels');
@@ -1312,6 +1363,7 @@ var LAYERS = [
   ['homes', 'Buildings in the villages', [['gone', 'No longer visible in later pictures (dark: in an earlier step)', COL.gone, 'dot'], ['stands', 'Test sees no change (often wrong: see About)', COL.stands, 'dot'], ['unclear', 'Unclear in 2020', COL.unclear, 'dot']]],
   ['evict', 'Evictions', [[null, 'Told to leave', 'threat', 'img'], [null, 'Evicted', 'evict', 'img'], [null, 'Moved to', COL.reloc, 'sw'], [null, 'Relocation site', 'resettle', 'img']]],
   ['people', 'People', [[null, 'Killed', COL.killed, 'dot'], [null, 'Taken to prison', COL.arrest, 'sw'], [null, 'Prison', 'prison', 'img'], [null, 'Court', 'court', 'img'], [null, 'Released', '#9be564', 'sw']]],
+  ['exec', 'Executions announced, 2004–2026', [[null, 'All, by region (circle area)', EX_COL, 'dot'], [null, 'For terrorism', EX_CORE, 'dot'], [null, 'Likeliest place, by the record', '#ffffff', 'ring']]],
   ['deaths', 'Died building NEOM', [[null, 'Worker or staff death, place approximate', 'death', 'img']]],
   ['letters', 'Letters', [[null, 'Letter from UN experts', COL.letter, 'sw'], [null, 'Reply to the UN', COL.reply, 'sw'], [null, 'No reply to the UN (2023)', COL.noreply, 'ring'], [null, 'Letter from rights groups', COL.ngo, 'sw'], [null, 'Group signing on to it', COL.ngo, 'sw thin']]],
   ['line', 'NEOM and The Line', [[null, 'Trench, reported 120 km', COL.cut, 'sw'], [null, 'Deepest cut, about 20 km', '#000', 'gash'], [null, '2.4 km expected by 2030', COL.stretch, 'sw'], [null, 'Rail tunnels, contracts terminated', COL.tunnel, 'sw'], [null, 'The Line, planned', COL.plan, 'sw'], [null, 'NEOM, approximate', COL.zone, 'sw']]],

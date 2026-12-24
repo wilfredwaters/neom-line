@@ -35,6 +35,7 @@ python3 tools/change.py                      # in a work folder with vill.csv: f
 python3 tools/when.py                        # writes when.json: first picture each footprint stops standing out
 python3 tools/add_village.py maqna           # Maqna, the same test, into data/buildings.json
 python3 tools/extract_letters.py             # data/letters.json from the two UN PDFs
+python3 -I tools/executions.py ../saudi-executions/data/executions.csv   # data/executions.json: executions announced by region and year
 python3 tools/build.py                       # data.js, with checks on dates, places, views, sources, letter cues
 uv run --with pillow python tools/validate_sample.py OUT [TILES]   # the blind hand-check sheets
 uv run --with numpy --with pillow python tests/test_score.py      # the test on made-up pictures
@@ -51,6 +52,7 @@ will refuse it rather than run something else.
 | `data/change.json` | `77c34c8405637fd978a1b7e40f3470c1b39a7b073cf962201d105be125209a3f` |
 | `data/when.json` | `f7d3cfd60d4f7a6502d612cbf4d0ec4da64755cc188dcf0286cd79b8d6d51f2e` |
 | `data/buildings.json` | `462e79d93bf20d49198e8f7550ee0a06dce0007bc1feb5e227b51ff7042f4e64` |
+| `data/executions.json` | `490fafac7767882f97d7d169af2b823b4df79bbf33338eab4284111d7bb53d73` |
 | `data/letters.json` | `cf95d501dd33eb96e3cb34cde638d83c8f4d3dea6e26f61ff22a5bad8d15478d` |
 | `data/validation_sample.csv` | `45cc105d331acb9cdb03ed61b337be0b352ecac04aeb18d7f6eff7777d028e9d` |
 
@@ -81,3 +83,10 @@ The red count is a floor: precision is high (27 of 30 decided), recall is poor (
 `.github/workflows/check.yml`: `data.js` rebuilds and matches; Python compiles; the page's JavaScript
 parses; `tests/test_score.py` passes. No browser test: map interactions, layout and phones are checked by
 hand.
+
+## Where executions are announced (`data/executions.json`, step "Where they could die")
+
+From the Put to Death app's record of Saudi Press Agency statements, 2004-08-13 to 2026-12-14: 2,736 people, with
+gaps in 2010-13 where the archive is near empty. Each region's circle sits on its capital; 84 executed for terrorism
+on days naming several regions and 48 with no region have no place on the map. "Likeliest place" is the region with
+the most terrorism executions in that record (Riyadh, 139 of 373), not a prediction: no date has been announced.

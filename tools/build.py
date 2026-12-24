@@ -3,6 +3,7 @@
   story.json     events, places, views, firms, sources, cues (hand-written)
   letters.json   the two UN letters, from tools/extract_letters.py
   buildings.json Overture footprints with their fate, from tools/when.py
+  executions.json executions announced by region and year, from tools/executions.py
 
 The build stops on anything the page could not show: an unknown place,
 view or source, or letter cues that don't match the letter's paragraphs.
@@ -21,6 +22,7 @@ def main():
     story = json.loads((ROOT / 'data/story.json').read_text())
     letters = json.loads((ROOT / 'data/letters.json').read_text())
     buildings = json.loads((ROOT / 'data/buildings.json').read_text())
+    executions = json.loads((ROOT / 'data/executions.json').read_text())   # tools/executions.py
     ids = {e['id'] for e in story['events']}
 
     for e in story['events']:
@@ -45,7 +47,7 @@ def main():
                 fail(f"{l['ref']}: no event {cue}")
             part['cue'] = cue
 
-    data = dict(story, letters=letters, buildings=buildings)
+    data = dict(story, letters=letters, buildings=buildings, executions=executions)
     data.pop('cues')
     (ROOT / 'data.js').write_text('window.DATA = ' + json.dumps(data, separators=(',', ':'), ensure_ascii=False) + ';\n')
     print(f"data.js: {len(story['events'])} events, {len(buildings)} buildings, {sum(len(l['parts']) for l in letters)} letter paragraphs")
