@@ -808,7 +808,7 @@ window.I18N = {
 "{0} {m0} {1}: Halted until after {2}": "{0} {m0} {1}: متوقفة حتى ما بعد {2}",
 "{0} {m0} {1}: The bill": "{0} {m0} {1}: الفاتورة",
 "{0} {m0} {1}: The last house": "{0} {m0} {1}: البيت الأخير",
-"{0}, a Finance Ministry employee in al-Khuraybah. Killed by Special Forces at his home on {1} {m0} {2} after refusing to leave (UN letter AL SAU {3}/{4}). Where the house stood is not published: the mark is beside the village.": "{0} عامًا، موظف في وزارة المالية في الخريبة. قتلته القوات الخاصة في بيته في {1} {m0} {2} بعد رفضه الرحيل (رسالة الأمم المتحدة AL SAU {3}/{4}). مكان البيت غير منشور: العلامة بجوار القرية.",
+"{0}, a Finance Ministry employee in al-Khuraybah. Killed by Special Forces at his home on {1} {m0} {2} after refusing to leave (UN letter AL SAU {3}/{4}). Where the house stood is not published: the mark sits in the middle of the village, the dashed ring around its buildings.": "{0} عامًا، موظف في وزارة المالية في الخريبة. قتلته القوات الخاصة في بيته في {1} {m0} {2} بعد رفضه الرحيل (رسالة الأمم المتحدة AL SAU {3}/{4}). مكان البيت غير منشور: العلامة في وسط القرية، والدائرة المتقطعة حول مبانيها.",
 "{0}. A falling pipe killed one; a wall fell on another; one died handling explosives. NEOM listed eight workplace deaths in {1}.": "{0}. قتل أنبوب ساقط أحدهم؛ وسقط جدار على آخر؛ ومات ثالث وهو يتعامل مع متفجرات. وسجلت نيوم ثماني وفيات في مواقع العمل في {1}.",
 "{0}. Drowned at a NEOM beach trying to rescue someone. NEOM banned scuba diving for a while after.": "{0}. غرق على شاطئ في نيوم وهو يحاول إنقاذ شخص. وحظرت نيوم الغوص لفترة بعد ذلك.",
 "{0}. Killed in a head-on crash at night, after safety staff had warned NEOM about late driving on the region’s roads.": "{0}. قُتل في حادث تصادم وجهًا لوجه ليلًا، بعد أن حذّر موظفو السلامة نيوم من القيادة الليلية على طرق المنطقة.",
@@ -881,5 +881,7 @@ window.I18N = {
 "Al-Baha": "الباحة",
 "Al-Jouf": "الجوف",
 "Put to Death: Saudi Press Agency statements, {0}–{1} (our record)": "«حتى الموت»: بيانات وكالة الأنباء السعودية، {0}–{1} (سجلنا)",
-"Amnesty International: Killing in the name of justice ({0})": "منظمة العفو الدولية: القتل باسم العدالة ({0})"
+"Amnesty International: Killing in the name of justice ({0})": "منظمة العفو الدولية: القتل باسم العدالة ({0})",
+"Abdul Rahim al-Huwaiti, shot dead at home, {0} {m0} {1}": "عبد الرحيم الحويطي، قُتل بالرصاص في بيته، {0} {m0} {1}",
+"His home was inside the dashed ring: where it stood is not published.": "كان بيته داخل الدائرة المتقطعة: موقعه بالضبط لم يُنشر."
 };

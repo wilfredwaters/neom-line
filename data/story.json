@@ -161,6 +161,12 @@
    "lon": 6.1406,
    "km": 2900,
    "pitch": -90
+  },
+  "khuraybah_home": {
+   "lat": 28.0625,
+   "lon": 35.1806,
+   "km": 7.5,
+   "pitch": -72
   }
  },
  "places": {
@@ -1041,7 +1047,7 @@
    "date": "2020-04-13",
    "shown": "13 April 2020",
    "chapter": "Eviction",
-   "view": "villages",
+   "view": "khuraybah_home",
    "focus": [
     "khuraybah"
    ],

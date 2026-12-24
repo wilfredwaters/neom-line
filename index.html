@@ -10,6 +10,7 @@
 <script src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js" integrity="sha384-NjnfFmgGsZtIySUfjWCAj8vyIDsmBcVTfQir26MMRe9pYb7nAJQbnclZdJ0QaMSp" crossorigin="anonymous"></script>
 <script src="i18n-ar.js"></script>
 <script src="i18n.js" data-key="neom-line-lang" data-lang="ar"></script>
+<script src="arabic-labels.js"></script>
 <script src="dock.js"></script>
 <script src="data.js"></script>
 <script src="tour.js" defer></script>
@@ -165,6 +166,8 @@ a{color:#8fc1ff}
 .hl{position:absolute;left:0;top:0;pointer-events:none;z-index:2;display:none}
 .hl i{position:absolute;left:-48px;top:-48px;width:96px;height:96px;background-size:cover;animation:hlp 1.1s ease-out infinite}
 .hl.left b{left:auto;right:54px}
+.homenote{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:4;max-width:min(520px,80%);background:rgba(15,17,20,.85);border:1px dashed #ff3b30;border-radius:6px;padding:8px 12px;color:#fff;font:13px/1.4 sans-serif;text-align:center;pointer-events:none;display:none}
+.homenote b{display:block;color:#ff8a80;font:700 15px Georgia,serif;margin-bottom:2px}
 .hl b{position:absolute;left:54px;top:-12px;white-space:nowrap;font:700 15px sans-serif;color:#ffd0cc;background:rgba(15,17,20,.85);padding:2px 6px;border-radius:3px}
 @keyframes hlp{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.3);opacity:.35}}
 </style>
@@ -395,7 +398,7 @@ scene.preRender.addEventListener(function(){
 function at(id, h){ var p = D.places[id]; return C.Cartesian3.fromDegrees(p.lon, p.lat, h || 0); }
 function label(text, o){
   o = o || {};
-  return {text:typeof text === 'string' ? tr(text) : text, font:o.font || '600 14px sans-serif', fillColor:C.Color.fromCssColorString(o.col || '#fff'), outlineColor:C.Color.BLACK, outlineWidth:4,
+  return {text:arLabelText(C, typeof text === 'string' ? tr(text) : text),   // Arabic: joined, right to left (arabic-labels.js) font:o.font || '600 14px sans-serif', fillColor:C.Color.fromCssColorString(o.col || '#fff'), outlineColor:C.Color.BLACK, outlineWidth:4,
     style:C.LabelStyle.FILL_AND_OUTLINE, verticalOrigin:o.v || C.VerticalOrigin.BOTTOM, horizontalOrigin:o.h || C.HorizontalOrigin.CENTER,
     pixelOffset:new C.Cartesian2(o.x || 0, o.y === undefined ? -10 : o.y), disableDepthTestDistance:Infinity,
     distanceDisplayCondition:o.near, show:o.show, showBackground:!!o.plate, backgroundColor:C.Color.fromCssColorString('#0f1114').withAlpha(0.8)};
@@ -460,10 +463,13 @@ function wrapWords(text){
   return String(text || '').split('\n').map(function(line){
     var w = line.split(' ').filter(Boolean), out = [];
     if(w.length <= WRAP_WORDS){ return line; }
+    // An Arabic label is already laid out right to left (arabic-labels.js): its first words are last.
+    var rtl = LANG === 'ar' && /[\uFB50-\uFEFF\u0600-\u06FF]/.test(line);
+    if(rtl){ w.reverse(); }
     for(var i = 0; i < w.length; i += WRAP_WORDS){ out.push(w.slice(i, i + WRAP_WORDS)); }
     var last = out[out.length - 1];
     if(last.length === 1 && out.length > 1){ last.unshift(out[out.length - 2].pop()); }   // no word alone on a line
-    return out.map(function(x){ return x.join(' '); }).join('\n');
+    return out.map(function(x){ return (rtl ? x.slice().reverse() : x).join(' '); }).join('\n');
   }).join('\n');
 }
 var EDGE_PX = 6, RETURN_PASSES = 3;   // a hidden label comes back after its spot is free this many times running
@@ -605,7 +611,7 @@ function placeLabels(){
       p = ent._place = {own:own, base:C.Cartesian2.clone(base), slot:0, dx:0, hide:false, free:0};
       L.show = new C.CallbackProperty(function(time){ return C.Property.getValueOrDefault(own, time, true) && !p.hide; }, false);
       var ownText = L.text;
-      L.text = new C.CallbackProperty(function(time){ return wrapWords(C.Property.getValueOrUndefined(ownText, time)); }, false);
+      if(!ent.noWrap){ L.text = new C.CallbackProperty(function(time){ return wrapWords(C.Property.getValueOrUndefined(ownText, time)); }, false); }   // noWrap: its lines are set by hand
     }
     p.live = false;
     var pos = ent.position && ent.position.getValue(t), dd = C.Property.getValueOrUndefined(L.distanceDisplayCondition, t);
@@ -829,20 +835,31 @@ VILLAGES.forEach(function(v){
   var top = -90;                                  // label above the village's northern edge, clear of its footprints
   D.buildings.forEach(function(b){ if(b.v === v){ for(var k = 1; k < b.p.length; k += 2){ top = Math.max(top, b.p[k]); } } });
   add({position:C.Cartesian3.fromDegrees(p.lon, top + 0.002, 30), label:label('', {plate:true, y:-14, near:new C.DistanceDisplayCondition(0, 140000), show:live(function(){ return layerOn('homes'); })})},
-    {title:p.name, text:function(){ var g = goneIn(v); return (PEOPLE[v] || 'A Howeitat village.') + ' Overture Maps lists ' + g.all + ' buildings here that are no longer visible in later satellite pictures; ' + g.n + ' by the date shown.' + (p.note ? ' Place ' + p.note + '.' : ''); }}).label.text = live(words);
+    {title:p.name, text:function(){ var g = goneIn(v); return (PEOPLE[v] || 'A Howeitat village.') + ' Overture Maps lists ' + g.all + ' buildings here that are no longer visible in later satellite pictures; ' + g.n + ' by the date shown.' + (p.note ? ' Place ' + p.note + '.' : ''); }}).label.text = arLabelText(C, live(words));
 });
 
 // From afar the three villages share one label.
 function goneAll(){ var g = 0; D.buildings.forEach(function(b){ if(THREE.indexOf(b.v) >= 0 && b.k === 'erased' && now >= b.gt){ g++; } }); return g; }
 add({position:C.Cartesian3.fromDegrees(35.15, 28.06, 30), label:label('', {plate:true, col:'#ffd0cc', y:12, v:C.VerticalOrigin.TOP, near:new C.DistanceDisplayCondition(140000, 6e6), show:live(function(){ return layerOn('homes'); })})},
-  {title:'The three villages', text:'al-Khuraybah, Sharma and Gayal.'}).label.text = live(function(){ var g = goneAll(); return tr('Howeitat villages' + (g ? ': ' + g.toLocaleString('en-US') + ' buildings no longer visible' : '')); });
+  {title:'The three villages', text:'al-Khuraybah, Sharma and Gayal.'}).label.text = arLabelText(C, live(function(){ var g = goneAll(); return tr('Howeitat villages' + (g ? ': ' + g.toLocaleString('en-US') + ' buildings no longer visible' : '')); }));
 
 // Abdul Rahim al-Huwaiti: the mark stays once he is killed.
 var killedAt = byId('killed').t;
-add({position:C.Cartesian3.fromDegrees(D.places.khuraybah.lon - 0.006, D.places.khuraybah.lat - 0.004, 30),
-  point:{pixelSize:14, color:C.Color.fromCssColorString(COL.killed), outlineColor:C.Color.WHITE, outlineWidth:2, disableDepthTestDistance:Infinity, show:live(function(){ return now >= killedAt && layerOn('people'); })},
-  label:label('Abdul Rahim al-Huwaiti\nshot dead at home, 13 Apr 2020', {col:'#ff8a80', h:C.HorizontalOrigin.RIGHT, v:C.VerticalOrigin.TOP, x:-8, y:8, plate:true, near:new C.DistanceDisplayCondition(0, 140000), show:live(function(){ return now >= killedAt && layerOn('people'); })})},
-  {title:'Abdul Rahim al-Huwaiti', html:'<p>43, a Finance Ministry employee in al-Khuraybah. Killed by Special Forces at his home on 13 April 2020 after refusing to leave (UN letter AL SAU 11/2020). Where the house stood is not published: the mark is beside the village.</p><ul>'
+// His label shows on his own step only, so the mark is never read as a second death; the dot stays.
+// On that step a dashed ring marks where his home was: somewhere in al-Khuraybah, the exact house not published.
+var killedE = byId('killed'), HOME = {lon:35.1806, lat:28.0672, km:2.3};   // the village's buildings, 5th to 95th percentile
+function onKilled(){ return cur() === killedE; }
+add({polyline:{positions:(function(){ var out = []; for(var a = 0; a <= 64; a++){ var t = a / 64 * 2 * Math.PI; out.push(C.Cartesian3.fromDegrees(HOME.lon + HOME.km / (111.32 * Math.cos(HOME.lat * Math.PI / 180)) * Math.cos(t), HOME.lat + HOME.km / 110.57 * Math.sin(t), 20)); } return out; })(),
+  width:3, clampToGround:false, material:new C.PolylineDashMaterialProperty({color:C.Color.fromCssColorString(COL.killed), dashLength:18}), show:live(function(){ return onKilled() && layerOn('people'); })}});
+// What the ring means, in a caption over the map while the step lasts (map labels keep off lines: the ring is one).
+var homeNote = document.createElement('div');
+homeNote.className = 'homenote';
+homeNote.innerHTML = '<b>' + esc(tr('Abdul Rahim al-Huwaiti, shot dead at home, 13 April 2020')) + '</b>' + esc(tr('His home was inside the dashed ring: where it stood is not published.'));
+viewer.container.appendChild(homeNote);
+scene.postRender.addEventListener(function(){ homeNote.style.display = onKilled() && layerOn('people') ? 'block' : 'none'; });
+add({position:C.Cartesian3.fromDegrees(HOME.lon, HOME.lat, 30),
+  point:{pixelSize:14, color:C.Color.fromCssColorString(COL.killed), outlineColor:C.Color.WHITE, outlineWidth:2, disableDepthTestDistance:Infinity, show:live(function(){ return now >= killedAt && layerOn('people'); })}},
+  {title:'Abdul Rahim al-Huwaiti', html:'<p>43, a Finance Ministry employee in al-Khuraybah. Killed by Special Forces at his home on 13 April 2020 after refusing to leave (UN letter AL SAU 11/2020). Where the house stood is not published: the mark sits in the middle of the village, the dashed ring around its buildings.</p><ul>'
     + ['ytabuanas', 'ytgreen', 'ytbbcarabic', 'ytekhbariya', 'bbc2020', 'wsj2020', 'un2020'].map(function(k){ return '<li>' + cite(k) + '</li>'; }).join('') + '</ul>'});
 
 // --- Arrows that grow, then stay -------------------------------------
@@ -1003,7 +1020,7 @@ PRISONS.forEach(function(id){
   ent = add({position:at(id, 60), billboard:Object.assign(sym('prison', 30), {show:seen, color:live(function(){ return lit() ? C.Color.WHITE : OLD_TINT; })}),
     label:label('', {plate:true, col:'#e8d4ff', h:C.HorizontalOrigin.LEFT, v:C.VerticalOrigin.CENTER, x:20, y:0, near:new C.DistanceDisplayCondition(0, 6e6), show:live(function(){ return seen.getValue() && lit(); })})},
     {title:p.name, text:function(){ var l = heldAt(id); return tr('Prison. Held here last, as the UN letter tells it:') + ' ' + (l.map(function(x){ return tr(x); }).join(LANG === 'ar' ? '، ' : ', ') || tr('none now')) + '.' + (p.note ? ' ' + tr('Place ' + p.note + '.') : ''); }})
-  ent.label.text = live(function(){ var l = heldAt(id); return tr('PRISON') + ': ' + tr(p.name) + (l.length ? '\n' + l.map(function(x){ return tr(x); }).join('\n') : ''); });
+  ent.label.text = arLabelText(C, live(function(){ var l = heldAt(id); return tr('PRISON') + ': ' + tr(p.name) + (l.length ? '\n' + l.map(function(x){ return tr(x); }).join('\n') : ''); }));
 });
 // Courts: sentencing, appeal, and the Supreme Court still to rule.
 [['court', 'death', 'Sentenced Shadly, Ibrahim and Atallah to death (UN: 5 Aug 2022; ALQST: 2 Oct 2022).'],
