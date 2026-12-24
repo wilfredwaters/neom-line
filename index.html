@@ -1691,6 +1691,7 @@ $('about').onclick = function(ev){ if(ev.target === this){ this.style.display = 
 
 dock.panel({id:'side', side:'left', width:260, bottom:'var(--panelH)'});
 dock.panel({id:'right', side:'right', width:350, bottom:'var(--panelH)'});
+dock.strip({id:'panel', prop:'--panelH', min:70, max:0.6, play:$('play')});   // the timeline's top edge drags its height (Wil, 2026-12-24)
 // Phone: the bar between map and sheet drags, or taps through set sizes.
 (function(){
   var g = $('grab'), from = null, moved = false;
