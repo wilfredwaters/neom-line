@@ -398,7 +398,8 @@ scene.preRender.addEventListener(function(){
 function at(id, h){ var p = D.places[id]; return C.Cartesian3.fromDegrees(p.lon, p.lat, h || 0); }
 function label(text, o){
   o = o || {};
-  return {text:arLabelText(C, typeof text === 'string' ? tr(text) : text),   // Arabic: joined, right to left (arabic-labels.js) font:o.font || '600 14px sans-serif', fillColor:C.Color.fromCssColorString(o.col || '#fff'), outlineColor:C.Color.BLACK, outlineWidth:4,
+  return {text:arLabelText(C, typeof text === 'string' ? tr(text) : text),   // Arabic: joined, right to left (arabic-labels.js)
+    font:o.font || '600 14px sans-serif', fillColor:C.Color.fromCssColorString(o.col || '#fff'), outlineColor:C.Color.BLACK, outlineWidth:4,
     style:C.LabelStyle.FILL_AND_OUTLINE, verticalOrigin:o.v || C.VerticalOrigin.BOTTOM, horizontalOrigin:o.h || C.HorizontalOrigin.CENTER,
     pixelOffset:new C.Cartesian2(o.x || 0, o.y === undefined ? -10 : o.y), disableDepthTestDistance:Infinity,
     distanceDisplayCondition:o.near, show:o.show, showBackground:!!o.plate, backgroundColor:C.Color.fromCssColorString('#0f1114').withAlpha(0.8)};
@@ -1256,6 +1257,28 @@ var EX_NAMES = {'Riyadh':'Riyadh region', 'Makkah':'Mecca region', 'Madinah':'Me
 function exYears(){ return grown(axeE) >= 1 ? EX.years.length : Math.max(1, Math.ceil(grown(axeE) * EX.years.length)); }   // years shown so far
 function exSum(r, key){ var n = 0, y = exYears(); for(var i = 0; i < y; i++){ n += EX.regions[r][key][i]; } return n; }
 function exOn(){ return layerOn('exec') && grown(axeE) > 0; }
+// The same, growing smoothly through the year being counted.
+function exSumF(r, key){
+  var f = Math.min(1, grown(axeE)) * EX.years.length, y = Math.floor(f), n = 0, a = EX.regions[r][key];
+  for(var i = 0; i < Math.min(y, a.length); i++){ n += a[i]; }
+  return y < a.length ? n + (f - y) * a[y] : n;
+}
+function exDisc(rim, ring){
+  var c = document.createElement('canvas'), x = c.getContext('2d');
+  c.width = c.height = 256;
+  x.beginPath(); x.arc(128, 128, 124, 0, 2 * Math.PI);
+  if(!ring){ x.fillStyle = '#fff'; x.fill(); }
+  if(rim || ring){ x.lineWidth = ring ? 6 : 4; x.strokeStyle = ring ? '#fff' : '#ffd0d0'; x.stroke(); }
+  return c;
+}
+// Meters across, as screen pixels at that place (billboards sized in meters drew squashed).
+var exSphere = new C.BoundingSphere();
+function exPx(pos, m){
+  exSphere.center = pos;
+  var mpp = scene.camera.getPixelSize(exSphere, viewer.container.clientWidth, viewer.container.clientHeight);
+  return Math.max(1, Math.min(4000, m / mpp));
+}
+var EX_DISC = exDisc(false), EX_DISC_RIM = exDisc(true), EX_RING = exDisc(false, true);
 function exLit(){ return axeE === cur() || allLit(); }
 Object.keys(EX.regions).forEach(function(r){
   var g = EX.regions[r];
@@ -1263,14 +1286,17 @@ Object.keys(EX.regions).forEach(function(r){
   var pos = C.Cartesian3.fromDegrees(g.lon, g.lat, 0), about = {title:tr('Executions announced: {r}', {r:tr(EX_NAMES[r])}), text:function(){
     return tr(sum(g.all) + ' people executed, ' + sum(g.terror) + ' of them for terrorism, in the Saudi Press Agency statements we found (2004–2026).'); }};
   function sum(a){ return a.reduce(function(x, y){ return x + y; }, 0); }
-  function circ(key, col, alpha, out){
-    return add({position:pos, ellipse:{semiMajorAxis:live(function(){ return Math.max(1, EX_KM * 1000 * Math.sqrt(exSum(r, key))); }), semiMinorAxis:live(function(){ return Math.max(1, EX_KM * 1000 * Math.sqrt(exSum(r, key))); }),
-      height:0, material:new C.ColorMaterialProperty(live(function(){ return C.Color.fromCssColorString(col).withAlpha(exLit() ? alpha : alpha * 0.5); })), outline:!!out, outlineColor:C.Color.fromCssColorString('#ff6b6b'),
-      show:live(function(){ return exOn() && exSum(r, key) > 0; })}}, about);
+  // A disc sized in meters: resizing it costs nothing, where a growing ellipse is rebuilt every frame and flickers.
+  function circ(key, col, alpha, img){
+    function px(){ return exPx(pos, 2 * EX_KM * 1000 * Math.sqrt(exSumF(r, key))); }
+    return add({position:pos, billboard:{image:img, disableDepthTestDistance:Infinity, width:live(px), height:live(px),
+      color:live(function(){ return C.Color.fromCssColorString(col).withAlpha(exLit() ? alpha : alpha * 0.5); }),
+      show:live(function(){ return exOn() && exSumF(r, key) > 0; })}}, about);
   }
-  circ('all', EX_COL, 0.4, true);
-  circ('terror', EX_CORE, 0.85, false);
+  circ('all', EX_COL, 0.55, EX_DISC_RIM);
+  circ('terror', EX_CORE, 0.85, EX_DISC);
   add({position:C.Cartesian3.fromDegrees(g.lon, g.lat, 80), label:label(live(function(){
+      if(grown(axeE) < 1){ return tr(EX_NAMES[r]); }   // while the years count, the name only: a label that changes width each year keeps losing its spot
       var a = exSum(r, 'all'), t = exSum(r, 'terror');
       return tr(EX_NAMES[r]) + '\n' + tr(a + ' executed') + (t ? ' · ' + tr(t + ' for terrorism') : '');
     }), {col:'#ffb3b8', plate:true, font:'600 13px sans-serif', near:new C.DistanceDisplayCondition(0, 6e6), show:live(function(){ return exOn() && exLit() && exSum(r, 'all') > 0; })})}, about);
@@ -1288,8 +1314,9 @@ scene.preRender.addEventListener(function(){
   if(cur() === axeE && likelyFrom === Infinity && grown(axeE) >= 1){ likelyFrom = performance.now(); }
 });
 function likelyPulse(){ var t = performance.now() - likelyFrom; return exOn() && t >= 0 && t < 5 * Math.PI * 600; }
-add({position:likelyAt, ellipse:{semiMajorAxis:live(function(){ return 160000 + 70000 * Math.abs(Math.sin(performance.now() / 600)); }), semiMinorAxis:live(function(){ return 160000 + 70000 * Math.abs(Math.sin(performance.now() / 600)); }),
-  height:0, material:C.Color.WHITE.withAlpha(0), outline:true, outlineColor:C.Color.fromCssColorString('#ffffff'), outlineWidth:2, show:live(likelyPulse)}});
+function likelyPx(){ return exPx(likelyAt, 2 * (160000 + 70000 * Math.abs(Math.sin(performance.now() / 600)))); }
+add({position:likelyAt, billboard:{image:EX_RING, disableDepthTestDistance:Infinity, width:live(likelyPx), height:live(likelyPx),
+  show:live(likelyPulse)}});
 add({position:C.Cartesian3.fromDegrees(likely.lon, likely.lat - 1.6, 80), label:label('Likeliest place, by the record,\nif the sentences are carried out', {col:'#fff', plate:true, v:C.VerticalOrigin.TOP, y:0,
   near:new C.DistanceDisplayCondition(0, 6e6), show:live(function(){ return exOn() && grown(axeE) >= 1 && exLit(); })})},
   {title:'If the death sentences are carried out', text:axeE.text});
